@@ -1,0 +1,2259 @@
+<!doctype html>
+<html lang="en" data-theme="home">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F5F5F7">
+  <meta name="description" content="GALAXY JEWELS — A modern jewellery house for considered gold and diamond pieces.">
+  <title>GALAXY JEWELS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&family=Michroma&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+
+:root {
+  --ink:#1D1D1F;
+  --muted:#AAAAAA;
+  --tertiary:#AAAAAA;
+  --ocean:#11212D;
+  --accent:#11212D;
+  --accent-rgb:17,33,45;
+  --pearl:#F5F5F7;
+  --pearl-surface:#FFFFFF;
+  --ice:#E9EBEF;
+  --ice-surface:#F9FAFB;
+  --ice-silver:#AAAAAA;
+  --line:rgba(29,33,37,.10);
+  --glass:rgba(255,255,255,.72);
+  --glass-line:rgba(255,255,255,.92);
+  --shadow:0 10px 28px rgba(17,33,45,.075);
+  --font-display:"Cormorant Garamond",Georgia,serif;
+  --font-ui:"Outfit",Arial,sans-serif;
+  --font-wordmark:"Michroma","Arial Narrow",sans-serif;
+  --ease:cubic-bezier(.2,.75,.25,1);
+  --gutter:clamp(16px,3.2vw,46px);
+}
+html[data-theme="home"] {
+  --page-bg:#F5F5F7; --surface:#FFFFFF; --surface-soft:#E9EBEF;
+  --accent:#11212D; --accent-rgb:17,33,45; --ocean:#11212D;
+  --filter-surface:rgba(255,255,255,.88); --ink:#1D1D1F; --muted:#AAAAAA;
+  --line:rgba(29,31,31,.10);
+}
+html[data-theme="gold"] {
+  --page-bg:#F2EBDD; --surface:#FBF8F1; --surface-soft:#E7DCC9;
+  --accent:#795B37; --accent-rgb:121,91,55; --ocean:#795B37;
+  --filter-surface:rgba(251,248,241,.94); --ink:#29251F; --muted:#9B8D7A;
+  --line:rgba(87,66,42,.13);
+}
+html[data-theme="diamond"] {
+  --page-bg:#F3F6F8; --surface:#FFFFFF; --surface-soft:#E6ECEF;
+  --accent:#526773; --accent-rgb:82,103,115; --ocean:#526773;
+  --filter-surface:rgba(255,255,255,.94); --ink:#24323A; --muted:#9DAAB1;
+  --line:rgba(70,88,99,.13);
+}
+html[data-theme="me"] {
+  --page-bg:#F5F5F7; --surface:#FFFFFF; --surface-soft:#E9EBEF;
+  --accent:#11212D; --accent-rgb:17,33,45; --ocean:#11212D;
+  --filter-surface:rgba(255,255,255,.90); --ink:#1D1D1F; --muted:#AAAAAA;
+  --line:rgba(29,31,31,.10);
+  --font-ui:"Outfit",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --font-display:"Outfit",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+
+* {box-sizing:border-box}
+html {min-height:100%;scroll-behavior:smooth;scroll-padding-top:82px;background:var(--page-bg)}
+body {
+  min-height:100vh;margin:0;padding:0 0 calc(86px + env(safe-area-inset-bottom));
+  color:var(--ink);background:var(--page-bg);font:400 14px/1.55 var(--font-ui);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+button,input,select,textarea {font:inherit}
+button,a {-webkit-tap-highlight-color:transparent}
+button {color:inherit}
+a {color:inherit;text-decoration:none}
+img,svg {display:block}
+img {max-width:100%}
+::selection {background:rgba(var(--accent-rgb),.16);color:var(--ink)}
+:focus-visible {outline:2px solid var(--ocean);outline-offset:3px}
+.sr-only {position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.page {display:none;min-height:calc(100svh - 72px);padding:0 var(--gutter) 28px}
+.page.is-active {display:block;animation:pageIn .28s var(--ease) both}
+@keyframes pageIn {from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* Quiet sticky header and original orbital wordmark. */
+.site-header {
+  position:sticky;top:0;z-index:60;
+  background:rgba(245,245,247,.82);border-bottom:1px solid rgba(29,31,31,.07);
+  -webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);
+}
+html[data-theme="gold"] .site-header {background:rgba(251,252,250,.84)}
+html[data-theme="diamond"] .site-header {background:rgba(248,250,250,.86)}
+.header-inner {width:min(1360px,100%);min-height:68px;margin:auto;padding:0 var(--gutter);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand {display:inline-flex;align-items:center;gap:7px;padding:0;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.brand-mark {width:44px;height:32px;object-fit:contain}
+.wordmark-wrap {position:relative;display:inline-flex;align-items:center}
+.wordmark {width:clamp(132px,17vw,190px);height:auto;overflow:visible}
+.wordmark text {fill:#1D1D1F;font-family:var(--font-wordmark);font-size:40px;letter-spacing:2.2px}
+.wordmark .wordmark-sweep {fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round}
+.header-actions {display:flex;align-items:center;gap:8px}
+
+/* Light liquid-glass controls: shared material, subtle reflection and tactile press. */
+.glass-control,.btn,.filter-reset,.product-open,.account-nav button,.close-button,.remove-item,.text-link {
+  position:relative;isolation:isolate;overflow:hidden;
+  border:1px solid var(--glass-line);
+  color:var(--ink);
+  background:linear-gradient(145deg,rgba(255,255,255,.90),rgba(255,255,255,.52) 58%,rgba(255,255,255,.76));
+  -webkit-backdrop-filter:blur(20px) saturate(175%);backdrop-filter:blur(20px) saturate(175%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.98),inset 0 -1px 0 rgba(29,31,31,.035),0 6px 17px rgba(25,38,48,.07);
+  transition:transform .2s var(--ease),border-color .2s ease,box-shadow .2s ease,background .2s ease;
+}
+.glass-control::before,.btn::before,.filter-reset::before,.product-open::before,.account-nav button::before,.close-button::before,.remove-item::before,.text-link::before {
+  content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
+  background:linear-gradient(112deg,transparent 20%,rgba(255,255,255,.48) 49%,transparent 76%);
+  transform:translateX(-130%);transition:transform .55s var(--ease)
+}
+.glass-control:hover::before,.btn:hover::before,.filter-reset:hover::before,.product-open:hover::before,.account-nav button:hover::before,.close-button:hover::before,.remove-item:hover::before,.text-link:hover::before {transform:translateX(130%)}
+.glass-control:hover,.btn:hover,.filter-reset:hover,.product-open:hover,.account-nav button:hover,.close-button:hover,.remove-item:hover,.text-link:hover {
+  transform:translateY(-1px);border-color:rgba(var(--accent-rgb),.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.98),0 10px 22px rgba(25,38,48,.10)
+}
+.glass-control:active,.btn:active,.dock-item:active {transform:scale(.97)}
+.glass-control {width:40px;height:40px;padding:0;display:inline-grid;place-items:center;border-radius:50%;cursor:pointer}
+.glass-control svg {width:18px;height:18px}
+.icon-wrap {position:relative}
+.count-dot {position:absolute;top:-4px;right:-4px;z-index:2;min-width:17px;height:17px;padding:0 4px;display:grid;place-items:center;border:1.5px solid #fff;border-radius:99px;background:var(--ocean);color:white;font-size:9px;font-weight:800}
+.count-dot[hidden] {display:none}
+.btn {min-height:44px;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;cursor:pointer;font-size:10px;font-weight:800;letter-spacing:.035em;text-transform:none}
+.btn svg {width:15px;height:15px}
+.btn-primary {color:#fff;border-color:rgba(var(--accent-rgb),.28);background:linear-gradient(135deg,rgba(var(--accent-rgb),.97),rgba(var(--accent-rgb),.82));box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 7px 18px rgba(var(--accent-rgb),.17)}
+.btn-primary:hover {border-color:rgba(var(--accent-rgb),.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.34),0 10px 21px rgba(var(--accent-rgb),.21)}
+.btn-secondary {color:var(--ink)}
+.btn-small {min-height:36px;padding:0 13px;font-size:9px}
+
+/* HOME: supplied jewellery photograph and two compact collection links. */
+.home-shell {width:min(1040px,100%);margin:0 auto;padding:22px 0 78px}
+.home-hero {position:relative;min-height:clamp(220px,38vw,390px);overflow:hidden;isolation:isolate;border-radius:27px;background:#47372E;box-shadow:0 14px 38px rgba(35,29,25,.12)}
+.home-hero>img {position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:center 58%}
+.home-hero::after {content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(22,18,15,.55),rgba(22,18,15,.21) 48%,rgba(22,18,15,.035)),linear-gradient(0deg,rgba(22,18,15,.32),transparent 66%)}
+.home-hero-content {min-height:inherit;display:flex;align-items:flex-end;padding:clamp(20px,4vw,36px)}
+.home-title {margin:0;color:#fff;font:600 clamp(34px,5.5vw,58px)/.93 var(--font-display);letter-spacing:-.025em;text-shadow:0 2px 18px rgba(0,0,0,.18)}
+.category-grid {width:min(520px,100%);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:14px 0 0}
+.category-tile {
+  min-height:76px;padding:11px 13px;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:11px;
+  position:relative;overflow:hidden;isolation:isolate;border:1px solid rgba(255,255,255,.92);border-radius:22px;
+  color:var(--ink);background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(255,255,255,.66));
+  -webkit-backdrop-filter:blur(22px) saturate(165%);backdrop-filter:blur(22px) saturate(165%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.98),0 7px 20px rgba(28,39,48,.055);text-align:left;cursor:pointer;
+  transition:transform .22s var(--ease),border-color .22s ease,box-shadow .22s ease
+}
+.category-tile.gold-tile {background:linear-gradient(145deg,#fff,#EDF1EE)}
+.category-tile.diamond-tile {background:linear-gradient(145deg,#fff,#E9EEF0)}
+.category-tile:hover {transform:translateY(-2px);border-color:rgba(var(--accent-rgb),.22)}
+.tile-icon {width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;border:1px solid rgba(var(--accent-rgb),.12);border-radius:50%;background:rgba(var(--accent-rgb),.055);color:var(--ocean)}
+.tile-icon svg {width:20px;height:20px}
+.tile-name {flex:1;color:var(--ink);font:600 23px/.95 var(--font-display)}
+.tile-arrow {color:var(--ocean);opacity:.78}
+.tile-arrow svg {width:15px;height:15px}
+.home-featured-grid {margin-top:22px}
+
+/* Gold and Diamond catalogues. */
+.collection-shell {width:min(1200px,100%);margin:0 auto;padding:28px 0 84px}
+.collection-heading {display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:15px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+.collection-title {margin:0;color:var(--ink);font:600 clamp(36px,4vw,48px)/.92 var(--font-display)}
+.collection-tools {display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:9px}
+.result-count {color:#73777C;font-size:10px}
+.sort-select {min-height:38px;padding:0 32px 0 13px;border:1px solid rgba(29,31,31,.11);border-radius:999px;color:var(--ink);background:rgba(255,255,255,.78);font-size:9px;outline:none;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.sort-select option {color:#1D1D1F}
+.mobile-filter {display:none}
+.collection-layout {display:grid;grid-template-columns:210px minmax(0,1fr);align-items:start;gap:18px}
+.filter-panel {padding:15px;border:1px solid rgba(255,255,255,.94);border-radius:19px;color:var(--ink);background:var(--filter-surface);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 8px 23px rgba(27,39,47,.055);-webkit-backdrop-filter:blur(22px) saturate(155%);backdrop-filter:blur(22px) saturate(155%)}
+.filter-top {display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid rgba(29,31,31,.08)}
+.filter-top strong {color:var(--ink);font-size:9px;letter-spacing:.11em;text-transform:uppercase}
+.filter-reset {padding:7px 10px;border-radius:999px;color:var(--ocean);font-size:8px;font-weight:800;cursor:pointer}
+.filter-group {padding:13px 0;border-bottom:1px solid rgba(29,31,31,.075)}
+.filter-group:last-child {padding-bottom:2px;border-bottom:0}
+.filter-group summary {display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none;color:var(--ink);font-size:9px;font-weight:800;cursor:pointer}
+.filter-group summary::-webkit-details-marker {display:none}
+.filter-group summary::after {content:"+";color:var(--ocean);font-size:16px;font-weight:400}
+.filter-group[open] summary::after {content:"−"}
+.filter-options {display:grid;gap:9px;padding-top:12px}
+.filter-options label {display:flex;align-items:center;gap:9px;color:#555D62;font-size:9px;cursor:pointer}
+.filter-options input[type="checkbox"] {width:14px;height:14px;margin:0;accent-color:var(--ocean)}
+.filter-range {display:grid;grid-template-columns:1fr 1fr;gap:7px;padding-top:11px}
+.filter-range input,.filter-options select {
+  min-width:0;width:100%;height:36px;padding:0 9px;border:1px solid rgba(29,31,31,.12);border-radius:10px;
+  color:var(--ink);background:rgba(255,255,255,.84);outline:none;font-size:9px
+}
+.filter-range input::placeholder,.filter-note {color:#858B90}
+.filter-note {margin:7px 0 0;font-size:8px;line-height:1.5}
+html[data-theme="gold"] .collection-heading {border-bottom-color:rgba(var(--accent-rgb),.10)}
+html[data-theme="diamond"] .collection-heading {border-bottom-color:rgba(181,183,182,.52)}
+html[data-theme="diamond"] .filter-panel {border-color:rgba(181,183,182,.48)}
+html[data-theme="diamond"] .product-media {border-color:rgba(181,183,182,.42)}
+html[data-theme="diamond"] .empty-state {border-color:rgba(181,183,182,.50)}
+.product-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.product-grid[hidden] {display:none!important}
+.product-card {min-width:0;color:var(--ink)}
+.product-media {position:relative;overflow:hidden;aspect-ratio:.92;border:1px solid rgba(255,255,255,.94);border-radius:19px;background:var(--surface);box-shadow:0 7px 20px rgba(26,38,48,.055)}
+.product-media img {width:100%;height:100%;object-fit:cover;transition:transform .55s var(--ease)}
+.product-card:hover .product-media img {transform:scale(1.035)}
+.product-placeholder {width:100%;height:100%;display:grid;place-items:center;color:var(--ocean);background:linear-gradient(145deg,var(--surface),var(--surface-soft))}
+.product-placeholder svg {width:35px;height:35px}
+.product-badge {position:absolute;top:10px;left:10px;padding:6px 8px;border:1px solid rgba(255,255,255,.94);border-radius:99px;color:var(--ink);background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font-size:7px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.product-wish {position:absolute;top:9px;right:9px;width:35px;height:35px;padding:0;border-radius:50%}
+.product-wish svg {width:17px;height:17px}
+.product-wish.is-saved {color:var(--ocean);background:rgba(var(--accent-rgb),.10)}
+.product-info {padding:11px 2px 0}
+.product-meta {color:#777E82;font-size:7px;font-weight:800;text-transform:uppercase;letter-spacing:.10em}
+.product-name {margin:5px 0 4px;color:var(--ink);font:600 20px/1.05 var(--font-display)}
+.product-spec {min-height:14px;color:#656D72;font-size:8px;line-height:1.6}
+.product-bottom {display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+.product-price {color:var(--ink);font-size:10px;font-weight:800}
+.product-open {width:33px;height:33px;display:grid;place-items:center;border-radius:50%;color:var(--ocean);cursor:pointer}
+.product-open svg {width:14px;height:14px}
+.empty-state {
+  grid-column:1/-1;min-height:168px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:11px;
+  padding:26px;border:1px solid rgba(255,255,255,.95);border-radius:21px;color:var(--ink);background:rgba(255,255,255,.64);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.94),0 8px 22px rgba(28,38,48,.04);font:500 23px/1.1 var(--font-display);text-align:center;
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)
+}
+.empty-state svg {width:27px;height:27px;color:var(--ocean);opacity:.78}
+.empty-state small {max-width:440px;color:#73777C;font:400 9px/1.7 var(--font-ui)}
+.load-error {color:#A03D37}
+
+/* ME: real shop contact details plus private customer account. */
+.me-shell {width:min(1000px,100%);margin:0 auto;padding:27px 0 84px}
+.me-title {margin:0 0 14px;color:var(--ink);font:600 42px/.95 var(--font-display)}
+.owner-profile-card {
+  display:grid;grid-template-columns:minmax(180px,.72fr) minmax(0,1.28fr);gap:17px;align-items:center;
+  padding:15px;margin-bottom:14px;border:1px solid rgba(255,255,255,.96);border-radius:23px;background:rgba(255,255,255,.78);
+  -webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.98),0 9px 24px rgba(29,31,31,.055)
+}
+.owner-identity {display:flex;align-items:center;gap:12px;min-width:0}
+.owner-monogram {width:54px;height:54px;flex:0 0 54px;display:grid;place-items:center;border:1px solid rgba(var(--accent-rgb),.15);border-radius:50%;background:linear-gradient(145deg,#fff,#E8EDF0);color:var(--ocean);font:600 20px/1 var(--font-display)}
+.owner-identity-copy {display:grid;gap:4px;min-width:0}
+.owner-identity-copy strong {color:var(--ink);font:600 24px/.95 var(--font-display)}
+.owner-identity-copy span {color:#777E82;font-size:8px;font-weight:800;letter-spacing:.14em}
+.owner-contact-circles {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.owner-contact-item {min-width:0;min-height:67px;display:flex;align-items:center;gap:10px;padding:10px;border:1px solid rgba(29,31,31,.07);border-radius:19px;background:rgba(245,246,247,.88);color:var(--ink)}
+.owner-contact-icon {width:37px;height:37px;flex:0 0 37px;display:grid;place-items:center;border:1px solid rgba(var(--accent-rgb),.12);border-radius:50%;color:var(--ocean);background:rgba(var(--accent-rgb),.055)}
+.owner-contact-icon svg {width:16px;height:16px}
+.owner-contact-item small {display:block;margin-bottom:3px;color:var(--tertiary);font-size:7px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.owner-contact-item strong {display:block;color:var(--ink);font-size:9px;font-weight:800;overflow-wrap:anywhere}
+.owner-help-card {display:grid;gap:5px;padding:14px;border:1px solid rgba(29,31,31,.08);border-radius:17px;background:#fff}
+.owner-help-card a {color:var(--ocean);font-size:14px;font-weight:800}
+.owner-help-card span {color:#73777C;font-size:9px}
+.account-layout {display:grid;grid-template-columns:245px minmax(0,1fr);gap:15px;align-items:start;min-width:0}
+.account-card,.account-main-card {min-width:0;border:1px solid rgba(255,255,255,.96);border-radius:21px;background:rgba(255,255,255,.82);color:var(--ink);-webkit-backdrop-filter:blur(22px) saturate(155%);backdrop-filter:blur(22px) saturate(155%);box-shadow:inset 0 1px 0 rgba(255,255,255,.98),0 9px 24px rgba(29,31,31,.055)}
+.account-card {padding:17px}
+.account-avatar {width:43px;height:43px;display:grid;place-items:center;margin-bottom:12px;border:1px solid rgba(var(--accent-rgb),.12);border-radius:50%;background:rgba(var(--accent-rgb),.06);color:var(--ocean)}
+.account-avatar svg {width:20px;height:20px}
+.account-card h3 {margin:0;color:var(--ink);font:600 23px/1 var(--font-display)}
+.account-card p:empty {display:none}
+.account-card p {margin:6px 0 0;color:#73777C;font-size:8px;overflow-wrap:anywhere}
+.account-nav {display:grid;gap:5px;margin-top:16px}
+.account-nav button {min-height:38px;display:flex;align-items:center;gap:10px;padding:8px 11px;border-radius:999px;color:#555D62;text-align:left;font-size:9px;font-weight:700;cursor:pointer}
+.account-nav button.active {color:var(--ocean);border-color:rgba(var(--accent-rgb),.18);background:rgba(var(--accent-rgb),.075)}
+.account-nav svg {width:15px;height:15px;flex:0 0 auto}
+.account-main-card {min-height:260px;padding:21px}
+.account-main-card h2 {margin:0;color:var(--ink);font:600 30px/.98 var(--font-display)}
+.account-main-card>p {margin:7px 0 0;color:#73777C;font-size:9px;line-height:1.7}
+.setup-note {margin-top:14px;padding:11px 13px;border:1px solid rgba(29,31,31,.08);border-radius:12px;color:#555D62;background:#F5F6F7;font-size:8px;line-height:1.65}
+.login-form {display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.login-form input,.search-input {min-height:43px;min-width:0;flex:1;padding:0 13px;border:1px solid rgba(29,31,31,.12);border-radius:12px;color:var(--ink);background:rgba(255,255,255,.88);outline:none;font-size:10px}
+.login-form input::placeholder,.search-input::placeholder {color:#858B90}
+.account-list {display:grid;gap:8px;margin-top:15px}
+.account-list-item {min-width:0;padding:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#F6F7F8;border:1px solid rgba(29,31,31,.075);border-radius:12px}
+.account-list-item strong {display:block;color:var(--ink);font-size:9px}
+.account-list-item span {display:block;margin-top:4px;color:#73777C;font-size:8px}
+.status-pill {flex:0 0 auto;padding:6px 8px;border:1px solid rgba(var(--accent-rgb),.20);border-radius:99px;color:var(--ocean);background:rgba(var(--accent-rgb),.08);font-size:7px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.account-actions {display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.text-link {min-height:30px;padding:0 10px;border-radius:999px;color:var(--ocean);font-size:8px;font-weight:800;cursor:pointer}
+.account-list form {width:100%}
+.account-list input,.account-list select {min-height:39px;padding:0 10px;border:1px solid rgba(29,31,31,.12);border-radius:10px;background:rgba(255,255,255,.88);color:var(--ink);font-size:9px}
+.account-list input::placeholder {color:#858B90}
+.account-list select option {color:var(--ink)}
+.muted {color:#73777C}
+
+/* Compact floating dock. Active selection is a circle behind the icon, never a box. */
+.dock-wrap {
+  position:fixed;z-index:100;left:50%;bottom:max(8px,env(safe-area-inset-bottom));transform:translateX(-50%);
+  width:min(338px,calc(100% - 42px));padding:3px;border:1px solid rgba(255,255,255,.96);border-radius:999px;
+  background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);
+  box-shadow:0 9px 28px rgba(29,31,31,.12),inset 0 1px 0 rgba(255,255,255,.98)
+}
+.dock {display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.dock-item {
+  position:relative;z-index:0;min-width:0;min-height:49px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  padding:4px 2px;border:0;border-radius:999px;color:#777E82;background:transparent;box-shadow:none;cursor:pointer;overflow:visible;transform:none
+}
+.dock-item::before {display:none}
+.dock-item::after {content:"";position:absolute;z-index:-1;top:1px;left:50%;width:34px;height:34px;border:1px solid rgba(var(--accent-rgb),.11);border-radius:50%;background:rgba(var(--accent-rgb),.09);transform:translateX(-50%) scale(.72);opacity:0;transition:transform .2s var(--ease),opacity .2s ease}
+.dock-item.active {color:var(--ocean);border:0;background:transparent;box-shadow:none}
+.dock-item.active::after {opacity:1;transform:translateX(-50%) scale(1)}
+.dock-item svg {width:17px;height:17px;stroke-width:1.7;color:currentColor}
+.dock-item span {color:currentColor;font-size:7.5px;font-weight:800;letter-spacing:.025em}
+
+/* Overlays retain glass, but on a light surface. */
+.overlay {position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(29,31,31,.22);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.overlay.open {display:flex;animation:fadeIn .18s ease both}
+@keyframes fadeIn {from{opacity:0}to{opacity:1}}
+.dialog {width:min(720px,100%);max-height:min(88vh,850px);overflow:auto;border:1px solid rgba(255,255,255,.98);border-radius:24px;color:var(--ink);background:rgba(248,250,250,.92);-webkit-backdrop-filter:blur(28px) saturate(165%);backdrop-filter:blur(28px) saturate(165%);box-shadow:0 24px 70px rgba(29,31,31,.18),inset 0 1px 0 rgba(255,255,255,.98)}
+.dialog-header {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid rgba(29,31,31,.08)}
+.dialog-header h3 {margin:0;color:var(--ink);font:600 25px/1 var(--font-display)}
+.dialog-body {padding:18px}
+.close-button {width:35px;height:35px;display:grid;place-items:center;border-radius:50%;color:var(--ink);cursor:pointer}
+.close-button svg {width:15px;height:15px}
+.product-dialog-grid {display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.product-dialog-image {aspect-ratio:.94;overflow:hidden;display:grid;place-items:center;border:1px solid rgba(29,31,31,.08);border-radius:17px;background:rgba(255,255,255,.78)}
+.product-dialog-image img {width:100%;height:100%;object-fit:cover}
+.product-dialog-copy h2 {margin:8px 0;color:var(--ink);font:600 32px/.98 var(--font-display)}
+.product-dialog-copy p {color:#73777C;font-size:9px;line-height:1.75}
+.product-dialog-copy>strong {color:var(--ink)}
+.spec-list {display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:15px 0}
+.spec-item {padding:10px;border:1px solid rgba(29,31,31,.08);border-radius:11px;background:rgba(255,255,255,.74)}
+.spec-item span {display:block;color:#73777C;font-size:7px;text-transform:uppercase;letter-spacing:.08em}
+.spec-item strong {display:block;margin-top:4px;color:var(--ink);font-size:9px}
+.bag-row {display:grid;grid-template-columns:60px 1fr auto;align-items:center;gap:11px;padding:10px 0;border-bottom:1px solid rgba(29,31,31,.10)}
+.bag-thumb,.bag-row img {width:60px;height:60px;object-fit:cover;border-radius:11px;background:rgba(255,255,255,.78)}
+.bag-row strong {display:block;color:var(--ink);font-size:9px}
+.bag-row span {display:block;margin-top:4px;color:#73777C;font-size:8px}
+.remove-item {padding:7px 9px;border-radius:99px;color:#A03D37;font-size:7px;font-weight:800;text-transform:uppercase;cursor:pointer}
+.toast {position:fixed;z-index:300;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,12px);opacity:0;pointer-events:none;max-width:calc(100% - 32px);padding:11px 16px;border:1px solid rgba(255,255,255,.96);border-radius:99px;color:var(--ink);background:rgba(255,255,255,.90);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 10px 30px rgba(29,31,31,.12);font-size:9px;text-align:center;transition:opacity .2s ease,transform .2s ease}
+.toast.show {opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:980px) {
+  .collection-layout {grid-template-columns:190px minmax(0,1fr);gap:13px}
+  .product-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .account-layout {grid-template-columns:220px minmax(0,1fr)}
+}
+@media (max-width:720px) {
+  .header-inner {min-height:63px}
+  .brand-mark {width:39px;height:29px}
+  .wordmark {width:134px}
+  .glass-control {width:36px;height:36px}
+  .page {padding-left:16px;padding-right:16px}
+  .home-shell {padding-top:14px;padding-bottom:74px}
+  .home-hero {min-height:clamp(225px,62vw,310px);border-radius:23px}
+  .home-hero>img {object-position:center 58%}
+  .home-hero-content {padding:20px}
+  .home-title {font-size:clamp(32px,8.4vw,43px)}
+  .category-grid {width:100%;gap:9px;margin-top:11px}
+  .category-tile {min-height:66px;padding:9px 10px;border-radius:19px;gap:8px}
+  .tile-icon {width:32px;height:32px;flex-basis:32px}
+  .tile-icon svg {width:17px;height:17px}
+  .tile-name {font-size:21px}
+  .tile-arrow svg {width:13px;height:13px}
+  .collection-shell {padding-top:23px;padding-bottom:76px}
+  .collection-heading {align-items:flex-start;flex-direction:column;gap:11px;margin-bottom:13px}
+  .collection-tools {width:100%;justify-content:space-between}
+  .mobile-filter {display:inline-flex}
+  .collection-layout {display:block}
+  .collection-layout>.filter-panel {display:none}
+  .product-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 10px}
+  .product-media {border-radius:16px}
+  .product-name {font-size:17px}
+  .product-meta {font-size:6.5px}
+  .product-spec {font-size:7.5px}
+  .product-price {font-size:9px}
+  .me-shell {padding-top:22px;padding-bottom:76px}
+  .me-title {font-size:38px}
+  .owner-profile-card {grid-template-columns:1fr;gap:12px;padding:12px;border-radius:20px}
+  .owner-identity-copy strong {font-size:22px}
+  .owner-contact-circles {gap:7px}
+  .owner-contact-item {min-height:61px;padding:8px;border-radius:17px;gap:7px}
+  .owner-contact-icon {width:32px;height:32px;flex-basis:32px}
+  .owner-contact-icon svg {width:14px;height:14px}
+  .owner-contact-item strong {font-size:8.5px}
+  .account-layout {grid-template-columns:minmax(0,1fr);gap:10px}
+  .account-card,.account-main-card {border-radius:19px}
+  .account-card {padding:14px}
+  .account-avatar {display:none}
+  .account-card h3 {font-size:21px}
+  .account-nav {display:flex;width:100%;max-width:100%;min-width:0;overflow-x:auto;gap:6px;padding:1px 1px 4px;margin-top:12px;scrollbar-width:none}
+  .account-nav::-webkit-scrollbar {display:none}
+  .account-nav button {flex:0 0 auto;min-height:35px;padding:7px 10px;white-space:nowrap}
+  .account-main-card {padding:16px;min-height:225px}
+  .account-main-card h2 {font-size:27px}
+  .dock-wrap {width:min(320px,calc(100% - 48px));bottom:max(8px,env(safe-area-inset-bottom))}
+  .dock-item {min-height:46px}
+  .dock-item::after {width:31px;height:31px}
+  .dock-item svg {width:16px;height:16px}
+  .dock-item span {font-size:7.2px}
+  .overlay {padding:9px;align-items:flex-end}
+  .dialog {max-height:89vh;border-radius:22px 22px 17px 17px}
+  .product-dialog-grid {grid-template-columns:1fr;gap:14px}
+  .product-dialog-image {max-height:250px}
+  .dialog-body {padding:14px}
+  .spec-list {gap:6px}
+}
+@media (max-width:380px) {
+  .category-tile {padding:8px;gap:6px}
+  .tile-name {font-size:19px}
+  .owner-contact-item strong {font-size:8px}
+  .dock-wrap {width:calc(100% - 42px)}
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after {scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+/* ================================================================
+   GALAXY JEWELS — one clean, section-aware design system
+   Home + Me use the requested four-colour palette only.
+   ================================================================ */
+html {background:var(--page-bg);scroll-behavior:smooth;}
+body {
+  background:var(--page-bg);color:var(--ink);font-family:var(--font-ui);
+  font-size:14px;letter-spacing:-.012em;transition:background-color .35s ease,color .35s ease;
+}
+body,button,input,select,textarea {font-family:var(--font-ui);}
+button,input,select,textarea {accent-color:var(--accent);}
+::selection {background:rgba(var(--accent-rgb),.14);color:var(--ink);}
+:focus-visible {outline:2px solid var(--accent);outline-offset:3px;}
+.page {min-height:calc(100svh - 72px);padding-bottom:18px;}
+.site-header {
+  background:rgba(245,245,247,.88);border-bottom:1px solid rgba(29,31,31,.07);
+  -webkit-backdrop-filter:blur(24px) saturate(165%);backdrop-filter:blur(24px) saturate(165%);
+  box-shadow:0 4px 18px rgba(17,33,45,.035);
+}
+html[data-theme="gold"] .site-header {background:rgba(242,235,221,.88);}
+html[data-theme="diamond"] .site-header {background:rgba(243,246,248,.90);}
+html[data-theme="me"] .site-header {background:rgba(245,245,247,.84);border-color:rgba(29,31,31,.10);box-shadow:0 8px 28px rgba(29,31,31,.065);-webkit-backdrop-filter:blur(26px) saturate(155%);backdrop-filter:blur(26px) saturate(155%);}
+.wordmark text {fill:#1D1D1F;font-family:var(--font-wordmark);font-weight:700;letter-spacing:1.2px;}
+html[data-theme="gold"] .wordmark text {fill:#443522;}
+html[data-theme="diamond"] .wordmark text {fill:#24323A;}
+html[data-theme="me"] .wordmark text {fill:#1D1D1F;}
+.brand-mark {filter:grayscale(.22) contrast(1.05);}
+.header-actions .glass-control {
+  width:43px;height:43px;color:#1D1D1F;background:rgba(255,255,255,.82);
+  border:1px solid rgba(29,31,31,.08);box-shadow:0 5px 14px rgba(17,33,45,.055);
+}
+html[data-theme="me"] .header-actions .glass-control {color:#1D1D1F;background:rgba(245,245,247,.92);border-color:rgba(29,31,31,.10);box-shadow:0 6px 18px rgba(29,31,31,.07),inset 0 1px 0 rgba(255,255,255,.96);}
+
+/* Buttons: quiet glass, real contrast, no oversized gradients. */
+.glass-control,.btn,.filter-reset,.product-open,.account-nav button,.close-button,.remove-item,.text-link,
+.category-tile,.category-shortcuts button,.section-next,.location-medallion,.appointment-feature {
+  -webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);
+  box-shadow:0 6px 18px rgba(17,33,45,.055),inset 0 1px 0 rgba(255,255,255,.72);
+}
+.glass-control::before,.btn::before,.filter-reset::before,.product-open::before,.account-nav button::before,
+.close-button::before,.remove-item::before,.text-link::before,.glass-control::after,.btn::after,
+.category-tile::after,.section-next::after,.location-medallion::after,.appointment-feature::after {display:none!important;}
+.btn {
+  min-height:46px;padding:0 19px;border-radius:999px;font-size:10px;font-weight:750;
+  letter-spacing:.045em;text-transform:none;transition:transform .2s var(--ease),background .2s ease,box-shadow .2s ease;
+}
+.btn:hover {transform:translateY(-1px);}
+.btn-primary,.btn-primary:hover {color:#F5F5F7;background:#11212D;border:1px solid #11212D;box-shadow:0 8px 18px rgba(17,33,45,.16);}
+.btn-secondary {color:#1D1D1F;background:rgba(255,255,255,.82);border:1px solid rgba(29,31,31,.10);box-shadow:0 5px 15px rgba(17,33,45,.045);}
+html[data-theme="gold"] .btn-primary,html[data-theme="gold"] .btn-primary:hover {color:#FBF8F1;background:#6F5333;border-color:#6F5333;box-shadow:0 8px 18px rgba(86,63,36,.14);}
+html[data-theme="gold"] .btn-secondary {color:#5B452B;background:rgba(255,253,248,.86);border-color:rgba(121,91,55,.16);}
+html[data-theme="diamond"] .btn-primary,html[data-theme="diamond"] .btn-primary:hover {color:#fff;background:#526773;border-color:#526773;box-shadow:0 8px 18px rgba(57,77,89,.14);}
+html[data-theme="diamond"] .btn-secondary {color:#3D505B;background:rgba(255,255,255,.9);border-color:rgba(82,103,115,.16);}
+html[data-theme="me"] .btn-primary,html[data-theme="me"] .btn-primary:hover {color:#F5F5F7;background:#11212D;border-color:#11212D;box-shadow:0 9px 24px rgba(17,33,45,.18);}
+html[data-theme="me"] .btn-secondary {color:#1D1D1F;background:rgba(255,255,255,.86);border-color:rgba(29,31,31,.12);box-shadow:0 8px 22px rgba(29,31,31,.07),inset 0 1px 0 rgba(255,255,255,.98);}
+
+/* HOME — The Iron Room light-day language: editorial photo, quiet glass, clear type. */
+html[data-theme="home"],html[data-theme="home"] body {
+  color-scheme:light;background:#F5F5F7;color:#1D1D1F;
+  --font-ui:"Outfit",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --font-display:"Outfit",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+#page-home {background:#F5F5F7;color:#1D1D1F;}
+#page-home .home-shell {width:calc(100% + 2 * var(--gutter));max-width:none;margin:0 0 0 calc(-1 * var(--gutter));padding:0 0 34px;}
+#page-home .home-hero {
+  position:relative;width:100%;height:clamp(430px,68svh,740px);min-height:430px;max-height:740px;
+  overflow:hidden;border:0;border-radius:0 0 30px 30px;background:#AAAAAA;
+  box-shadow:0 16px 38px rgba(29,31,31,.075);
+}
+#page-home .home-hero>img {
+  object-position:center 54%;transform:none;
+  filter:saturate(.78) brightness(1.10) contrast(.96);
+}
+#page-home .home-hero::after {
+  background:
+    linear-gradient(90deg,rgba(245,245,247,.97) 0%,rgba(245,245,247,.91) 29%,rgba(245,245,247,.67) 55%,rgba(245,245,247,.12) 100%),
+    linear-gradient(0deg,rgba(245,245,247,.86) 0%,transparent 55%,rgba(245,245,247,.22) 100%);
+}
+#page-home .home-hero-content {min-height:inherit;align-items:center;justify-content:flex-start;padding:clamp(28px,6.5vw,82px);}
+#page-home .home-title {
+  max-width:760px;color:#1D1D1F;font-family:var(--font-display);font-size:clamp(48px,8vw,96px);
+  font-weight:800;line-height:.91;letter-spacing:-.075em;text-transform:uppercase;text-shadow:none;
+}
+#page-home .home-title::after {
+  content:"JEWELLERY, WITH A POINT OF VIEW.";display:block;margin-top:22px;color:#11212D;
+  font:700 10px/1.5 var(--font-ui);letter-spacing:.22em;
+}
+#page-home .category-grid {
+  position:relative;z-index:3;width:min(690px,calc(100% - 34px));margin:-48px auto 0;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;
+}
+#page-home .category-tile {
+  min-width:0;min-height:100px;padding:17px 18px;display:flex;align-items:center;gap:14px;
+  border:1px solid rgba(29,31,31,.11);border-radius:22px;color:#1D1D1F;
+  background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(170,170,170,.12));
+  box-shadow:0 10px 27px rgba(29,31,31,.075),inset 0 1px 0 rgba(255,255,255,.98);
+  text-align:left;cursor:pointer;transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s ease,border-color .25s ease;
+}
+#page-home .category-tile:hover {transform:translateY(-3px);border-color:rgba(17,33,45,.24);box-shadow:0 16px 32px rgba(29,31,31,.11),inset 0 1px 0 #fff;}
+#page-home .category-tile:active {transform:scale(.985);}
+#page-home .tile-icon {width:43px;height:43px;flex:0 0 43px;display:grid;place-items:center;border:1px solid rgba(17,33,45,.09);border-radius:15px;background:#F5F5F7;color:#11212D;box-shadow:none;}
+#page-home .tile-icon svg {width:20px;height:20px;}
+#page-home .gold-tile .tile-icon,#page-home .diamond-tile .tile-icon {background:#F5F5F7;color:#11212D;border-color:rgba(17,33,45,.09);}
+#page-home .tile-copy {flex:1;min-width:0;display:grid;gap:5px;}
+#page-home .tile-kicker {color:#AAAAAA;font:800 8px/1.3 var(--font-ui);letter-spacing:.16em;}
+#page-home .tile-name {color:#1D1D1F;font:750 27px/.98 var(--font-ui);letter-spacing:-.045em;}
+#page-home .tile-arrow {width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border:1px solid rgba(17,33,45,.12);border-radius:50%;background:rgba(245,245,247,.92);color:#11212D;transition:transform .22s ease,background .22s ease;}
+#page-home .tile-arrow svg {width:15px;height:15px;}
+#page-home .category-tile:hover .tile-arrow {transform:translate(2px,-2px);background:#FFFFFF;}
+#page-home .home-featured-grid {width:min(1200px,calc(100% - 2*var(--gutter)));margin:48px auto 0;}
+#page-home .home-story-strip {
+  width:min(1120px,calc(100% - 2*var(--gutter)));margin:54px auto 0;padding:clamp(25px,4vw,46px);
+  display:grid;grid-template-columns:.9fr 1.1fr;gap:34px;align-items:center;
+  border:1px solid rgba(29,31,31,.09);border-radius:26px;background:rgba(255,255,255,.94);
+  box-shadow:0 14px 36px rgba(29,31,31,.065),inset 0 1px 0 rgba(255,255,255,.98);
+}
+#page-home .editorial-kicker {display:block;color:#AAAAAA;font:800 9px/1.4 var(--font-ui);letter-spacing:.18em;text-transform:uppercase;}
+#page-home .home-story-copy h2 {margin:12px 0 11px;color:#1D1D1F;font:750 clamp(34px,4.3vw,54px)/.96 var(--font-ui);letter-spacing:-.06em;}
+#page-home .home-story-copy h2 em {color:#11212D;font-weight:600;}
+#page-home .home-story-copy p {max-width:390px;margin:0;color:#AAAAAA;font-size:13px;line-height:1.85;}
+#page-home .home-story-points {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+#page-home .home-story-points>div {min-height:112px;padding:14px 12px;display:flex;flex-direction:column;justify-content:space-between;border-left:1px solid rgba(17,33,45,.12);}
+#page-home .home-story-points span {color:#AAAAAA;font:600 22px var(--font-ui);}
+#page-home .home-story-points strong {display:block;color:#1D1D1F;font:700 11px/1.4 var(--font-ui);}
+#page-home .home-story-points small {color:#AAAAAA;font-size:9px;line-height:1.5;}
+#page-home .appointment-feature {
+  position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(220px,.9fr) minmax(0,1.1fr);
+  gap:28px;align-items:center;width:min(1080px,calc(100% - 2*var(--gutter)));margin:42px auto 0;
+  padding:clamp(24px,4vw,42px);border:1px solid rgba(29,31,31,.10);border-radius:27px;
+  background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(170,170,170,.12));color:#1D1D1F;
+  box-shadow:0 16px 38px rgba(29,31,31,.075),inset 0 1px 0 rgba(255,255,255,.98);
+}
+#page-home .appointment-copy .eyebrow,#page-home .appointment-copy .editorial-kicker {color:#AAAAAA;}
+#page-home .appointment-copy h2 {margin:9px 0;color:#1D1D1F;font:750 clamp(31px,3.8vw,46px)/.97 var(--font-ui);letter-spacing:-.055em;}
+#page-home .appointment-copy p {max-width:350px;margin:0;color:#AAAAAA;font-size:13px;line-height:1.8;}
+#page-home .appointment-form {display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+#page-home .appointment-form input,#page-home .appointment-form select {
+  width:100%;min-width:0;min-height:47px;padding:0 13px;border:1px solid rgba(29,31,31,.12);border-radius:14px;
+  color:#1D1D1F;background:#F5F5F7;outline:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.98),0 5px 14px rgba(29,31,31,.035);font:600 12px var(--font-ui);
+}
+#page-home .appointment-form input:focus,#page-home .appointment-form select:focus {border-color:rgba(17,33,45,.40);box-shadow:0 0 0 3px rgba(17,33,45,.07);}
+#page-home .appointment-form .btn {grid-column:1/-1;justify-self:start;color:#F5F5F7;background:#11212D;border-color:#11212D;}
+#page-home .btn-primary,#page-home .btn-primary:hover {color:#F5F5F7;background:#11212D;border-color:#11212D;box-shadow:0 9px 24px rgba(17,33,45,.18);}
+#page-home .btn-secondary {color:#1D1D1F;background:rgba(255,255,255,.88);border-color:rgba(29,31,31,.12);}
+
+/* Gold — soft parchment, restrained brass. */
+html[data-theme="gold"],html[data-theme="gold"] body {background:#F2EBDD;color:#29251F;}
+html[data-theme="gold"] .collection-shell {width:min(1260px,100%);padding:42px 0 42px;}
+html[data-theme="gold"] .collection-title {color:#4D3B27;font:600 clamp(45px,5.6vw,68px)/.9 var(--font-display);letter-spacing:-.035em;text-transform:none;}
+html[data-theme="gold"] .editorial-kicker {color:#92744D;}
+.collection-intro p {margin:9px 0 0;color:var(--muted);font-size:12px;line-height:1.65;}
+html[data-theme="gold"] .collection-heading {border-bottom:1px solid rgba(121,91,55,.17);}
+html[data-theme="gold"] .category-shortcuts button {color:#614B31;background:rgba(255,253,248,.62);border-color:rgba(121,91,55,.13);box-shadow:none;}
+html[data-theme="gold"] .category-shortcuts button.active {color:#FBF8F1;background:#795B37;border-color:#795B37;box-shadow:0 6px 14px rgba(86,63,36,.12);}
+html[data-theme="gold"] .filter-panel {background:rgba(251,248,241,.82);border-color:rgba(121,91,55,.13);box-shadow:0 8px 22px rgba(83,62,40,.045);}
+html[data-theme="gold"] .filter-top strong,html[data-theme="gold"] .filter-group summary {color:#4D3B27;}
+html[data-theme="gold"] .filter-reset {color:#795B37;}
+html[data-theme="gold"] .product-media {background:#E9DECC;border-color:rgba(255,255,255,.86);box-shadow:0 8px 20px rgba(83,62,40,.06);}
+html[data-theme="gold"] .product-placeholder {color:#795B37;background:#E9DECC;}
+html[data-theme="gold"] .product-name {color:#473724;font:600 23px/1.02 var(--font-display);letter-spacing:-.02em;}
+html[data-theme="gold"] .product-price {color:#654B2E;}
+html[data-theme="gold"] .product-open {color:#654B2E;background:#E7D8C0;border-color:rgba(121,91,55,.10);}
+html[data-theme="gold"] .product-badge {color:#fff;background:#795B37;border-color:#795B37;}
+html[data-theme="gold"] .empty-state {color:#654B2E;background:rgba(251,248,241,.80);border-color:rgba(121,91,55,.14);}
+html[data-theme="gold"] .price-menu {background:#FBF8F1;border-color:rgba(121,91,55,.15);}
+html[data-theme="gold"] .price-menu button {color:#4D3B27;}
+html[data-theme="gold"] .price-menu button:hover {background:#EFE5D4;}
+
+/* Diamond — snow-white surfaces, subtle silver-blue details. */
+html[data-theme="diamond"],html[data-theme="diamond"] body {background:#F3F6F8;color:#24323A;}
+html[data-theme="diamond"] .collection-shell {width:min(1260px,100%);padding:42px 0 42px;}
+html[data-theme="diamond"] .collection-title {color:#263740;font:600 clamp(45px,5.6vw,68px)/.9 var(--font-display);letter-spacing:-.035em;text-transform:none;}
+html[data-theme="diamond"] .editorial-kicker {color:#82919A;}
+html[data-theme="diamond"] .collection-heading {border-bottom:1px solid rgba(82,103,115,.16);}
+html[data-theme="diamond"] .category-shortcuts button {color:#52636D;background:rgba(255,255,255,.76);border-color:rgba(82,103,115,.12);box-shadow:none;}
+html[data-theme="diamond"] .category-shortcuts button.active {color:#fff;background:#526773;border-color:#526773;box-shadow:0 6px 14px rgba(57,77,89,.12);}
+html[data-theme="diamond"] .filter-panel {background:rgba(255,255,255,.84);border-color:rgba(82,103,115,.13);box-shadow:0 8px 22px rgba(47,59,66,.045);}
+html[data-theme="diamond"] .filter-top strong,html[data-theme="diamond"] .filter-group summary {color:#354750;}
+html[data-theme="diamond"] .filter-reset {color:#526773;}
+html[data-theme="diamond"] .product-media {background:#EDF2F4;border-color:#fff;box-shadow:0 8px 20px rgba(58,71,78,.055);}
+html[data-theme="diamond"] .product-placeholder {color:#73838D;background:#EDF2F4;}
+html[data-theme="diamond"] .product-name {color:#2E404A;font:600 23px/1.02 var(--font-display);letter-spacing:-.02em;}
+html[data-theme="diamond"] .product-price {color:#40535E;}
+html[data-theme="diamond"] .product-open {color:#415660;background:#E4EBEF;border-color:rgba(82,103,115,.10);}
+html[data-theme="diamond"] .product-badge {color:#fff;background:#526773;border-color:#526773;}
+html[data-theme="diamond"] .empty-state {color:#526773;background:rgba(255,255,255,.86);border-color:rgba(82,103,115,.14);}
+html[data-theme="diamond"] .price-menu {background:#fff;border-color:rgba(82,103,115,.14);}
+html[data-theme="diamond"] .price-menu button {color:#354750;}
+html[data-theme="diamond"] .price-menu button:hover {background:#EDF2F4;}
+
+/* ME — same light-day palette and restrained glass system as The Iron Room. */
+html[data-theme="me"],html[data-theme="me"] body {color-scheme:light;background:#F5F5F7;color:#1D1D1F;}
+#page-me {background:#F5F5F7;color:#1D1D1F;}
+#page-me .me-shell {width:min(1120px,100%);padding:38px 0 66px;}
+#page-me .me-title {margin:0 0 24px;color:#1D1D1F;font:800 clamp(48px,6vw,76px)/.92 var(--font-ui);letter-spacing:-.075em;text-transform:uppercase;}
+#page-me .owner-profile-card {
+  grid-template-columns:1fr auto;gap:20px;align-items:center;padding:20px 22px;margin-bottom:20px;
+  border:1px solid rgba(29,31,31,.10);border-radius:24px;background:rgba(255,255,255,.94);color:#1D1D1F;
+  box-shadow:0 14px 34px rgba(29,31,31,.065),inset 0 1px 0 rgba(255,255,255,.98);
+}
+#page-me .owner-identity-copy strong {color:#1D1D1F;font:750 29px/.98 var(--font-ui);letter-spacing:-.05em;text-transform:none;}
+#page-me .owner-identity-copy span {color:#AAAAAA;font-size:9px;letter-spacing:.16em;}
+#page-me .owner-contact-circles {display:grid;grid-template-columns:1fr;gap:9px;}
+#page-me .owner-contact-item {min-width:205px;min-height:70px;border:1px solid rgba(29,31,31,.09);border-radius:18px;background:#F5F5F7;color:#1D1D1F;box-shadow:0 6px 17px rgba(29,31,31,.045);}
+#page-me .owner-contact-icon {color:#11212D;background:#E9EBEF;border-color:rgba(17,33,45,.10);}
+#page-me .owner-contact-item small {color:#AAAAAA;}
+#page-me .owner-contact-item strong {color:#1D1D1F;}
+#page-home .me-gallery-panel {
+  position:relative;isolation:isolate;overflow:hidden;margin:17px 0 25px;padding:22px 18px 14px;
+  border:1px solid rgba(255,255,255,.18);border-radius:28px;color:#F5F5F7;
+  background:#030509 url('./galaxy-stars.jpg') center 46% / cover no-repeat;
+  box-shadow:0 20px 48px rgba(17,33,45,.22),inset 0 1px 0 rgba(255,255,255,.13);
+}
+#page-home .me-gallery-panel::before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(145deg,rgba(3,5,9,.14),rgba(3,5,9,.48) 72%,rgba(3,5,9,.58));pointer-events:none;}
+#page-home .me-gallery-panel::after {content:"";position:absolute;z-index:-1;width:340px;height:340px;right:-150px;top:-210px;border-radius:50%;background:radial-gradient(circle,rgba(245,245,247,.13),transparent 68%);pointer-events:none;}
+#page-home .me-gallery-heading {position:relative;z-index:2;display:flex;align-items:center;justify-content:center;text-align:center;}
+#page-home .me-gallery-heading h2 {margin:0;color:#F5F5F7;font:900 clamp(32px,5vw,52px)/.95 "Outfit",sans-serif;letter-spacing:.12em;text-shadow:0 4px 24px rgba(0,0,0,.28);}
+#page-home .gallery-stage {position:relative;z-index:1;display:grid;place-items:center;padding:3px 0 0;perspective:1100px;}
+#page-home .galaxy-float-stage {position:relative;width:min(100%,680px);height:clamp(300px,44vw,390px);margin:0 auto;transform-style:preserve-3d;}
+#page-home .galaxy-float-layer {position:absolute;inset:0;transform-style:preserve-3d;}
+#page-home .galaxy-float-card {
+  position:absolute;left:var(--x);top:var(--y);z-index:var(--depth,1);width:var(--card-width,clamp(76px,10vw,112px));height:var(--card-height,clamp(104px,13vw,144px));
+  display:block;padding:0;overflow:hidden;border:2px solid rgba(255,255,255,.9);border-radius:20px;
+  background:#111820;box-shadow:0 18px 36px rgba(0,0,0,.40),0 2px 9px rgba(255,255,255,.10);
+  transform:translate(-50%,-50%) rotate(var(--tilt));transform-style:preserve-3d;
+  animation:galaxyCardFloat var(--float,5.2s) ease-in-out var(--delay,0s) infinite;
+  cursor:pointer;will-change:transform;backface-visibility:hidden;
+}
+#page-home .galaxy-float-card img {display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.94) contrast(1.02);transition:transform .5s cubic-bezier(.2,.7,.2,1),filter .35s ease;}
+#page-home .galaxy-float-card:hover img,#page-home .galaxy-float-card:focus-visible img {transform:scale(1.07);filter:saturate(1.08);}
+#page-home .galaxy-float-card:focus-visible {outline:2px solid #F5F5F7;outline-offset:5px;}
+@keyframes galaxyCardFloat {
+  0%,100% {transform:translate3d(-50%,-50%,0) rotate(var(--tilt)) scale(1);}
+  50% {transform:translate3d(-50%,calc(-50% - var(--lift,13px)),var(--depth-z,15px)) rotate(calc(var(--tilt) + 2deg)) scale(1.035);}
+}
+@media (prefers-reduced-motion:reduce) {#page-home .galaxy-float-card {animation:none;}}
+
+#page-me .account-card,#page-me .account-main-card {border:1px solid rgba(29,31,31,.10);background:rgba(255,255,255,.96);color:#1D1D1F;box-shadow:0 14px 34px rgba(29,31,31,.065),inset 0 1px 0 rgba(255,255,255,.98);}
+#page-me .account-card h3,#page-me .account-main-card h2 {color:#1D1D1F;font:750 29px/.98 var(--font-ui);text-transform:none;letter-spacing:-.045em;}
+#page-me .account-card p,#page-me .account-main-card>p {color:#AAAAAA;}
+#page-me .account-avatar {color:#11212D;background:#E9EBEF;border-color:rgba(17,33,45,.10);}
+#page-me .account-nav button {color:#1D1D1F;background:#F5F5F7;border-color:rgba(29,31,31,.09);box-shadow:none;}
+#page-me .account-nav button.active {color:#F5F5F7;background:#11212D;border-color:#11212D;}
+#page-me .account-nav button.active svg {color:#F5F5F7;}
+#page-me .account-main-card .btn-primary {color:#F5F5F7;background:#11212D;border-color:#11212D;}
+#page-me .setup-note {color:#1D1D1F;background:#F0F1F3;border-color:rgba(17,33,45,.09);}
+#page-me .login-form input,#page-me .search-input {color:#1D1D1F;background:#F5F5F7;border-color:rgba(29,31,31,.12);}
+#page-me .account-list-item {background:#F5F5F7;border-color:rgba(29,31,31,.08);}
+#page-me .account-list-item strong {color:#1D1D1F;}
+#page-me .account-list-item span {color:#AAAAAA;}
+#page-me .status-pill {color:#11212D;background:#E9EBEF;border-color:rgba(17,33,45,.13);}
+#page-me .location-medallion {color:#1D1D1F;background:#FFFFFF;border:1px solid rgba(29,31,31,.10);box-shadow:0 13px 30px rgba(29,31,31,.08);}
+#page-me .location-rings {border-color:rgba(17,33,45,.12);box-shadow:inset 0 0 0 8px rgba(17,33,45,.035);}
+#page-me .location-pin {color:#11212D;background:#E9EBEF;border-color:#FFFFFF;}
+#page-me .location-medallion>small,#page-me .location-open {color:#AAAAAA;}
+#page-me .creator-card {background:#FFFFFF;border-color:rgba(29,31,31,.10);}
+#page-me .creator-card h2 {color:#1D1D1F;}
+#page-me .creator-card p {color:#AAAAAA;}
+#page-me .creator-demo-pill {color:#11212D;background:#F5F5F7;border-color:rgba(17,33,45,.12);}
+#page-me .creator-whatsapp {color:#F5F5F7;background:#11212D;border-color:#11212D;}
+#page-me .site-footer {border-color:rgba(29,31,31,.10);background:transparent;}
+#page-me .footer-brand {color:#1D1D1F;}
+#page-me .footer-mark {color:#F5F5F7;background:#11212D;border-color:#11212D;}
+#page-me .footer-links button,#page-me .footer-links a,#page-me .site-footer>p {color:#AAAAAA;}
+#page-me .section-next {--next-bg:rgba(255,255,255,.96);--next-ink:#1D1D1F;--next-muted:#AAAAAA;--next-border:rgba(29,31,31,.10);--next-shadow:rgba(29,31,31,.075);--next-icon:#F5F5F7;--next-icon-bg:#11212D;}
+
+/* Section-specific NEXT controls — each page owns its finish. */
+.section-next-wrap {display:flex;justify-content:flex-end;width:min(1200px,calc(100% - 2*var(--gutter)));margin:30px auto 0;}
+.section-next {
+  min-width:190px;min-height:56px;padding:7px 8px 7px 20px;display:flex;align-items:center;justify-content:space-between;gap:18px;
+  border:1px solid var(--next-border,rgba(17,33,45,.10));border-radius:999px;color:var(--next-ink,#11212D);
+  background:var(--next-bg,rgba(255,255,255,.84));box-shadow:0 8px 22px var(--next-shadow,rgba(17,33,45,.08));
+  font:800 10px var(--font-ui);letter-spacing:.12em;cursor:pointer;transition:transform .22s var(--ease),box-shadow .22s ease,background .22s ease;
+}
+.section-next:hover {transform:translateY(-2px);box-shadow:0 12px 26px var(--next-shadow,rgba(17,33,45,.11));}
+.section-next:active {transform:scale(.98);}
+.section-next span {margin-left:auto;color:var(--next-muted,#AAAAAA);font-size:8px;letter-spacing:.08em;white-space:nowrap;}
+.section-next svg {width:37px;height:37px;flex:0 0 37px;padding:10px;border-radius:50%;color:var(--next-icon,#11212D);background:var(--next-icon-bg,#E9EBEF);}
+#page-home .section-next {--next-bg:rgba(255,255,255,.88);--next-ink:#11212D;--next-muted:#AAAAAA;--next-border:rgba(17,33,45,.10);--next-shadow:rgba(17,33,45,.08);--next-icon:#11212D;--next-icon-bg:#E9EBEF;}
+#page-gold .section-next {--next-bg:#E8DCC8;--next-ink:#4D3B27;--next-muted:#927F66;--next-border:rgba(121,91,55,.16);--next-shadow:rgba(86,63,36,.09);--next-icon:#FBF8F1;--next-icon-bg:#795B37;}
+#page-diamond .section-next {--next-bg:#FFFFFF;--next-ink:#354750;--next-muted:#9DAAB1;--next-border:rgba(82,103,115,.14);--next-shadow:rgba(57,77,89,.08);--next-icon:#FFFFFF;--next-icon-bg:#526773;}
+#page-me .section-next {--next-bg:rgba(255,255,255,.96);--next-ink:#1D1D1F;--next-muted:#AAAAAA;--next-border:rgba(29,31,31,.10);--next-shadow:rgba(29,31,31,.075);--next-icon:#F5F5F7;--next-icon-bg:#11212D;}
+
+/* Footer and creator panel. */
+.site-footer {margin:18px auto 0;padding:22px 12px 20px;border-top:1px solid var(--line);background:transparent;text-align:center;}
+.footer-brand {display:flex;align-items:center;justify-content:center;gap:9px;color:var(--ink);font:800 10px var(--font-ui);letter-spacing:.15em;}
+.footer-mark {width:27px;height:27px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--ink);font:600 15px var(--font-display);}
+.footer-links {display:flex;align-items:center;justify-content:center;gap:20px;margin-top:15px;}
+.footer-links button,.footer-links a {padding:0;border:0;background:transparent;color:var(--muted);font:600 9px var(--font-ui);cursor:pointer;}
+.site-footer>p {margin:13px 0 0;color:var(--muted);font-size:8px;letter-spacing:.04em;}
+.creator-card {width:min(1000px,100%);margin:24px auto 0;padding:clamp(22px,4vw,44px);border:1px solid rgba(255,255,255,.9);border-radius:26px;background:#FFFFFF;box-shadow:0 14px 34px rgba(0,0,0,.08);}
+.creator-card-top {display:flex;align-items:flex-start;justify-content:space-between;gap:22px;}
+.creator-name-block,.creator-number-block {display:grid;gap:7px;text-decoration:none;}
+.creator-number-block {text-align:right;color:#1D1D1F;}
+.creator-kicker {color:#AAAAAA;font-size:9px;font-weight:800;letter-spacing:.18em;}
+.creator-name-block strong,.creator-number-block strong {color:#1D1D1F;font:700 clamp(24px,3.8vw,40px)/1 var(--font-ui);letter-spacing:-.045em;}
+.creator-number-block strong {font-size:clamp(20px,3vw,32px);}
+.creator-divider {height:1px;margin:25px 0;background:rgba(29,31,31,.10);}
+.creator-demo-pill {min-height:38px;padding:0 15px;display:inline-flex;align-items:center;border:1px solid rgba(17,33,45,.12);border-radius:999px;color:#11212D;background:#F5F5F7;font-size:9px;font-weight:800;letter-spacing:.13em;}
+.creator-card h2 {max-width:850px;margin:20px 0 10px;color:#1D1D1F;font:600 clamp(24px,3.2vw,34px)/1.2 var(--font-display);letter-spacing:-.02em;}
+.creator-card p {max-width:760px;margin:0 0 22px;color:#777D83;font-size:13px;line-height:1.75;}
+.creator-whatsapp {min-height:54px;max-width:100%;padding:0 22px;display:inline-flex;align-items:center;justify-content:center;gap:15px;border:1px solid #11212D;border-radius:999px;color:#F5F5F7;background:#11212D;box-shadow:0 8px 18px rgba(17,33,45,.14);font-size:13px;font-weight:750;transition:transform .2s ease,box-shadow .2s ease;}
+.creator-whatsapp:hover {transform:translateY(-2px);box-shadow:0 12px 24px rgba(17,33,45,.18);}
+.creator-whatsapp span {font-size:17px;}
+html[data-theme="me"] .creator-card {background:#FFFFFF;border-color:rgba(29,31,31,.10);}
+
+/* Location medallion and ME floating photo orbit. */
+.location-medallion {position:relative;isolation:isolate;overflow:hidden;width:205px;height:205px;margin:24px 0 30px 7px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-radius:50%;text-align:center;text-decoration:none;color:var(--ink);background:var(--surface);}
+.location-rings {position:absolute;inset:12px;border:1px solid rgba(17,33,45,.12);border-radius:50%;box-shadow:inset 0 0 0 8px rgba(17,33,45,.025);z-index:-1;}
+.location-pin {width:43px;height:43px;display:grid;place-items:center;border:1px solid rgba(17,33,45,.08);border-radius:50%;background:var(--surface-soft);color:var(--accent);}
+.location-pin svg {width:19px;height:19px;}
+.location-medallion strong {margin-top:5px;font:600 28px/.95 var(--font-display);}
+.location-medallion>small {font:800 7px var(--font-ui);letter-spacing:.13em;color:var(--muted);}
+.location-open {display:flex;align-items:center;gap:5px;margin-top:7px;color:var(--muted);font-size:7px;font-weight:800;letter-spacing:.12em;}
+.location-open svg {width:11px;height:11px;}
+.gallery-lightbox[hidden] {display:none!important;}
+.gallery-lightbox {position:fixed;z-index:500;inset:0;display:grid;place-items:center;padding:26px;background:rgba(17,33,45,.94);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);}
+.gallery-lightbox figure {width:min(560px,100%);max-height:88svh;margin:0;display:grid;gap:12px;justify-items:center;}
+.gallery-lightbox figure img {max-width:100%;max-height:76svh;object-fit:contain;border-radius:18px;box-shadow:0 24px 80px rgba(0,0,0,.45);}
+.gallery-lightbox figcaption {color:#F5F5F7;font-size:11px;letter-spacing:.08em;text-align:center;}
+.gallery-lightbox-close {position:absolute;top:max(18px,env(safe-area-inset-top));right:20px;width:42px;height:42px;border:1px solid rgba(245,245,247,.25);border-radius:50%;background:#1D1D1F;color:#F5F5F7;font-size:26px;cursor:pointer;}
+body.gallery-view-open {overflow:hidden;}
+
+/* Floating dock — remove its top highlight line completely. */
+.dock-wrap {
+  width:min(390px,calc(100% - 30px));padding:5px;border:1px solid rgba(255,255,255,.88);border-radius:999px;
+  background:rgba(255,255,255,.84);-webkit-backdrop-filter:blur(26px) saturate(175%);backdrop-filter:blur(26px) saturate(175%);
+  box-shadow:0 12px 34px rgba(17,33,45,.14);
+}
+.dock-wrap::before,.dock-wrap::after {content:none!important;display:none!important;}
+.dock {gap:1px;}
+.dock-item {min-height:59px;gap:3px;color:#AAAAAA;}
+.dock-item::after {top:3px;width:39px;height:39px;border:0;border-radius:50%;background:#E9EBEF;box-shadow:none;}
+.dock-item.active {color:#11212D;}
+.dock-item.active::after {background:#E9EBEF;box-shadow:none;}
+.dock-item svg {width:20px;height:20px;stroke-width:1.8;}
+.dock-item span {font-size:8px;font-weight:750;letter-spacing:.035em;}
+
+/* Dialogs, forms and upload controls retain the same material language. */
+.overlay {background:rgba(17,33,45,.32);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);}
+.dialog {border:1px solid rgba(255,255,255,.94);border-radius:23px;background:rgba(250,251,252,.96);-webkit-backdrop-filter:blur(26px) saturate(155%);backdrop-filter:blur(26px) saturate(155%);box-shadow:0 28px 80px rgba(17,33,45,.22),inset 0 1px 0 #fff;}
+.dialog-header {border-bottom-color:rgba(29,31,31,.09);}
+.dialog-header h3 {color:#1D1D1F;font:600 26px/1 var(--font-display);}
+.close-button {color:#1D1D1F;background:#fff;border:1px solid rgba(29,31,31,.10);}
+.admin-dialog {width:min(760px,100%);}
+.admin-form {display:grid;gap:13px;}
+.admin-form-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;}
+.admin-form label:not(.admin-wide):not(.admin-upload):not(.admin-check),.admin-wide {display:grid;gap:6px;color:#59636A;font-size:9px;font-weight:750;letter-spacing:.03em;}
+.admin-form input,.admin-form select {min-height:42px;font-size:10px;}
+.admin-form textarea {padding:11px 13px;resize:vertical;font-size:10px;}
+.admin-wide {display:grid;gap:6px;}
+.admin-upload {min-height:78px;display:flex;align-items:center;gap:13px;padding:14px;border:1px dashed rgba(17,33,45,.22);border-radius:16px;background:#F5F5F7;cursor:pointer;}
+.upload-symbol {width:38px;height:38px;display:grid;place-items:center;border:1px solid rgba(17,33,45,.08);border-radius:50%;background:#fff;color:#11212D;}
+.upload-symbol svg {width:17px;height:17px;}
+.admin-upload strong,.admin-upload small {display:block;}
+.admin-upload strong {font-size:11px;color:#1D1D1F;}
+.admin-upload small {margin-top:3px;color:#AAAAAA;font-size:8px;}
+.admin-upload input {max-width:190px;margin-left:auto;min-height:auto;padding:0;border:0;background:none;box-shadow:none;font-size:8px;}
+.admin-check {display:flex;align-items:center;gap:8px;color:#687177;font-size:9px;}
+.admin-check input {width:15px;height:15px;accent-color:#11212D;}
+.admin-submit {justify-self:start;min-width:190px;}
+.admin-submit:disabled {opacity:.55;cursor:wait;}
+.admin-access-note {margin:0 0 15px;padding:11px 13px;border:1px solid rgba(17,33,45,.10);border-radius:13px;background:#F5F5F7;color:#687177;font-size:9px;line-height:1.6;}
+.admin-form[hidden],.admin-auth-form[hidden] {display:none!important;}
+.admin-reset-link {justify-self:start;border:0;padding:6px 0;color:#11212D;background:transparent;font:750 11px var(--font-ui);text-decoration:underline;text-underline-offset:4px;cursor:pointer;}
+.admin-image-preview[hidden] {display:none!important;}
+.admin-image-preview {display:flex;align-items:center;gap:12px;padding:10px;border:1px solid rgba(29,31,31,.08);border-radius:14px;background:#F5F5F7;}
+.admin-image-preview img {width:66px;height:66px;object-fit:cover;border-radius:10px;background:#E9EBEF;}
+.admin-image-preview span {min-width:0;color:#1D1D1F;font-size:10px;overflow-wrap:anywhere;}
+.admin-upload-feedback {margin:-3px 0 0;color:#AAAAAA;font-size:9px;line-height:1.55;}
+#adminUploadFeedback:not(:empty) {padding-left:2px;}
+.legal-copy {max-width:620px;color:#59636A;font-size:11px;line-height:1.8;}
+.legal-copy p {margin:0 0 13px;}
+.legal-copy a {color:#11212D;text-decoration:underline;text-underline-offset:3px;}
+.legal-updated {font-size:9px;color:#AAAAAA;}
+.toast {color:#1D1D1F;background:rgba(255,255,255,.94);border-color:#fff;box-shadow:0 12px 30px rgba(17,33,45,.13);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);}
+
+@media(max-width:980px) {
+  .collection-layout {grid-template-columns:190px minmax(0,1fr);gap:13px;}
+  .product-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
+  .account-layout {grid-template-columns:220px minmax(0,1fr);}
+}
+@media(max-width:720px) {
+  #page-home .home-hero {height:66svh;min-height:430px;border-radius:0 0 24px 24px;}
+  #page-home .home-hero-content {padding:24px 21px 84px;}
+  #page-home .home-title {font-size:clamp(43px,10.8vw,66px);}
+  #page-home .category-grid {width:calc(100% - 28px);margin-top:-40px;gap:9px;}
+  #page-home .category-tile {min-height:84px;padding:12px 11px;gap:9px;border-radius:18px;}
+  #page-home .tile-icon {width:35px;height:35px;flex-basis:35px;border-radius:13px;}
+  #page-home .tile-name {font-size:22px;}
+  #page-home .tile-kicker {font-size:6px;}
+  #page-home .tile-arrow {width:28px;height:28px;flex-basis:28px;}
+  #page-home .home-story-strip {width:calc(100% - 28px);margin-top:39px;padding:22px 19px;grid-template-columns:1fr;gap:17px;border-radius:22px;}
+  #page-home .home-story-copy h2 {font-size:39px;}
+  #page-home .home-story-points {gap:5px;}
+  #page-home .home-story-points>div {min-height:99px;padding:10px 8px;}
+  #page-home .home-story-points strong {font-size:10px;}
+  #page-home .home-story-points small {font-size:8px;}
+  #page-home .appointment-feature {width:calc(100% - 28px);grid-template-columns:1fr;gap:19px;margin-top:28px;padding:23px 19px;border-radius:23px;}
+  #page-home .appointment-copy h2 {font-size:36px;}
+  #page-home .appointment-form {grid-template-columns:1fr;}
+  #page-home .appointment-form .btn {grid-column:auto;width:100%;}
+  .header-inner {min-height:62px;}
+  .brand-mark {width:33px;height:25px;}
+  .wordmark {width:101px;}
+  .page {padding-left:16px;padding-right:16px;}
+  .home-shell {padding-bottom:60px;}
+  .home-hero {height:66svh;min-height:430px;border-radius:0 0 24px 24px;}
+  .home-hero-content {padding:24px 21px 93px;}
+  .home-title {font-size:clamp(45px,11vw,66px);}
+  .category-grid {width:calc(100% - 28px);margin-top:-40px;gap:9px;}
+  .category-tile {min-height:84px;padding:12px 11px;gap:9px;border-radius:18px;}
+  .tile-icon {width:35px;height:35px;flex-basis:35px;border-radius:13px;}
+  .tile-name {font-size:23px;}
+  .tile-kicker {font-size:6px;}
+  .tile-arrow {width:28px;height:28px;flex-basis:28px;}
+  .home-story-strip {width:calc(100% - 28px);margin-top:39px;padding:22px 19px;grid-template-columns:1fr;gap:17px;border-radius:22px;}
+  .home-story-copy h2 {font-size:39px;}
+  .home-story-points {gap:5px;}
+  .home-story-points>div {min-height:99px;padding:10px 8px;}
+  .home-story-points strong {font-size:10px;}
+  .home-story-points small {font-size:8px;}
+  .appointment-feature {width:calc(100% - 28px);grid-template-columns:1fr;gap:19px;margin-top:28px;padding:23px 19px;border-radius:23px;}
+  .appointment-copy h2 {font-size:37px;}
+  .appointment-form {grid-template-columns:1fr;}
+  .appointment-form .btn {grid-column:auto;width:100%;}
+  .collection-shell {padding:28px 0 65px;}
+  .collection-heading {align-items:stretch;flex-direction:column;gap:15px;}
+  .collection-title {font-size:51px;}
+  .collection-tools {width:100%;justify-content:stretch;}
+  .catalog-actions {width:100%;flex:1;}
+  .collection-trigger,.price-trigger {min-width:0;flex:1;}
+  .result-count {display:none!important;}
+  .collection-layout {display:block;}
+  .collection-layout>.filter-panel {display:none;}
+  .product-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:19px 11px;}
+  .product-media {border-radius:17px;}
+  .product-name {font-size:19px;}
+  .product-meta {font-size:7px;}
+  .product-spec {font-size:9px;}
+  .me-shell {padding-top:29px;padding-bottom:58px;}
+  html[data-theme="me"] .me-title {font-size:47px;}
+  html[data-theme="me"] .owner-profile-card {grid-template-columns:1fr;padding:16px;border-radius:21px;}
+  html[data-theme="me"] .owner-contact-circles {grid-template-columns:1fr;}
+  html[data-theme="me"] .owner-contact-item {min-width:0;}
+  .me-gallery-panel {margin:23px 0 27px;padding:22px 14px 18px;border-radius:23px;}
+  .me-gallery-heading {align-items:flex-start;}
+  .me-gallery-heading h2 {font-size:32px;}
+  .me-gallery-heading p {max-width:220px;font-size:10px;}
+  #page-home .galaxy-float-stage {height:340px;}
+  #page-home .galaxy-float-card {width:clamp(66px,18vw,86px);height:clamp(90px,25vw,116px);border-radius:16px;}
+  html[data-theme="me"] .account-layout {grid-template-columns:1fr;gap:10px;}
+  html[data-theme="me"] .account-card {padding:14px;}
+  html[data-theme="me"] .account-avatar {display:none;}
+  html[data-theme="me"] .account-nav {display:flex;width:100%;overflow-x:auto;gap:6px;padding:1px 1px 4px;margin-top:12px;scrollbar-width:none;}
+  html[data-theme="me"] .account-nav::-webkit-scrollbar {display:none;}
+  html[data-theme="me"] .account-nav button {flex:0 0 auto;min-height:38px;white-space:nowrap;}
+  html[data-theme="me"] .account-main-card {padding:16px;min-height:225px;}
+  .section-next-wrap {width:calc(100% - 28px);margin-top:24px;}
+  .section-next {min-width:165px;min-height:51px;padding-left:17px;}
+  .section-next svg {width:34px;height:34px;flex-basis:34px;}
+  .creator-card {margin-top:18px;padding:23px 19px;border-radius:22px;}
+  .creator-card-top {gap:12px;}
+  .creator-name-block strong {font-size:27px;}
+  .creator-number-block strong {font-size:20px;}
+  .creator-card h2 {margin:19px 0 10px;font-size:24px;}
+  .creator-card p {font-size:13px;line-height:1.7;margin-bottom:19px;}
+  .creator-whatsapp {width:100%;min-height:55px;font-size:13px;}
+  .site-footer {margin-top:14px;padding-bottom:18px;}
+  .footer-links {gap:14px;flex-wrap:wrap;}
+  .dock-wrap {width:min(390px,calc(100% - 24px));padding:5px;bottom:max(8px,env(safe-area-inset-bottom));}
+  .dock-item {min-height:56px;}
+  .dock-item::after {width:37px;height:37px;top:2px;}
+  .dock-item svg {width:19px;height:19px;}
+  .dock-item span {font-size:8px;}
+  .admin-form-grid {grid-template-columns:1fr 1fr;gap:9px;}
+  .admin-upload {align-items:flex-start;flex-wrap:wrap;}
+  .admin-upload input {max-width:100%;width:100%;margin-left:51px;}
+  .dialog {max-height:91vh;}
+}
+@media(max-width:390px) {
+  .wordmark {width:90px;}
+  .brand {gap:5px;}
+  .header-actions {gap:5px;}
+  .glass-control {width:37px;height:37px;}
+  .admin-form-grid {grid-template-columns:1fr;}
+  .category-tile {padding:9px;gap:7px;}
+  .tile-name {font-size:21px;}
+  .tile-kicker {letter-spacing:.11em;}
+  .dock-wrap {width:calc(100% - 24px);}
+  .creator-card-top {align-items:flex-start;}
+  .creator-number-block strong {font-size:17px;}
+  .creator-name-block strong {font-size:23px;}
+  .creator-card h2 {font-size:21px;}
+  .footer-links {gap:11px;}
+  .footer-links button,.footer-links a {font-size:8px;}
+  .home-story-points {grid-template-columns:1fr;}
+  .home-story-points>div {min-height:auto;display:grid;grid-template-columns:30px 1fr;gap:4px 8px;border-left:0;border-top:1px solid rgba(17,33,45,.10);}
+  .home-story-points span {grid-row:span 2;}
+  #page-home .galaxy-float-stage {height:320px;}
+  #page-home .galaxy-float-card {width:66px;height:90px;}
+}
+@media(prefers-reduced-motion:reduce) {
+  html {scroll-behavior:auto!important;}
+  .galaxy-float-card {animation:none!important;}
+  *,*::before,*::after {transition-duration:.01ms!important;}
+}
+</style>
+
+<style id="galaxy-font-and-collection-controls-final">
+/* BOLD BUBBLE / Outfit: restore the original rounded, weighty brand typography. */
+html[data-theme="home"],
+html[data-theme="me"] {
+  --font-ui: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+html[data-theme="home"] body,
+html[data-theme="me"] body,
+html[data-theme="home"] button,
+html[data-theme="me"] button,
+html[data-theme="home"] input,
+html[data-theme="me"] input,
+html[data-theme="home"] select,
+html[data-theme="me"] select,
+html[data-theme="home"] textarea,
+html[data-theme="me"] textarea {
+  font-family: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+#page-home .home-title,
+#page-home .tile-name,
+#page-home .home-story-copy h2,
+#page-home .appointment-copy h2,
+#page-me .me-title,
+#page-me .owner-identity-copy strong,
+#page-home .me-gallery-heading h2,
+#page-me .account-card h3,
+#page-me .account-main-card h2 {
+  font-family: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  font-weight: 900 !important;
+  letter-spacing: -.045em;
+}
+#page-home .home-title { letter-spacing: -.055em; }
+
+/* Collection toolbar: one aligned row; sorting is never a dropdown below Price. */
+.collection-heading { align-items: flex-end; }
+.collection-tools { display:flex; align-items:center; justify-content:flex-end; gap:10px; min-width:0; }
+.catalog-actions { display:flex; align-items:center; justify-content:flex-end; flex-wrap:nowrap; gap:9px; min-width:0; }
+.collection-trigger { flex:0 0 auto; min-width:112px; }
+.price-sort-segment {
+  display:inline-flex; align-items:center; gap:3px; flex:0 0 auto; min-width:0;
+  padding:4px; border:1px solid rgba(var(--accent-rgb),.15); border-radius:999px;
+  background:rgba(255,255,255,.72);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95), 0 5px 15px rgba(17,33,45,.045);
+}
+.price-sort-option {
+  min-height:38px; min-width:0; padding:0 13px; border:0; border-radius:999px;
+  color:var(--ink); background:transparent; white-space:nowrap; cursor:pointer;
+  font:750 10px/1 "Outfit", sans-serif; letter-spacing:.005em;
+  transition:color .18s ease,background .18s ease,transform .18s ease,box-shadow .18s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.price-sort-option:hover { background:rgba(var(--accent-rgb),.075); }
+.price-sort-option:active { transform:scale(.97); }
+.price-sort-option.active,
+.price-sort-option[aria-pressed="true"] {
+  color:#fff; background:var(--accent);
+  box-shadow:0 4px 11px rgba(var(--accent-rgb),.16);
+}
+html[data-theme="gold"] .price-sort-segment {
+  background:rgba(255,253,248,.82); border-color:rgba(121,91,55,.16);
+}
+html[data-theme="gold"] .price-sort-option { color:#5B452B; }
+html[data-theme="gold"] .price-sort-option:hover { background:#EFE5D4; }
+html[data-theme="gold"] .price-sort-option.active,
+html[data-theme="gold"] .price-sort-option[aria-pressed="true"] { color:#FBF8F1; background:#795B37; }
+html[data-theme="diamond"] .price-sort-segment {
+  background:rgba(255,255,255,.88); border-color:rgba(82,103,115,.16);
+}
+html[data-theme="diamond"] .price-sort-option { color:#40535E; }
+html[data-theme="diamond"] .price-sort-option:hover { background:#EDF2F4; }
+html[data-theme="diamond"] .price-sort-option.active,
+html[data-theme="diamond"] .price-sort-option[aria-pressed="true"] { color:#fff; background:#526773; }
+
+/* Collection controls — roomy segmented sorting and a no-clipping jewellery-type grid. */
+.collection-heading {align-items:flex-end;}
+.collection-tools {display:flex;align-items:center;justify-content:flex-end;gap:10px;min-width:0;}
+.catalog-actions {display:flex;align-items:center;justify-content:flex-end;flex-wrap:nowrap;gap:9px;min-width:0;}
+.collection-trigger {flex:0 0 auto;min-width:112px;}
+.price-sort-segment {display:inline-flex;align-items:center;gap:3px;flex:0 0 auto;min-width:0;padding:4px;border:1px solid rgba(var(--accent-rgb),.15);border-radius:999px;background:rgba(255,255,255,.72);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 5px 15px rgba(17,33,45,.045);}
+.price-sort-option {min-height:38px;min-width:0;padding:0 13px;border:0;border-radius:999px;color:var(--ink);background:transparent;white-space:nowrap;cursor:pointer;font:800 11px/1 "Outfit",sans-serif;letter-spacing:.005em;transition:color .18s ease,background .18s ease,transform .18s ease,box-shadow .18s ease;-webkit-tap-highlight-color:transparent;}
+.price-sort-option:hover {background:rgba(var(--accent-rgb),.075);}
+.price-sort-option:active {transform:scale(.97);}
+.price-sort-option.active,.price-sort-option[aria-pressed="true"] {color:#fff;background:var(--accent);box-shadow:0 4px 11px rgba(var(--accent-rgb),.16);}
+html[data-theme="gold"] .price-sort-segment {background:rgba(255,253,248,.82);border-color:rgba(121,91,55,.16);}
+html[data-theme="gold"] .price-sort-option {color:#5B452B;}
+html[data-theme="gold"] .price-sort-option.active,html[data-theme="gold"] .price-sort-option[aria-pressed="true"] {color:#FBF8F1;background:#795B37;}
+html[data-theme="diamond"] .price-sort-segment {background:rgba(255,255,255,.88);border-color:rgba(82,103,115,.16);}
+html[data-theme="diamond"] .price-sort-option {color:#40535E;}
+html[data-theme="diamond"] .price-sort-option.active,html[data-theme="diamond"] .price-sort-option[aria-pressed="true"] {color:#fff;background:#526773;}
+.category-shortcuts {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;width:100%;max-width:760px;margin:12px 0 20px;padding:5px;overflow:visible;border:1px solid rgba(var(--accent-rgb),.13);border-radius:19px;background:rgba(255,255,255,.68);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 5px 15px rgba(17,33,45,.035);}
+.category-shortcuts::-webkit-scrollbar {display:none;}
+.category-shortcuts button,html[data-theme="gold"] .category-shortcuts button,html[data-theme="diamond"] .category-shortcuts button {min-width:0;min-height:43px;padding:0 8px;border:1px solid transparent;border-radius:13px;color:var(--ink);background:transparent;box-shadow:none;font:800 13px/1 "Outfit",sans-serif;letter-spacing:0;white-space:nowrap;overflow:visible;-webkit-backdrop-filter:none;backdrop-filter:none;transition:color .18s ease,background .18s ease,transform .18s ease,border-color .18s ease;}
+.category-shortcuts button:hover {background:rgba(var(--accent-rgb),.07);}
+.category-shortcuts button:active {transform:scale(.975);}
+.category-shortcuts button.active,html[data-theme="gold"] .category-shortcuts button.active {color:#fff;background:#795B37;border-color:#795B37;box-shadow:0 4px 10px rgba(86,63,36,.12);}
+html[data-theme="diamond"] .category-shortcuts button.active {color:#fff;background:#526773;border-color:#526773;box-shadow:0 4px 10px rgba(57,77,89,.11);}
+.filter-options label {font-size:13px;font-weight:700;color:#343B40;}
+.filter-options input[type="checkbox"] {width:18px;height:18px;margin:0;accent-color:#11212D!important;cursor:pointer;}
+.filter-options input[type="checkbox"]:focus-visible {outline:2px solid rgba(17,33,45,.34);outline-offset:3px;}
+.product-spec:empty {display:none;}
+.product-wish svg {width:19px;height:19px;}
+.product-wish.is-saved {color:#A83E54;background:rgba(168,62,84,.09);}
+
+/* The Home film replaces the still hero image; poster remains visible until playback begins. */
+#page-home .home-hero {background:#101820;}
+#page-home .home-hero .home-hero-fallback {position:absolute;inset:0;z-index:-3;width:100%;height:100%;object-fit:cover;object-position:center 54%;filter:none;}
+#page-home .home-hero .home-hero-video {position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:center 52%;filter:saturate(.94) contrast(1.02);}
+#page-home .home-hero::after {background:linear-gradient(0deg,rgba(17,33,45,.27),transparent 54%),linear-gradient(90deg,rgba(17,33,45,.10),transparent 72%);}
+#page-home .home-hero-content {padding:0;}
+#page-home .home-title::after {content:none;}
+#page-home .category-grid {margin-top:-38px;gap:16px;align-items:start;}
+#page-home .category-tile {min-height:100px;border-radius:28px 18px 28px 18px;}
+#page-home .category-tile.gold-tile {transform:translateY(-10px);}
+#page-home .category-tile.diamond-tile {transform:translateY(12px);border-radius:18px 28px 18px 28px;}
+#page-home .category-tile.gold-tile:hover {transform:translateY(-14px);}
+#page-home .category-tile.diamond-tile:hover {transform:translateY(8px);}
+#page-home .tile-name {font-size:30px;font-weight:900;}
+#page-home .tile-arrow {width:38px;height:38px;flex-basis:38px;border-radius:50%;}
+#page-home .home-story-strip {margin-top:40px;}
+
+/* One dock palette everywhere; no special Gold icon or section-specific active tint. */
+.dock-wrap {background:rgba(245,245,247,.92)!important;border-color:rgba(29,31,31,.10)!important;box-shadow:0 12px 34px rgba(29,31,31,.12)!important;}
+.dock-item,.dock-item.gold-item {color:#AAAAAA!important;}
+.dock-item.active,.dock-item.gold-item.active {color:#11212D!important;}
+.dock-item::after,.dock-item.active::after {background:#E9EBEF!important;}
+.dock-item.gold-item svg {stroke:currentColor!important;}
+
+@media (max-width:720px) {
+  .collection-heading {align-items:stretch;flex-direction:column;gap:12px;}
+  .collection-tools {width:100%;justify-content:stretch;}
+  .catalog-actions {display:grid;width:100%;grid-template-columns:minmax(105px,auto) minmax(0,1fr);align-items:center;gap:7px;}
+  .collection-trigger {min-width:0;width:100%;min-height:44px;padding-inline:11px;}
+  .price-sort-segment {display:flex;width:100%;min-width:0;}
+  .price-sort-option {flex:1 1 50%;min-width:0;min-height:38px;padding-inline:5px;font-size:10px;}
+  .category-shortcuts {grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:none;margin:12px 0 18px;}
+  .category-shortcuts button {min-height:42px;padding-inline:4px;font-size:12px;white-space:normal;}
+  #page-home .category-grid {margin-top:-33px;gap:10px;}
+  #page-home .category-tile {min-height:84px;padding:12px 13px;}
+  #page-home .category-tile.gold-tile {transform:translateY(-7px);}
+  #page-home .category-tile.diamond-tile {transform:translateY(8px);}
+  #page-home .tile-name {font-size:24px;}
+  #page-home .me-gallery-panel {margin:14px 0 22px;padding:19px 11px 10px;border-radius:23px;}
+  #page-home .galaxy-float-stage {height:340px;}
+  #page-home .galaxy-float-card {width:clamp(66px,18vw,86px);height:clamp(90px,25vw,116px);border-radius:16px;}
+}
+@media (max-width:390px) {
+  .catalog-actions {grid-template-columns:96px minmax(0,1fr);gap:6px;}
+  .collection-trigger {font-size:9px;padding-inline:8px;}
+  .price-sort-option {font-size:9px;letter-spacing:-.02em;}
+  .category-shortcuts button {font-size:11px;}
+  #page-home .category-tile {padding:9px;gap:7px;}
+  #page-home .tile-name {font-size:22px;}
+  #page-home .galaxy-float-stage {height:320px;}
+  #page-home .galaxy-float-card {width:66px;height:90px;}
+}
+@media (prefers-reduced-motion:reduce) {
+  .price-sort-option,.category-shortcuts button,#page-home .category-tile {transition:none!important;}
+  #page-home .galaxy-float-card {animation:none!important;}
+}
+</style>
+
+
+<style id="galaxy-finishing-pass-2026-12">
+/* Dock: larger iOS-like glyphs; active highlight fills the complete tab hit-area. */
+.dock-wrap {width:min(410px,calc(100% - 24px));padding:4px!important;}
+.dock {grid-template-columns:repeat(4,minmax(0,1fr));gap:3px!important;}
+.dock-item {
+  min-width:0;min-height:66px!important;padding:6px 3px!important;gap:4px!important;
+  border-radius:999px!important;overflow:hidden!important;isolation:isolate;
+}
+.dock-item::after {
+  content:""!important;display:block!important;position:absolute!important;z-index:-1!important;
+  top:2px!important;right:2px!important;bottom:2px!important;left:2px!important;
+  width:auto!important;height:auto!important;margin:0!important;border:0!important;border-radius:999px!important;
+  background:#E9EBEF!important;box-shadow:none!important;transform:scale(.94)!important;opacity:0!important;
+  transition:transform .22s cubic-bezier(.2,.75,.25,1),opacity .18s ease!important;
+}
+.dock-item.active::after {opacity:1!important;transform:scale(1)!important;}
+.dock-item svg {width:25px!important;height:25px!important;stroke-width:1.9!important;}
+.dock-item span {font-size:9px!important;font-weight:800!important;line-height:1.1;}
+
+/* Gold and Diamond category selector: one tidy row, then a balanced 3-column unfold. */
+.category-shortcuts {
+  position:relative;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  align-items:stretch;gap:5px!important;width:100%;max-width:760px;margin:12px 0 20px!important;
+  padding:5px!important;overflow:hidden!important;border-radius:18px!important;
+}
+.category-shortcuts .category-main {order:1;}
+.category-shortcuts .category-more-toggle {order:2;}
+.category-shortcuts .category-extra {display:none!important;order:3;}
+.category-shortcuts button {
+  min-width:0!important;min-height:44px!important;padding:0 8px!important;border-radius:13px!important;
+  display:flex;align-items:center;justify-content:center;gap:5px;
+  font-family:"Outfit",sans-serif!important;font-size:13px!important;font-weight:800!important;
+  line-height:1.1;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;
+}
+.category-shortcuts .category-more-toggle {
+  border:1px solid rgba(var(--accent-rgb),.14)!important;background:rgba(var(--accent-rgb),.055)!important;
+  color:var(--accent)!important;
+}
+.category-shortcuts .category-more-toggle span {font-size:16px;line-height:1;font-weight:500;}
+html[data-theme="gold"] .category-shortcuts .category-more-toggle {color:#795B37!important;background:#F1E8DA!important;border-color:rgba(121,91,55,.15)!important;}
+html[data-theme="diamond"] .category-shortcuts .category-more-toggle {color:#526773!important;background:#EDF2F4!important;border-color:rgba(82,103,115,.15)!important;}
+.category-shortcuts.is-expanded {
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;overflow:visible!important;
+}
+.category-shortcuts.is-expanded .category-extra {display:flex!important;}
+.category-shortcuts.is-expanded .category-more-toggle {order:99;grid-column:1/-1;justify-self:center;min-width:104px;min-height:34px!important;margin-top:2px;}
+html[data-theme="gold"] .category-shortcuts button.active {color:#FBF8F1!important;background:#795B37!important;border-color:#795B37!important;}
+html[data-theme="diamond"] .category-shortcuts button.active {color:#fff!important;background:#526773!important;border-color:#526773!important;}
+
+/* Keep the same jewellery types/order on both collection pages and prevent a clipped last chip. */
+.category-shortcuts button:focus-visible {outline:2px solid rgba(17,33,45,.36);outline-offset:2px;}
+
+/* The gallery now belongs to Home, with the starfield artwork behind the floating cards. */
+#page-home .me-gallery-panel[hidden] {display:none!important;}
+#page-home .me-gallery-panel {
+  width:min(1120px,calc(100% - 2*var(--gutter)));margin:44px auto 28px;padding:23px 18px 14px;
+  border-radius:28px;
+}
+#page-home .me-gallery-panel .galaxy-float-stage {width:min(100%,760px);height:clamp(320px,42vw,420px);}
+#page-home .me-gallery-panel .galaxy-float-card {box-shadow:0 18px 36px rgba(0,0,0,.42),0 2px 9px rgba(255,255,255,.12);}
+#page-home .home-featured-grid {margin-top:30px;}
+
+@media(max-width:720px) {
+  .dock-wrap {width:min(410px,calc(100% - 20px));padding:4px!important;}
+  .dock-item {min-height:64px!important;padding:5px 2px!important;gap:4px!important;}
+  .dock-item svg {width:24px!important;height:24px!important;}
+  .dock-item span {font-size:8.5px!important;}
+  .category-shortcuts {grid-template-columns:repeat(4,minmax(0,1fr))!important;width:100%;max-width:none;margin:11px 0 17px!important;gap:4px!important;}
+  .category-shortcuts button {min-height:42px!important;padding:0 4px!important;font-size:11px!important;border-radius:12px!important;}
+  .category-shortcuts.is-expanded {grid-template-columns:repeat(3,minmax(0,1fr))!important;}
+  .category-shortcuts.is-expanded .category-more-toggle {grid-column:1/-1;min-height:34px!important;}
+  #page-home .me-gallery-panel {width:calc(100% - 28px);margin:30px auto 22px;padding:18px 10px 10px;border-radius:22px;}
+  #page-home .me-gallery-panel .galaxy-float-stage {height:340px;}
+}
+@media(max-width:390px) {
+  .dock-item svg {width:23px!important;height:23px!important;}
+  .dock-item span {font-size:8px!important;}
+  .category-shortcuts button {font-size:10.5px!important;}
+  #page-home .me-gallery-panel .galaxy-float-stage {height:320px;}
+}
+@media(prefers-reduced-motion:reduce) {
+  .dock-item::after {transition:none!important;}
+}
+</style>
+
+
+
+<style id="galaxy-click-home-gallery-final">
+  /* Home collections sit side by side on the same baseline; no arrow affordances. */
+  #page-home .category-grid {
+    width:min(690px,calc(100% - 34px))!important;
+    margin:-38px auto 0!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    align-items:stretch!important;
+    gap:14px!important;
+  }
+  #page-home .category-tile,
+  #page-home .category-tile.gold-tile,
+  #page-home .category-tile.diamond-tile {
+    min-height:96px!important;
+    height:96px!important;
+    align-self:stretch!important;
+    transform:none!important;
+    border-radius:23px!important;
+  }
+  #page-home .category-tile:hover,
+  #page-home .category-tile.gold-tile:hover,
+  #page-home .category-tile.diamond-tile:hover {
+    transform:translateY(-2px)!important;
+  }
+  #page-home .tile-arrow {display:none!important;}
+
+  /* Both collections use a fully rounded category tray and a pill-shaped More/Less control. */
+  .category-shortcuts {
+    border-radius:26px!important;
+    overflow:hidden!important;
+    padding:6px!important;
+  }
+  .category-shortcuts .category-more-toggle,
+  .category-shortcuts.is-expanded .category-more-toggle {
+    min-height:36px!important;
+    padding:0 17px!important;
+    border-radius:999px!important;
+    justify-self:center!important;
+  }
+  .category-shortcuts.is-expanded {border-radius:26px!important;overflow:hidden!important;}
+
+  @media(max-width:720px) {
+    #page-home .category-grid {margin-top:-32px!important;gap:10px!important;}
+    #page-home .category-tile,
+    #page-home .category-tile.gold-tile,
+    #page-home .category-tile.diamond-tile {height:84px!important;min-height:84px!important;border-radius:20px!important;}
+  }
+  @media(max-width:390px) {
+    #page-home .category-tile,
+    #page-home .category-tile.gold-tile,
+    #page-home .category-tile.diamond-tile {height:78px!important;min-height:78px!important;}
+    #page-home .tile-name {font-size:21px!important;}
+  }
+</style>
+
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="brand" type="button" data-page="home" aria-label="GALAXY home">
+        <img class="brand-mark" src="./galaxy-orbit-mark.png" alt="" width="863" height="421">
+        <span class="wordmark-wrap">
+          <svg class="wordmark" viewBox="0 0 230 54" role="img" aria-label="GALAXY">
+            <text x="1" y="39">GALAXY</text>
+          </svg>
+        </span>
+      </button>
+      <div class="header-actions">
+        <button class="glass-control icon-wrap" type="button" aria-label="Wishlist" data-action="wishlist">
+          <svg data-icon="heart"></svg><span class="count-dot" id="wishlistCount" hidden>0</span>
+        </button>
+        <button class="glass-control icon-wrap" type="button" aria-label="Open selection" data-action="bag">
+          <svg data-icon="jewel-case"></svg><span class="count-dot" id="bagCount" hidden>0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page is-active" id="page-home" aria-label="Home">
+      <div class="home-shell">
+        <div class="home-hero">
+          <img class="home-hero-fallback" src="./hero-jewellery.webp" alt="" fetchpriority="high">
+          <video class="home-hero-video" autoplay muted loop playsinline preload="auto" poster="./hero-jewellery.webp" aria-label="GALAXY JEWELS collection film">
+            <source src="./galaxy-hero.mp4" type="video/mp4">
+          </video>
+          <div class="home-hero-content"><h1 class="sr-only">GALAXY JEWELS</h1></div>
+        </div>
+        <div class="category-grid" aria-label="Shop collections">
+          <button class="category-tile gold-tile" type="button" data-page="gold" aria-label="Explore the Gold collection">
+            <span class="tile-icon"><svg data-icon="gold-bar"></svg></span>
+            <span class="tile-copy"><span class="tile-name">Gold</span></span>
+          </button>
+          <button class="category-tile diamond-tile" type="button" data-page="diamond" aria-label="Explore the Diamond collection">
+            <span class="tile-icon"><svg data-icon="gem"></svg></span>
+            <span class="tile-copy"><span class="tile-name">Diamond</span></span>
+          </button>
+        </div>
+        <section class="me-gallery-panel" aria-labelledby="meGalleryTitle">
+          <div class="me-gallery-heading"><h2 id="meGalleryTitle">GALAXY</h2></div>
+          <div class="gallery-stage">
+            <div class="galaxy-float-stage" id="mePhotoOrbit" aria-label="Floating jewellery photo gallery">
+              <div class="galaxy-float-layer" id="meOrbitTrack"></div>
+            </div>
+          </div>
+        </section>
+        <div class="product-grid home-featured-grid" id="homeFeaturedGrid" hidden></div>
+
+        <section class="appointment-feature" aria-labelledby="homeAppointmentTitle">
+          <div class="appointment-copy">
+            <span class="eyebrow">A PRIVATE GALAXY EXPERIENCE</span>
+            <h2 id="homeAppointmentTitle">Book an appointment</h2>
+            <p>Visit us for a personal jewellery viewing or a bridal consultation.</p>
+          </div>
+          <form id="appointmentForm" class="appointment-form">
+            <label class="sr-only" for="appointmentDate">Preferred date and time</label>
+            <input id="appointmentDate" name="requested_at" type="datetime-local" required>
+            <label class="sr-only" for="appointmentPurpose">Appointment purpose</label>
+            <select id="appointmentPurpose" name="purpose">
+              <option>Explore Gold jewellery</option>
+              <option>Explore Diamond jewellery</option>
+              <option>Wedding / bridal consultation</option>
+              <option>Product care / service</option>
+            </select>
+            <button class="btn btn-primary" type="submit">Request a visit <svg data-icon="arrow-up-right"></svg></button>
+          </form>
+        </section>
+        <div class="section-next-wrap"><button class="section-next" type="button" data-page="gold">NEXT <span>01 / 04</span><svg data-icon="arrow-up-right"></svg></button></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-gold" aria-label="Gold jewellery">
+      <div class="collection-shell">
+        <div class="collection-heading">
+          <div class="collection-intro"><h1 class="collection-title">Gold</h1><p>Warm tones, timeless silhouettes and everyday keepsakes.</p></div>
+          <div class="collection-tools">
+            <span class="result-count" id="goldResultCount" hidden aria-hidden="true">0 pieces</span>
+            <div class="catalog-actions">
+              <button class="btn btn-secondary collection-trigger" type="button" data-action="filters"><svg data-icon="sliders"></svg> Collection</button>
+              <div class="price-sort-segment" role="group" aria-label="Sort Gold jewellery by price">
+                <button class="price-sort-option" type="button" data-sort-collection="gold" data-sort-value="price-asc" aria-label="Price low to high" aria-pressed="false">Low → High</button>
+                <button class="price-sort-option" type="button" data-sort-collection="gold" data-sort-value="price-desc" aria-label="Price high to low" aria-pressed="false">High → Low</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="category-shortcuts" aria-label="Gold jewellery categories">
+          <button type="button" class="category-main" data-quick-filter="gold" data-category="Rings">Rings</button>
+          <button type="button" class="category-main" data-quick-filter="gold" data-category="Earrings">Earrings</button>
+          <button type="button" class="category-main" data-quick-filter="gold" data-category="Pendants">Pendants</button>
+          <button type="button" class="category-more-toggle" data-category-expand aria-expanded="false">More <span aria-hidden="true">＋</span></button>
+          <button type="button" class="category-extra" data-quick-filter="gold" data-category="Necklaces">Necklaces</button>
+          <button type="button" class="category-extra" data-quick-filter="gold" data-category="Bangles">Bangles</button>
+          <button type="button" class="category-extra" data-quick-filter="gold" data-category="Chains">Chains</button>
+          <button type="button" class="category-extra" data-quick-filter="gold" data-category="Bracelets">Bracelets</button>
+          <button type="button" class="category-extra" data-quick-filter="gold" data-category="All">All</button>
+        </div>
+        <div class="collection-layout">
+          <aside class="filter-panel" id="goldFilters"></aside>
+          <div class="product-grid" id="goldGrid">
+            <div class="empty-state"><svg data-icon="gold-bar"></svg><span>No jewellery added yet</span></div>
+          </div>
+        </div>
+        <div class="section-next-wrap"><button class="section-next" type="button" data-page="diamond">NEXT <span>02 / 04</span><svg data-icon="arrow-up-right"></svg></button></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-diamond" aria-label="Diamond jewellery">
+      <div class="collection-shell">
+        <div class="collection-heading">
+          <div class="collection-intro"><h1 class="collection-title">Diamond</h1><p>Clean lines, subtle sparkle and statement-worthy details.</p></div>
+          <div class="collection-tools">
+            <span class="result-count" id="diamondResultCount" hidden aria-hidden="true">0 pieces</span>
+            <div class="catalog-actions">
+              <button class="btn btn-secondary collection-trigger" type="button" data-action="filters"><svg data-icon="sliders"></svg> Collection</button>
+              <div class="price-sort-segment" role="group" aria-label="Sort Diamond jewellery by price">
+                <button class="price-sort-option" type="button" data-sort-collection="diamond" data-sort-value="price-asc" aria-label="Price low to high" aria-pressed="false">Low → High</button>
+                <button class="price-sort-option" type="button" data-sort-collection="diamond" data-sort-value="price-desc" aria-label="Price high to low" aria-pressed="false">High → Low</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="category-shortcuts" aria-label="Diamond jewellery categories">
+          <button type="button" class="category-main" data-quick-filter="diamond" data-category="Rings">Rings</button>
+          <button type="button" class="category-main" data-quick-filter="diamond" data-category="Earrings">Earrings</button>
+          <button type="button" class="category-main" data-quick-filter="diamond" data-category="Pendants">Pendants</button>
+          <button type="button" class="category-more-toggle" data-category-expand aria-expanded="false">More <span aria-hidden="true">＋</span></button>
+          <button type="button" class="category-extra" data-quick-filter="diamond" data-category="Necklaces">Necklaces</button>
+          <button type="button" class="category-extra" data-quick-filter="diamond" data-category="Bangles">Bangles</button>
+          <button type="button" class="category-extra" data-quick-filter="diamond" data-category="Chains">Chains</button>
+          <button type="button" class="category-extra" data-quick-filter="diamond" data-category="Bracelets">Bracelets</button>
+          <button type="button" class="category-extra" data-quick-filter="diamond" data-category="All">All</button>
+        </div>
+        <div class="collection-layout">
+          <aside class="filter-panel" id="diamondFilters"></aside>
+          <div class="product-grid" id="diamondGrid">
+            <div class="empty-state"><svg data-icon="gem"></svg><span>No jewellery added yet</span></div>
+          </div>
+        </div>
+        <div class="section-next-wrap"><button class="section-next" type="button" data-page="me">NEXT <span>03 / 04</span><svg data-icon="arrow-up-right"></svg></button></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-me" aria-label="My account">
+      <div class="me-shell">
+        <h1 class="me-title">Me</h1>
+
+        <a class="location-medallion" href="https://www.google.com/maps/search/?api=1&query=Rewa%2C%20Madhya%20Pradesh%2C%20India" target="_blank" rel="noopener" aria-label="View Rewa, Madhya Pradesh on map">
+          <span class="location-rings" aria-hidden="true"></span>
+          <span class="location-pin"><svg data-icon="map-pin"></svg></span>
+          <strong>Rewa</strong><small>MADHYA PRADESH · INDIA</small>
+          <span class="location-open">VIEW LOCATION <svg data-icon="arrow-up-right"></svg></span>
+        </a>
+        <div class="account-layout">
+          <aside class="account-card">
+            <div class="account-avatar"><svg data-icon="user-round"></svg></div>
+            <h3 id="accountName">Account</h3>
+            <p id="accountEmail"></p>
+            <div class="account-nav">
+              <button class="active" type="button" data-account="orders"><svg data-icon="package"></svg> Orders</button>
+              <button type="button" data-account="wishlist"><svg data-icon="heart"></svg> Wishlist</button>
+              <button type="button" data-account="addresses"><svg data-icon="map-pin"></svg> Addresses</button>
+              <button type="button" data-account="recently"><svg data-icon="clock"></svg> Recently viewed</button>
+              <button type="button" data-account="profile"><svg data-icon="user-round"></svg> Profile</button>
+              <button type="button" data-account="help"><svg data-icon="message-circle"></svg> Help</button>
+            </div>
+          </aside>
+          <section class="account-main-card">
+            <h2 id="accountPanelTitle">Orders</h2>
+            <p id="accountPanelCopy"></p>
+            <div class="setup-note" id="supabaseAccountNotice">Supabase not connected.</div>
+            <form class="login-form" id="loginForm">
+              <label class="sr-only" for="loginEmail">Email address</label>
+              <input id="loginEmail" type="email" autocomplete="email" placeholder="Email address" required>
+              <button class="btn btn-primary" type="submit">Continue</button>
+            </form>
+            <div class="account-list" id="accountList"></div>
+          </section>
+        </div>
+        <div class="section-next-wrap"><button class="section-next" type="button" data-page="home">BACK TO HOME <span>04 / 04</span><svg data-icon="arrow-up-right"></svg></button></div>
+
+        <footer class="site-footer">
+          <div class="footer-brand"><span class="footer-mark">G</span><span>GALAXY JEWELS</span></div>
+          <div class="footer-links">
+            <button type="button" data-action="privacy">Privacy policy</button>
+            <button type="button" data-action="terms">Terms of service</button>
+            <a href="tel:+916266312233">Contact</a>
+          </div>
+          <p>© 2026 GALAXY JEWELS™. All rights reserved.</p>
+        </footer>
+        <section class="creator-card" aria-label="Website creator information">
+          <div class="creator-card-top">
+            <div class="creator-name-block"><span class="creator-kicker">CREATOR</span><strong>Ashish Soni</strong></div>
+
+          </div>
+          <div class="creator-divider"></div>
+          <span class="creator-demo-pill">DEMO WEBSITE</span>
+          <h2>This is a demo website by Ashish Soni. Want a website like this for your shop? DM now.</h2>
+          <p>We can customise it to match your ideas, products and brand style.</p>
+          <a class="creator-whatsapp" href="https://wa.me/916266312233?text=Hi%20Ashish%2C%20I%20want%20a%20website%20for%20my%20shop." target="_blank" rel="noopener">Message on WhatsApp <span aria-hidden="true">↗</span></a>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div class="dock-wrap">
+    <nav class="dock" aria-label="Main sections">
+      <button class="dock-item active" type="button" data-page="home" aria-current="page"><svg data-icon="house"></svg><span>Home</span></button>
+      <button class="dock-item" type="button" data-page="gold" aria-label="Gold"><svg data-icon="gold-bar"></svg><span>Gold</span></button>
+      <button class="dock-item" type="button" data-page="diamond"><svg data-icon="gem"></svg><span>Diamond</span></button>
+      <button class="dock-item" type="button" data-page="me"><svg data-icon="user-round"></svg><span>Me</span></button>
+    </nav>
+  </div>
+
+  <div class="overlay" id="filterOverlay" role="dialog" aria-modal="true" aria-labelledby="filterDialogTitle">
+    <div class="dialog">
+      <div class="dialog-header"><h3 id="filterDialogTitle">Filters</h3><button class="close-button" type="button" data-close="filterOverlay" aria-label="Close filters"><svg data-icon="x"></svg></button></div>
+      <div class="dialog-body" id="mobileFilterContent"></div>
+      <div class="dialog-body" style="padding-top:0"><button class="btn btn-primary" type="button" id="applyMobileFilters" style="width:100%">Apply filters</button></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="productOverlay" role="dialog" aria-modal="true" aria-labelledby="productDialogTitle">
+    <div class="dialog">
+      <div class="dialog-header"><h3 id="productDialogTitle">Jewellery details</h3><button class="close-button" type="button" data-close="productOverlay" aria-label="Close product"><svg data-icon="x"></svg></button></div>
+      <div class="dialog-body" id="productDialogBody"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="bagOverlay" role="dialog" aria-modal="true" aria-labelledby="bagTitle">
+    <div class="dialog">
+      <div class="dialog-header"><h3 id="bagTitle">Selected pieces</h3><button class="close-button" type="button" data-close="bagOverlay" aria-label="Close selection"><svg data-icon="x"></svg></button></div>
+      <div class="dialog-body" id="bagBody"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="adminOverlay" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="dialog admin-dialog">
+      <div class="dialog-header"><div><span class="eyebrow">PRIVATE STORE TOOLS</span><h3 id="adminTitle">Add a jewellery piece</h3></div><button class="close-button" type="button" data-close="adminOverlay" aria-label="Close admin panel"><svg data-icon="x"></svg></button></div>
+      <div class="dialog-body">
+        <p class="admin-access-note" id="adminAccessNote">Private store tools. Sign in with the authorised store email.</p>
+        <form id="adminLoginForm" class="admin-form admin-auth-form">
+          <label class="admin-wide">Admin email<input id="adminLoginEmail" name="email" type="email" value="zenithweb.exe@gmail.com" autocomplete="username" required></label>
+          <label class="admin-wide">Password<input id="adminLoginPassword" name="password" type="password" autocomplete="current-password" placeholder="Enter your private password" required></label>
+          <button class="btn btn-primary admin-submit" type="submit">Unlock private studio <svg data-icon="arrow-up-right"></svg></button>
+          <button class="admin-reset-link" id="adminRequestReset" type="button">Set or reset password by email</button>
+        </form>
+        <form id="adminPasswordUpdateForm" class="admin-form admin-auth-form" hidden>
+          <label class="admin-wide">New password<input id="adminNewPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="Create a private password"></label>
+          <label class="admin-wide">Confirm password<input id="adminConfirmPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="Enter it again"></label>
+          <button class="btn btn-primary admin-submit" type="submit">Save password</button>
+        </form>
+        <form id="adminProductForm" class="admin-form" hidden>
+          <div class="admin-form-grid">
+            <label>Product name<input name="name" required maxlength="120" placeholder="e.g. Aurora Diamond Ring"></label>
+            <label>Collection<select name="collection" required><option value="gold">Gold</option><option value="diamond">Diamond</option></select></label>
+            <label>Jewellery type<select name="product_type"><option>Rings</option><option>Earrings</option><option>Pendants</option><option>Necklaces</option><option>Bangles</option><option>Chains</option><option>Bracelets</option></select></label>
+            <label>SKU / product code<input name="sku" maxlength="60" placeholder="Optional code"></label>
+            <label>Price (₹)<input name="price" type="number" min="0" step="1" placeholder="Enter price"></label>
+            <label>Purity<input name="purity" placeholder="e.g. 22K / 18K"></label>
+            <label>Gross weight (g)<input name="gross_weight_g" type="number" min="0" step="0.001" placeholder="0.000"></label>
+            <label>Net gold weight (g)<input name="net_gold_weight_g" type="number" min="0" step="0.001" placeholder="0.000"></label>
+            <label>Diamond weight (ct)<input name="diamond_carat" type="number" min="0" step="0.01" placeholder="0.00"></label>
+            <label>Diamond type<select name="diamond_origin"><option value="">Not applicable</option><option>Natural</option><option>Lab-grown</option></select></label>
+            <label>Diamond shape<input name="diamond_shape" placeholder="Round, Oval, Pear…"></label>
+            <label>Occasion<input name="occasion" placeholder="Everyday, Wedding…"></label>
+          </div>
+          <label class="admin-wide">Product description<textarea name="description" rows="3" maxlength="1200" placeholder="Material, finish and design details"></textarea></label>
+          <label class="admin-upload"><span class="upload-symbol"><svg data-icon="package"></svg></span><span><strong>Product image</strong><small>Choose a clear JPG, PNG or WebP image (max 8 MB)</small></span><input name="product_image" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+          <div class="admin-image-preview" id="adminImagePreview" hidden><img id="adminImagePreviewImg" alt="Selected product preview"><span id="adminImagePreviewName"></span></div>
+          <p class="admin-upload-feedback" id="adminUploadFeedback" role="status" aria-live="polite">Images are uploaded to Supabase Storage, then linked to the product record.</p>
+          <label class="admin-check"><input name="is_featured" type="checkbox"> Feature this piece on Home</label>
+          <button class="btn btn-primary admin-submit" type="submit">Upload & publish <svg data-icon="arrow-up-right"></svg></button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="legalOverlay" role="dialog" aria-modal="true" aria-labelledby="legalTitle">
+    <div class="dialog legal-dialog">
+      <div class="dialog-header"><h3 id="legalTitle">Information</h3><button class="close-button" type="button" data-close="legalOverlay" aria-label="Close"><svg data-icon="x"></svg></button></div>
+      <div class="dialog-body" id="legalBody"></div>
+    </div>
+  </div>
+
+  <div class="gallery-lightbox" id="galleryLightbox" hidden role="dialog" aria-modal="true" aria-label="Jewellery photograph">
+    <button class="gallery-lightbox-close" type="button" data-gallery-close aria-label="Close photograph">×</button>
+    <figure><img id="galleryLightboxImg" alt="Jewellery photograph"><figcaption id="galleryLightboxCaption"></figcaption></figure>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    'use strict';
+
+    /* Add your Supabase project URL and publishable key here after creating the project.
+       Never put a service_role / secret key in this file. */
+    const GALAXY_CONFIG = {
+      supabaseUrl: 'https://ggzmsivylnlabrjcwncq.supabase.co',
+      supabasePublishableKey: 'sb_publishable_-EFwYXHCI7eYQRHMm5BGCg_yvAJqhQ2',
+      productsTable: 'products',
+      storageBucket: 'galaxy-jewellery',
+      ordersTable: 'orders',
+      whatsappNumber: '916266312233',
+      adminEmail: 'zenithweb.exe@gmail.com'
+    };
+
+    const ICONS = {
+      search: '<circle cx="11" cy="11" r="7.1"/><path d="m16.2 16.2 4.3 4.3"/>',
+      heart: '<path d="M20.8 8.8c0 5.1-8.8 10.3-8.8 10.3S3.2 13.9 3.2 8.8a4.8 4.8 0 0 1 8.8-2.6 4.8 4.8 0 0 1 8.8 2.6Z"/>',
+      saved: '<path d="M7 4.5h10A1.5 1.5 0 0 1 18.5 6v14L12 16.2 5.5 20V6A1.5 1.5 0 0 1 7 4.5Z"/><path d="M9 8.5h6"/>',
+      bag: '<path d="M4 10h16l-1.2 10H5.2L4 10Z"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="m12 12-2 2 2 2 2-2-2-2Z"/>',
+      'jewel-case': '<path d="M4 10h16l-1.2 10H5.2L4 10Z"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="m12 12-2 2 2 2 2-2-2-2Z"/>',
+      'arrow-up-right': '<path d="M7 17 17 7M7 7h10v10"/>',
+      sparkles: '<path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3Z"/><path d="m19 14 .9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9L19 14Z"/>',
+      'badge-check': '<path d="M12 3 14.3 4l2.5-.1 1.1 2.2 2 1.5-.6 2.4.6 2.4-2 1.5-1.1 2.2-2.5-.1L12 17l-2.3-1-2.5.1-1.1-2.2-2-1.5.6-2.4-.6-2.4 2-1.5 1.1-2.2 2.5.1L12 3Z"/><path d="m8.5 10.5 2.2 2.2 4.8-4.8"/>',
+      'message-circle': '<path d="M20 11.5a7.7 7.7 0 0 1-8 7.5 8.7 8.7 0 0 1-3.7-.8L4 20l1.2-3.8A7.2 7.2 0 0 1 4 11.5 7.7 7.7 0 0 1 12 4a7.7 7.7 0 0 1 8 7.5Z"/>',
+      house: '<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V10Z"/>',
+      gem: '<path d="M6.5 3.5h11l4 5.3L12 21 2.5 8.8l4-5.3Z"/><path d="m2.5 8.8 19 0M6.5 3.5l5.5 17.5 5.5-17.5M6.5 3.5l5.5 5.3 5.5-5.3"/>',
+      'gold-bar': '<path d="M4.5 8.5 8 4h8l3.5 4.5-2.1 11H6.6L4.5 8.5Z"/><path d="M4.5 8.5h15M8 4l2 4.5M16 4l-2 4.5"/>',
+      'user-round': '<circle cx="12" cy="8" r="3.4"/><path d="M5 20a7 7 0 0 1 14 0"/>',
+      sliders: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+      'arrow-down-up': '<path d="m7 3-3 3 3 3M4 6h11M17 21l3-3-3-3m3 3H9"/>' ,
+      package: '<path d="m12 3 9 4.5v9L12 21l-9-4.5v-9L12 3Z"/><path d="m3.5 7.8 8.5 4.4 8.5-4.4M12 12.2V21M7.5 5.2l9 4.5"/>',
+      x: '<path d="m6 6 12 12M18 6 6 18"/>',
+      'loader-circle': '<path d="M20 12a8 8 0 1 1-2.35-5.65"/><path d="M20 4v5h-5"/>',
+      'chevron-right': '<path d="m9 18 6-6-6-6"/>',
+      clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.2 2"/>',
+      'calendar-check': '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-13 5 2 2 4-4"/>',
+      'map-pin': '<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>' ,
+      phone: '<path d="M7 3.8h2.2l1.4 4-1.8 1.8a14.5 14.5 0 0 0 5.6 5.6l1.8-1.8 4 1.4V17a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 5 6a2 2 0 0 1 2-2.2Z"/>',
+      'shield-check': '<path d="M12 3 19 6v5c0 4.7-3 8-7 10-4-2-7-5.3-7-10V6l7-3Z"/><path d="m8.5 11.5 2.2 2.2 4.8-4.8"/>',
+      moon: '<path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/>',
+      sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>'
+    };
+    function iconMarkup(name, extra='') {
+      const paths = ICONS[name] || ICONS.gem;
+      return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra}>${paths}</svg>`;
+    }
+    document.querySelectorAll('svg[data-icon]').forEach(node => {
+      node.outerHTML = iconMarkup(node.dataset.icon);
+    });
+
+    const state = {
+      page: 'home',
+      products: { gold: [], diamond: [] },
+      filters: { gold: {}, diamond: {} },
+      sort: { gold: 'featured', diamond: 'featured' },
+      wishlist: readStore('galaxy-wishlist', []),
+      bag: readStore('galaxy-bag', []),
+      activeProduct: null,
+      supabase: null,
+      session: null,
+      adminPasswordRecovery: false,
+      accountTab: 'orders',
+      activeFilterCollection: 'gold',
+      wishlistLoadedFor: null,
+      recentlyViewed: readStore('galaxy-recent', []),
+      galleryItems: []
+    };
+    const $ = (selector, root=document) => root.querySelector(selector);
+    const $$ = (selector, root=document) => [...root.querySelectorAll(selector)];
+    function readStore(key, fallback) { try { const v = JSON.parse(localStorage.getItem(key)); return v ?? fallback; } catch { return fallback; } }
+    function writeStore(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* Storage may be unavailable. */ } }
+    function escapeHTML(value='') { return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+    function money(value) { const amount = Number(value); return Number.isFinite(amount) ? new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(amount) : 'Price on request'; }
+    function toast(message) { const node = $('#toast'); node.textContent = message; node.classList.add('show'); clearTimeout(toast.timer); toast.timer = setTimeout(() => node.classList.remove('show'), 2600); }
+    function configured() { return GALAXY_CONFIG.supabaseUrl.startsWith('https://') && !GALAXY_CONFIG.supabaseUrl.includes('YOUR_PROJECT_ID') && GALAXY_CONFIG.supabasePublishableKey && !GALAXY_CONFIG.supabasePublishableKey.includes('YOUR_SUPABASE'); }
+    function setPage(page) {
+      if (!['home','gold','diamond','me'].includes(page)) return;
+      state.page = page;
+      document.documentElement.dataset.theme = page;
+      document.querySelector('meta[name="theme-color"]').content = ({home:'#F5F5F7',gold:'#F2EBDD',diamond:'#F3F6F8',me:'#F5F5F7'})[page] || '#F5F5F7';
+      $$('.page').forEach(p => p.classList.toggle('is-active', p.id === `page-${page}`));
+      $$('[data-page]').forEach(button => {
+        const active = button.dataset.page === page;
+        button.classList.toggle('active', active);
+        if (button.classList.contains('dock-item')) active ? button.setAttribute('aria-current','page') : button.removeAttribute('aria-current');
+        if (button.closest('.desktop-nav')) button.classList.toggle('is-active', active);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (page === 'gold' || page === 'diamond') ensureProducts(page);
+      if (page === 'home') {
+        renderMeGallery();
+        Promise.all([ensureProducts('gold'), ensureProducts('diamond')]).then(renderMeGallery);
+      }
+      if (page === 'me') refreshAccount();
+    }
+    function supabaseInit() {
+      if (!configured() || !window.supabase?.createClient) return;
+      state.supabase = window.supabase.createClient(GALAXY_CONFIG.supabaseUrl, GALAXY_CONFIG.supabasePublishableKey, {
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+      });
+      state.supabase.auth.getSession().then(({ data }) => { state.session = data.session; refreshAccount(); });
+      state.supabase.auth.onAuthStateChange((event, session) => { state.session = session; if (event === 'PASSWORD_RECOVERY') { state.adminPasswordRecovery = true; setTimeout(() => { syncAdminPanel(); openOverlay('adminOverlay'); }, 0); } setTimeout(() => { refreshAccount(); syncAdminPanel(); }, 0); });
+    }
+    const loaded = { gold: false, diamond: false };
+    async function ensureProducts(collection, force=false) {
+      if (!state.supabase) {
+        renderGrid(collection);
+        setResultCount(collection, '0 pieces');
+        return;
+      }
+      if (loaded[collection] && !force) { renderGrid(collection); return; }
+      setResultCount(collection, 'Loading your collection…');
+      try {
+        const { data, error } = await state.supabase.from(GALAXY_CONFIG.productsTable)
+          .select('*').eq('collection', collection).eq('is_active', true).order('created_at', { ascending: false }).limit(500);
+        if (error) throw error;
+        state.products[collection] = data || [];
+        loaded[collection] = true;
+        renderGrid(collection);
+        renderHomeFeatured();
+        renderMeGallery();
+      } catch (error) {
+        console.error('GALAXY catalogue:', error);
+        renderGrid(collection, `Could not load the ${collection} catalogue. Check the Supabase table, connection and read policy.`);
+        setResultCount(collection, 'Catalogue connection needs attention');
+      }
+    }
+    function setResultCount(collection, message) { const node = $(`#${collection}ResultCount`); if (node) { node.textContent = message; node.hidden = true; } }
+
+    const JEWELLERY_TYPES = ['Rings','Earrings','Pendants','Necklaces','Bangles','Chains','Bracelets'];
+    const FILTERS = {
+      gold: [{ key:'product_type', title:'Jewellery type', type:'checks', options:JEWELLERY_TYPES }],
+      diamond: [{ key:'product_type', title:'Jewellery type', type:'checks', options:JEWELLERY_TYPES }]
+    };
+    function renderFilterPanel(collection, target) {
+      const defs = FILTERS[collection];
+      const filters = state.filters[collection];
+      target.innerHTML = `<div class="filter-top"><strong>Refine by</strong><button class="filter-reset" type="button" data-reset-filters="${collection}">Reset all</button></div>` + defs.map((def, index) => {
+        if (def.type === 'checks') {
+          const selected = filters[def.key] || [];
+          return `<details class="filter-group" ${index < 2 ? 'open' : ''}><summary>${escapeHTML(def.title)}</summary><div class="filter-options">${def.options.map(option => `<label><input type="checkbox" data-filter-collection="${collection}" data-filter-key="${def.key}" value="${escapeHTML(option)}" ${selected.includes(option) ? 'checked' : ''}>${escapeHTML(option)}</label>`).join('')}</div></details>`;
+        }
+        const key = def.key;
+        const range = filters[key] || {};
+        const prefix = def.suffix === '₹' ? '₹' : '';
+        return `<details class="filter-group" ${index < 2 ? 'open' : ''}><summary>${escapeHTML(def.title)}</summary><div class="filter-range"><input aria-label="Minimum ${escapeHTML(def.title)}" type="number" min="${def.min}" max="${def.max}" step="${def.step}" placeholder="${prefix}${def.min}" data-range-collection="${collection}" data-range-key="${key}" data-range-side="min" value="${range.min ?? ''}"><input aria-label="Maximum ${escapeHTML(def.title)}" type="number" min="${def.min}" max="${def.max}" step="${def.step}" placeholder="${prefix}${def.max}${def.suffix === 'g' ? 'g' : def.suffix === 'ct' ? 'ct' : ''}" data-range-collection="${collection}" data-range-key="${key}" data-range-side="max" value="${range.max ?? ''}"></div></details>`;
+      }).join('');
+    }
+    function buildFilters() {
+      renderFilterPanel('gold', $('#goldFilters'));
+      renderFilterPanel('diamond', $('#diamondFilters'));
+    }
+    function productValue(product, key) {
+      const aliases = { product_type: ['product_type','category'], purity: ['purity','gold_purity'], metal_colour: ['metal_colour','metal_color'], carat: ['diamond_carat','total_diamond_carat'], weight: ['net_gold_weight_g','gross_weight_g','gold_weight_g'] };
+      const keys = aliases[key] || [key];
+      for (const k of keys) if (product[k] !== undefined && product[k] !== null && product[k] !== '') return product[k];
+      return '';
+    }
+    function normalized(value) { return String(value ?? '').trim().toLowerCase().replace(/[-_]/g,' ').replace(/\s+/g,' '); }
+    function matchesFilters(product, collection) {
+      const filters = state.filters[collection];
+      for (const [key, chosen] of Object.entries(filters)) {
+        if (Array.isArray(chosen)) {
+          if (chosen.length) {
+            const raw = productValue(product, key);
+            const values = (Array.isArray(raw) ? raw : String(raw ?? '').split(/[,;|]/)).map(normalized).filter(Boolean);
+            if (!chosen.some(choice => values.includes(normalized(choice)))) return false;
+          }
+        } else if (chosen && typeof chosen === 'object') {
+          const value = Number(productValue(product, key));
+          if (!Number.isFinite(value)) return false;
+          if (chosen.min !== undefined && chosen.min !== '' && value < Number(chosen.min)) return false;
+          if (chosen.max !== undefined && chosen.max !== '' && value > Number(chosen.max)) return false;
+        }
+      }
+      return true;
+    }
+    function filteredProducts(collection) {
+      let list = state.products[collection].filter(product => matchesFilters(product, collection));
+      const sort = state.sort[collection];
+      if (sort === 'price-asc') list.sort((a,b) => Number(a.price||0)-Number(b.price||0));
+      if (sort === 'price-desc') list.sort((a,b) => Number(b.price||0)-Number(a.price||0));
+      if (sort === 'newest') list.sort((a,b) => new Date(b.created_at||0)-new Date(a.created_at||0));
+      if (sort === 'featured') list.sort((a,b) => Number(Boolean(b.is_featured))-Number(Boolean(a.is_featured)));
+      return list;
+    }
+    function imageFor(product) { return Array.isArray(product.images) ? product.images[0] : (product.image_url || ''); }
+    function productSpecs() { return ''; }
+    function productCard(product, collection) {
+      const id = product.id || product.sku || product.slug || product.name;
+      const saved = state.wishlist.includes(String(id));
+      const image = imageFor(product);
+      const featured = product.is_featured ? '<span class="product-badge">Featured</span>' : '';
+      return `<article class="product-card" data-product-id="${escapeHTML(id)}"><div class="product-media">${image ? `<img src="${escapeHTML(image)}" alt="${escapeHTML(product.name || 'GALAXY jewellery design')}" loading="lazy">` : `<div class="product-placeholder">${iconMarkup(collection === 'gold' ? 'gold-bar' : 'gem')}</div>`}${featured}<button class="glass-control product-wish ${saved ? 'is-saved' : ''}" type="button" data-wish="${escapeHTML(id)}" aria-label="${saved ? 'Remove from' : 'Add to'} wishlist">${iconMarkup('heart')}</button></div><div class="product-info"><div class="product-meta">${escapeHTML(product.product_type || product.category || 'Jewellery')}</div><h3 class="product-name">${escapeHTML(product.name || 'Untitled design')}</h3><div class="product-spec">${escapeHTML(productSpecs(product, collection))}</div><div class="product-bottom"><span class="product-price">${product.is_price_on_request ? 'Price on request' : money(product.price)}</span><button class="product-open" type="button" data-open-product="${escapeHTML(id)}" data-collection="${collection}" aria-label="View ${escapeHTML(product.name || 'product')} details">${iconMarkup('arrow-up-right')}</button></div></div></article>`;
+    }
+    function renderGrid(collection, errorMessage='') {
+      const grid = $(`#${collection}Grid`);
+      const list = filteredProducts(collection);
+      setResultCount(collection, `${list.length} ${list.length === 1 ? 'piece' : 'pieces'}`);
+      if (!list.length) {
+        const title = errorMessage ? 'Catalogue unavailable' : state.products[collection].length ? 'No matching pieces' : (collection === 'gold' ? 'The Gold Edit' : 'The Diamond Edit');
+        const helper = errorMessage ? escapeHTML(errorMessage) : state.products[collection].length ? 'Adjust your collection selections to explore more pieces.' : 'New designs will appear here as they are added.';
+        grid.innerHTML = `<div class="empty-state ${errorMessage ? 'load-error' : ''}">${iconMarkup(errorMessage ? 'loader-circle' : collection === 'gold' ? 'gold-bar' : 'gem')}<span>${title}</span><small>${helper}</small>${!errorMessage && state.products[collection].length ? `<button class="btn btn-secondary btn-small" type="button" data-reset-filters="${collection}">Clear filters</button>` : ''}</div>`;
+      } else grid.innerHTML = list.map(p => productCard(p, collection)).join('');
+    }
+    function renderHomeFeatured() {
+      const grid = $('#homeFeaturedGrid');
+      const all = [...state.products.gold.map(p => ({...p,__collection:'gold'})), ...state.products.diamond.map(p => ({...p,__collection:'diamond'}))].filter(p => p.is_featured).slice(0,4);
+      if (!all.length) { grid.hidden = true; grid.innerHTML = ''; return; }
+      grid.hidden = false;
+      grid.innerHTML = all.map(p => productCard(p,p.__collection)).join('');
+    }
+    function refreshCounts() {
+      const wish = $('#wishlistCount'), bag = $('#bagCount');
+      if (wish) { wish.textContent = state.wishlist.length; wish.hidden = state.wishlist.length === 0; }
+      if (bag) { bag.textContent = state.bag.length; bag.hidden = state.bag.length === 0; }
+    }
+    async function toggleWishlist(id) {
+      id = String(id);
+      const alreadySaved = state.wishlist.includes(id);
+      if (state.supabase && state.session && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)) {
+        const request = alreadySaved
+          ? state.supabase.from('customer_wishlist').delete().eq('user_id', state.session.user.id).eq('product_id', id)
+          : state.supabase.from('customer_wishlist').insert({ user_id: state.session.user.id, product_id: id });
+        const { error } = await request;
+        if (error) { toast(`Wishlist sync failed: ${error.message}`); return; }
+      }
+      state.wishlist = alreadySaved ? state.wishlist.filter(x => x !== id) : [...state.wishlist,id];
+      writeStore('galaxy-wishlist', state.wishlist); refreshCounts();
+      ['gold','diamond'].forEach(collection => renderGrid(collection));
+      if ($('#accountPanelTitle')?.textContent.toLowerCase().includes('saved')) renderAccountTab();
+      toast(alreadySaved ? 'Removed from wishlist' : 'Added to wishlist');
+    }
+    function findProduct(id, collection) { return (collection ? state.products[collection] : [...state.products.gold,...state.products.diamond]).find(p => String(p.id || p.sku || p.slug || p.name) === String(id)); }
+    function openProduct(id, collection) {
+      const p = findProduct(id, collection); if (!p) return;
+      state.activeProduct = {...p, __collection: collection || p.collection || 'gold'};
+      const recentId = String(p.id || p.sku || p.slug || p.name);
+      state.recentlyViewed = [recentId, ...state.recentlyViewed.filter(x => x !== recentId)].slice(0,20);
+      writeStore('galaxy-recent', state.recentlyViewed);
+      const image = imageFor(p); const col = state.activeProduct.__collection;
+      const specs = p.product_type || p.category ? [['Jewellery type', p.product_type || p.category]] : [];
+      $('#productDialogBody').innerHTML = `<div class="product-dialog-grid"><div class="product-dialog-image">${image ? `<img src="${escapeHTML(image)}" alt="${escapeHTML(p.name || 'Jewellery')}"/>` : iconMarkup(col === 'gold' ? 'gold-bar' : 'gem')}</div><div class="product-dialog-copy"><span class="eyebrow">${escapeHTML(col)} collection${p.sku ? ` · ${escapeHTML(p.sku)}` : ''}</span><h2>${escapeHTML(p.name || 'Jewellery design')}</h2><strong>${p.is_price_on_request ? 'Price on request' : money(p.price)}</strong><p>${escapeHTML(p.description || 'Contact GALAXY for further product details and availability.')}</p><div class="spec-list">${specs.map(([k,v]) => `<div class="spec-item"><span>${escapeHTML(k)}</span><strong>${escapeHTML(v)}</strong></div>`).join('') || '<div class="spec-item"><span>Specifications</span><strong>Available on request</strong></div>'}</div><div class="account-actions"><button class="btn btn-primary" type="button" data-add-bag="${escapeHTML(p.id || p.sku || p.slug || p.name)}" data-collection="${col}">Add to selection <svg data-icon="jewel-case"></svg></button><button class="btn btn-secondary" type="button" data-wish="${escapeHTML(p.id || p.sku || p.slug || p.name)}">Wishlist <svg data-icon="heart"></svg></button></div></div></div>`;
+      $('#productDialogBody').querySelectorAll('svg[data-icon]').forEach(n => n.outerHTML = iconMarkup(n.dataset.icon));
+      openOverlay('productOverlay');
+    }
+    function addToBag(id, collection) {
+      const p = findProduct(id, collection); if (!p) return;
+      const key = String(p.id || p.sku || p.slug || p.name);
+      if (!state.bag.includes(key)) state.bag.push(key);
+      writeStore('galaxy-bag', state.bag); refreshCounts(); renderBag(); toast('Added to your selection');
+    }
+    function renderBag() {
+      const items = state.bag.map(id => findProduct(id)).filter(Boolean);
+      if (!items.length) { $('#bagBody').innerHTML = `<div class="empty-state">${iconMarkup('jewel-case')}<span>No pieces selected</span></div>`; $('#bagBody').querySelectorAll('svg[data-icon]').forEach(n => n.outerHTML = iconMarkup(n.dataset.icon)); return; }
+      $('#bagBody').innerHTML = items.map(p => `<div class="bag-row"><div class="bag-thumb">${imageFor(p) ? `<img src="${escapeHTML(imageFor(p))}" alt="">` : ''}</div><div><strong>${escapeHTML(p.name)}</strong><span>${money(p.price)} · ${escapeHTML(p.sku || p.collection || '')}</span></div><button class="remove-item" type="button" data-remove-bag="${escapeHTML(p.id || p.sku || p.slug || p.name)}">Remove</button></div>`).join('') + `<div class="account-actions"><button class="btn btn-primary" type="button" data-action="send-enquiry">Enquire about selection <svg data-icon="arrow-up-right"></svg></button></div><p class="muted" style="font-size:9px;line-height:1.7">This is an enquiry selection, not a confirmed order or payment. The store will confirm availability and final pricing.</p>`;
+      $('#bagBody').querySelectorAll('svg[data-icon]').forEach(n => n.outerHTML = iconMarkup(n.dataset.icon));
+    }
+    function openOverlay(id) { const el = $(`#${id}`); if (!el) return; el.classList.add('open'); document.body.style.overflow = 'hidden'; const focusable = el.querySelector('button, input, select'); focusable?.focus({preventScroll:true}); }
+    function closeOverlay(id) { const el = $(`#${id}`); if (!el) return; el.classList.remove('open'); if (!$('.overlay.open')) document.body.style.overflow = ''; }
+
+    function collectFilterInputs(root) {
+      const controls = $$('[data-filter-collection], [data-range-collection]', root);
+      for (const input of controls) {
+        const collection = input.dataset.filterCollection || input.dataset.rangeCollection;
+        const key = input.dataset.filterKey || input.dataset.rangeKey;
+        if (!collection || !key) continue;
+        if (input.type === 'checkbox') {
+          const checked = $$(`[data-filter-collection="${collection}"][data-filter-key="${key}"]:checked`, root).map(n => n.value);
+          state.filters[collection][key] = checked;
+        } else {
+          state.filters[collection][key] ||= {};
+          const val = input.value.trim();
+          if (val === '') delete state.filters[collection][key][input.dataset.rangeSide];
+          else state.filters[collection][key][input.dataset.rangeSide] = Number(val);
+          if (!Object.keys(state.filters[collection][key]).length) delete state.filters[collection][key];
+        }
+      }
+      ['gold','diamond'].forEach(collection => renderGrid(collection));
+    }
+    function resetFilters(collection) {
+      state.filters[collection] = {};
+      $$(`[data-quick-filter="${collection}"]`).forEach(button => button.classList.remove('active'));
+      renderFilterPanel(collection, $(`#${collection}Filters`));
+      if ($('#filterOverlay').classList.contains('open')) renderFilterPanel(collection, $('#mobileFilterContent'));
+      renderGrid(collection);
+    }
+    function openFilters() {
+      const collection = state.page === 'diamond' ? 'diamond' : 'gold';
+      state.activeFilterCollection = collection;
+      $('#filterDialogTitle').textContent = `${collection === 'gold' ? 'Gold' : 'Diamond'} collection`;
+      $('#mobileFilterContent').innerHTML = '';
+      renderFilterPanel(collection, $('#mobileFilterContent'));
+      openOverlay('filterOverlay');
+    }
+
+    async function refreshAccount() {
+      const email = state.session?.user?.email;
+      if ($('#adminAccessNote')) $('#adminAccessNote').textContent = email ? `Signed in as ${email}. Supabase permissions decide whether this account can upload and publish.` : 'Sign in from ME first. Product and image writes are protected by Supabase Row Level Security.';
+      if (state.session && state.supabase && state.wishlistLoadedFor !== state.session.user.id) {
+        const { data, error } = await state.supabase.from('customer_wishlist').select('product_id').eq('user_id', state.session.user.id);
+        if (!error) {
+          state.wishlist = (data || []).map(row => String(row.product_id));
+          writeStore('galaxy-wishlist', state.wishlist);
+          refreshCounts();
+        }
+        state.wishlistLoadedFor = state.session.user.id;
+      }
+      $('#accountName').textContent = email ? (email.split('@')[0] || 'Welcome back') : 'Your account';
+      $('#accountEmail').textContent = email || '';
+      $('#supabaseAccountNotice').style.display = state.supabase ? 'none' : 'block';
+      $('#loginForm').style.display = (!state.supabase || state.session) ? 'none' : 'flex';
+      if (!state.supabase) { $('#accountPanelCopy').textContent = ''; renderAccountTab(); return; }
+      if (state.session) { $('#accountPanelCopy').textContent = ''; await renderAccountTab(); }
+      else { $('#accountPanelCopy').textContent = 'Enter your email for a secure sign-in link.'; renderAccountTab(); }
+    }
+    async function renderAccountTab() {
+      const titleMap = { orders:'Orders', wishlist:'Wishlist', appointments:'Appointments', addresses:'Addresses', recently:'Recently viewed', profile:'Profile', help:'Help' };
+      $('#accountPanelTitle').textContent = titleMap[state.accountTab];
+      $$('.account-nav button').forEach(b => b.classList.toggle('active', b.dataset.account === state.accountTab));
+      const list = $('#accountList');
+      if (state.accountTab === 'wishlist') {
+        const saved = state.wishlist.map(id => findProduct(id)).filter(Boolean);
+        list.innerHTML = saved.length ? saved.map(p => `<div class="account-list-item"><div><strong>${escapeHTML(p.name)}</strong><span>${escapeHTML(p.collection || 'Jewellery')} · ${money(p.price)}</span></div><button class="text-link" type="button" data-open-product="${escapeHTML(p.id || p.sku || p.slug || p.name)}" data-collection="${p.collection}">View ${iconMarkup('arrow-up-right')}</button></div>`).join('') : '<p class="muted" style="font-size:10px">No saved pieces yet.</p>';
+        list.querySelectorAll('svg[data-icon]').forEach(n => n.outerHTML = iconMarkup(n.dataset.icon)); return;
+      }
+      if (state.accountTab === 'recently') {
+        const recent = state.recentlyViewed.map(id => findProduct(id)).filter(Boolean);
+        list.innerHTML = recent.length ? recent.map(p => `<div class="account-list-item"><div><strong>${escapeHTML(p.name)}</strong><span>${escapeHTML(p.collection || 'Jewellery')} · ${money(p.price)}</span></div><button class="text-link" type="button" data-open-product="${escapeHTML(p.id || p.sku || p.slug || p.name)}" data-collection="${escapeHTML(p.collection || '')}">View ${iconMarkup('arrow-up-right')}</button></div>`).join('') : '<p class="muted" style="font-size:10px">No recently viewed pieces.</p>';
+        list.querySelectorAll('svg[data-icon]').forEach(n => n.outerHTML = iconMarkup(n.dataset.icon)); return;
+      }
+      if (state.accountTab === 'addresses') {
+        if (!state.session) { list.innerHTML = '<p class="muted" style="font-size:10px">Sign in to save and view your delivery addresses.</p>'; return; }
+        const { data, error } = await state.supabase.from('customer_addresses').select('id,full_name,phone,line1,line2,city,state,postal_code,is_default').eq('user_id', state.session.user.id).order('created_at',{ascending:false});
+        const rows = error ? `<div class="setup-note">Address book setup needs attention: ${escapeHTML(error.message)}</div>` : (data || []).map(a => `<div class="account-list-item"><div><strong>${escapeHTML(a.full_name)} ${a.is_default ? '· Default' : ''}</strong><span>${escapeHTML([a.line1,a.line2,a.city,a.state,a.postal_code].filter(Boolean).join(', '))} · ${escapeHTML(a.phone)}</span></div></div>`).join('');
+        list.innerHTML = `${rows || '<p class="muted" style="font-size:10px">No saved addresses yet.</p>'}<form id="addressForm" class="account-list"><strong style="font-size:10px">Add an address</strong><div class="filter-range"><input name="full_name" required placeholder="Full name"><input name="phone" required placeholder="Phone number"></div><input class="search-input" name="line1" required placeholder="Address line 1"><input class="search-input" name="line2" placeholder="Address line 2 (optional)"><div class="filter-range"><input name="city" required placeholder="City"><input name="state" required placeholder="State"></div><div class="filter-range"><input name="postal_code" required placeholder="PIN code"><label style="display:flex;align-items:center;gap:7px;font-size:9px"><input type="checkbox" name="is_default"> Set as default</label></div><button class="btn btn-primary btn-small" type="submit">Save address</button></form>`; return;
+      }
+      if (state.accountTab === 'appointments') {
+        if (!state.session) { list.innerHTML = '<p class="muted" style="font-size:10px">Sign in to request and follow store appointments.</p>'; return; }
+        const { data, error } = await state.supabase.from('store_appointments').select('id,requested_at,purpose,status,created_at').eq('user_id', state.session.user.id).order('requested_at',{ascending:false}).limit(30);
+        const rows = error ? `<div class="setup-note">Appointments setup needs attention: ${escapeHTML(error.message)}</div>` : (data || []).map(a => `<div class="account-list-item"><div><strong>${escapeHTML(a.purpose || 'Store visit')}</strong><span>${new Date(a.requested_at).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})}</span></div><span class="status-pill">${escapeHTML(a.status || 'Requested')}</span></div>`).join('');
+        list.innerHTML = `${rows || '<p class="muted" style="font-size:10px">No appointments yet. Request a store visit below.</p>'}<form id="appointmentForm" class="account-list"><strong style="font-size:10px">Request an appointment</strong><input class="search-input" name="requested_at" type="datetime-local" required><select class="search-input" name="purpose"><option>Explore Gold jewellery</option><option>Explore Diamond jewellery</option><option>Wedding / bridal consultation</option><option>Product care / service</option></select><button class="btn btn-primary btn-small" type="submit">Request visit</button></form>`; return;
+      }
+      if (state.accountTab === 'profile') {
+        list.innerHTML = state.session ? `<div class="account-list-item"><div><strong>Email address</strong><span>${escapeHTML(state.session.user.email || '')}</span></div><span class="status-pill">Verified session</span></div><div class="account-actions"><button class="btn btn-secondary btn-small" type="button" data-action="signout">Sign out</button></div>` : '<p class="muted" style="font-size:10px">Sign in to view your account details.</p>'; return;
+      }
+      if (state.accountTab === 'help') {
+        list.innerHTML = '<div class="owner-help-card"><strong>How can we help?</strong><span>Choose a piece and send an enquiry, or request a store appointment.</span></div>'; return;
+      }
+      if (!state.supabase) { list.innerHTML = ''; return; }
+      if (!state.session) { list.innerHTML = '<p class="muted" style="font-size:10px">Sign in to view your orders.</p>'; return; }
+      list.innerHTML = '<p class="muted" style="font-size:10px">Loading your orders…</p>';
+      const { data, error } = await state.supabase.from(GALAXY_CONFIG.ordersTable).select('id, order_number, status, total_amount, created_at').eq('user_id', state.session.user.id).order('created_at', { ascending:false }).limit(50);
+      if (error) { list.innerHTML = `<div class="setup-note">Order history is not configured yet. Run the supplied Supabase setup SQL and create the orders table. (${escapeHTML(error.message)})</div>`; return; }
+      list.innerHTML = (data || []).length ? data.map(order => `<div class="account-list-item"><div><strong>${escapeHTML(order.order_number || `Order ${String(order.id).slice(0,8)}`)}</strong><span>${new Date(order.created_at).toLocaleDateString('en-IN')} · ${money(order.total_amount)}</span></div><span class="status-pill">${escapeHTML(order.status || 'Received')}</span></div>`).join('') : '<p class="muted" style="font-size:10px">No orders yet.</p>';
+    }
+
+    async function saveAddress(event) {
+      event.preventDefault();
+      if (!state.supabase || !state.session) { toast('Sign in before saving an address'); return; }
+      const form = event.target; const values = Object.fromEntries(new FormData(form).entries());
+      values.is_default = form.elements.is_default.checked;
+      values.user_id = state.session.user.id;
+      const { error } = await state.supabase.from('customer_addresses').insert(values);
+      if (error) toast(error.message); else { toast('Address saved'); await renderAccountTab(); }
+    }
+    async function requestAppointment(event) {
+      event.preventDefault();
+      if (!state.supabase || !state.session) { state.accountTab = 'profile'; setPage('me'); toast('Sign in to request your private appointment'); return; }
+      const form = event.target; const values = Object.fromEntries(new FormData(form).entries());
+      values.requested_at = new Date(values.requested_at).toISOString();
+      values.user_id = state.session.user.id; values.status = 'requested';
+      const { error } = await state.supabase.from('store_appointments').insert(values);
+      if (error) toast(error.message); else { toast('Appointment request sent'); await renderAccountTab(); }
+    }
+
+    function renderMeGallery() {
+      const track = $('#meOrbitTrack');
+      const panel = track?.closest('.me-gallery-panel');
+      if (!track || !panel) return;
+      const entries = [];
+      const seen = new Set();
+      for (const collection of ['gold','diamond']) {
+        for (const product of state.products[collection] || []) {
+          const urls = Array.isArray(product.images) ? product.images : [product.image_url];
+          for (const url of urls.filter(Boolean)) {
+            if (seen.has(url)) continue;
+            seen.add(url);
+            entries.push({ url, name: product.name || 'GALAXY jewellery', type: product.product_type || collection });
+          }
+        }
+      }
+      state.galleryItems = entries.slice(0, 12);
+      if (!state.galleryItems.length) {
+        track.innerHTML = '';
+        panel.hidden = false;
+        return;
+      }
+      panel.hidden = false;
+      const total = state.galleryItems.length;
+      const compactLayouts = {
+        1: [{x:50,y:50,tilt:-4,depth:5,lift:16}],
+        2: [{x:35,y:45,tilt:-7,depth:4,lift:14},{x:66,y:58,tilt:7,depth:5,lift:17}],
+        3: [{x:23,y:31,tilt:-7,depth:3,lift:14},{x:77,y:31,tilt:7,depth:5,lift:17},{x:50,y:73,tilt:-3,depth:4,lift:15}],
+        4: [{x:24,y:29,tilt:-7,depth:3,lift:15},{x:76,y:29,tilt:7,depth:5,lift:13},{x:24,y:72,tilt:6,depth:4,lift:17},{x:76,y:72,tilt:-6,depth:6,lift:14}]
+      };
+      const positions = compactLayouts[total] || [
+        {x:15,y:22,tilt:-8,depth:3,lift:15},
+        {x:38,y:15,tilt:6,depth:5,lift:12},
+        {x:64,y:20,tilt:-4,depth:4,lift:18},
+        {x:85,y:31,tilt:9,depth:2,lift:13},
+        {x:18,y:68,tilt:7,depth:4,lift:17},
+        {x:42,y:82,tilt:-6,depth:6,lift:14},
+        {x:67,y:72,tilt:5,depth:3,lift:19},
+        {x:85,y:81,tilt:-8,depth:5,lift:12},
+        {x:27,y:43,tilt:-5,depth:2,lift:16},
+        {x:52,y:38,tilt:8,depth:4,lift:13},
+        {x:74,y:48,tilt:-7,depth:6,lift:18},
+        {x:48,y:61,tilt:4,depth:3,lift:15}
+      ];
+      track.innerHTML = state.galleryItems.map((item,index) => {
+        const p = positions[index];
+        const width = total > 8 ? 'clamp(66px,9vw,98px)' : 'clamp(76px,10vw,112px)';
+        const height = total > 8 ? 'clamp(92px,12vw,126px)' : 'clamp(104px,13vw,144px)';
+        return `<button type="button" class="galaxy-float-card" data-gallery-index="${index}" style="--x:${p.x}%;--y:${p.y}%;--tilt:${p.tilt}deg;--depth:${p.depth};--lift:${p.lift}px;--depth-z:${8+p.depth*3}px;--float:${4.4+(index%4)*.55}s;--delay:${(index%6)*-.63}s;--card-width:${width};--card-height:${height}" aria-label="View ${escapeHTML(item.name)}"><img src="${escapeHTML(item.url)}" alt="${escapeHTML(item.name)}" loading="lazy"></button>`;
+      }).join('');
+    }
+
+    function openGalleryPhoto(index) {
+      const item = state.galleryItems[index];
+      if (!item?.url) return;
+      $('#galleryLightboxImg').src = item.url;
+      $('#galleryLightboxImg').alt = item.name || 'GALAXY jewellery';
+      $('#galleryLightboxCaption').textContent = `${item.name || 'GALAXY jewellery'} · ${item.type || 'Lookbook'}`;
+      $('#galleryLightbox').hidden = false;
+      document.body.classList.add('gallery-view-open');
+    }
+    function closeGalleryPhoto() {
+      $('#galleryLightbox').hidden = true;
+      $('#galleryLightboxImg').removeAttribute('src');
+      document.body.classList.remove('gallery-view-open');
+    }
+    function previewAdminImage(event) {
+      const file = event.target.files?.[0];
+      const panel = $('#adminImagePreview');
+      const image = $('#adminImagePreviewImg');
+      const name = $('#adminImagePreviewName');
+      if (!file) { panel.hidden = true; image.removeAttribute('src'); return; }
+      if (!['image/jpeg','image/png','image/webp'].includes(file.type)) {
+        event.target.value = ''; panel.hidden = true; toast('Please choose a JPG, PNG or WebP image'); return;
+      }
+      if (file.size > 8 * 1024 * 1024) {
+        event.target.value = ''; panel.hidden = true; toast('Image must be smaller than 8 MB'); return;
+      }
+      image.src = URL.createObjectURL(file);
+      name.textContent = `${file.name} · ${(file.size / 1024 / 1024).toFixed(2)} MB`;
+      panel.hidden = false;
+      $('#adminUploadFeedback').textContent = 'Preview ready. This image will be uploaded to your Supabase Storage bucket.';
+    }
+
+    async function publishAdminProduct(event) {
+      event.preventDefault();
+      if (!state.supabase || !isStoreAdmin()) {
+        toast('Sign in with the authorised store admin account first');
+        openAdminPanel();
+        return;
+      }
+      const form = event.currentTarget;
+      const values = Object.fromEntries(new FormData(form).entries());
+      const file = form.elements.product_image.files?.[0];
+      if (!file) { toast('Choose a product image first'); return; }
+      if (!['image/jpeg','image/png','image/webp'].includes(file.type)) { toast('Only JPG, PNG and WebP images are supported'); return; }
+      if (file.size > 8 * 1024 * 1024) { toast('Image must be smaller than 8 MB'); return; }
+      const button = form.querySelector('.admin-submit');
+      const feedback = $('#adminUploadFeedback');
+      button.disabled = true; button.textContent = 'Uploading image…';
+      feedback.textContent = 'Step 1 of 2 · Uploading image to Supabase Storage…';
+      const cleanName = file.name.toLowerCase().normalize('NFKD').replace(/[^a-z0-9.-]+/g, '-').replace(/^-+|-+$/g, '') || 'product-image';
+      const uniqueId = window.crypto?.randomUUID ? window.crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2,9)}`;
+      const storagePath = `${values.collection}/${uniqueId}-${cleanName}`;
+      let uploaded = false;
+      try {
+        const { error: uploadError } = await state.supabase.storage.from(GALAXY_CONFIG.storageBucket).upload(storagePath, file, {
+          cacheControl:'3600', upsert:false, contentType:file.type
+        });
+        if (uploadError) {
+          const detail = uploadError.message || 'Unknown Storage error';
+          if (/bucket/i.test(detail) && /(not found|does not exist)/i.test(detail)) throw new Error(`Supabase bucket “${GALAXY_CONFIG.storageBucket}” nahi mila. Setup SQL run karke bucket banao.`);
+          if (/row level security|permission|not allowed|unauthori[sz]ed|403/i.test(detail)) throw new Error(`Storage permission blocked the upload. Supabase SQL Editor mein GALAXY storage policies run karo. Details: ${detail}`);
+          throw new Error(`Supabase Storage upload failed: ${detail}`);
+        }
+        uploaded = true;
+        const { data: publicData } = state.supabase.storage.from(GALAXY_CONFIG.storageBucket).getPublicUrl(storagePath);
+        const publicUrl = publicData?.publicUrl;
+        if (!publicUrl) throw new Error('Supabase ne public image URL return nahi kiya. Bucket ko public set karo.');
+
+        feedback.textContent = 'Step 2 of 2 · Saving the product and image link…';
+        button.textContent = 'Publishing product…';
+        const asNumber = value => value === '' || value == null ? null : Number(value);
+        const product = {
+          name: values.name.trim(), collection: values.collection, product_type: values.product_type,
+          sku: values.sku.trim() || null, price: asNumber(values.price) ?? 0, purity: values.purity.trim() || null,
+          gross_weight_g: asNumber(values.gross_weight_g), net_gold_weight_g: asNumber(values.net_gold_weight_g),
+          diamond_carat: asNumber(values.diamond_carat), diamond_origin: values.diamond_origin || null,
+          diamond_shape: values.diamond_shape.trim() || null, occasion: values.occasion.trim() || null,
+          description: values.description.trim() || null, image_url: publicUrl, images: [publicUrl],
+          is_featured: form.elements.is_featured.checked, is_active: true, is_price_on_request: values.price === ''
+        };
+        const { data, error: insertError } = await state.supabase.from(GALAXY_CONFIG.productsTable).insert(product).select('*').single();
+        if (insertError) {
+          // Avoid leaving an uploaded image orphaned when the database rejects the product row.
+          const { error: cleanupError } = await state.supabase.storage.from(GALAXY_CONFIG.storageBucket).remove([storagePath]);
+          if (cleanupError) console.warn('GALAXY image cleanup:', cleanupError);
+          else uploaded = false;
+          if (/row level security|permission|violates row-level security/i.test(insertError.message || '')) throw new Error(`Product table permission blocked publishing. Supabase products RLS policy check karo. Details: ${insertError.message}`);
+          throw new Error(`Image upload ho gayi, lekin product database mein save nahi hua: ${insertError.message}`);
+        }
+        state.products[values.collection].unshift(data);
+        loaded[values.collection] = true;
+        renderGrid(values.collection); renderHomeFeatured(); renderMeGallery();
+        form.reset(); $('#adminImagePreview').hidden = true; $('#adminImagePreviewImg').removeAttribute('src');
+        feedback.textContent = 'Published successfully. Your image is now stored in Supabase and visible on the site.';
+        closeOverlay('adminOverlay'); toast('Your jewellery piece is live');
+      } catch (error) {
+        if (uploaded) {
+          try { await state.supabase.storage.from(GALAXY_CONFIG.storageBucket).remove([storagePath]); }
+          catch (cleanupError) { console.warn('GALAXY orphan image cleanup:', cleanupError); }
+        }
+        console.error('GALAXY product upload:', error);
+        feedback.textContent = error.message || 'Could not publish this product.';
+        toast(error.message || 'Could not publish this product');
+        // Keep the file only if the row was inserted successfully; failed uploads are reported above.
+      } finally {
+        button.disabled = false; button.innerHTML = `Upload & publish ${iconMarkup('arrow-up-right')}`;
+      }
+    }
+
+    function isStoreAdmin() {
+      return String(state.session?.user?.email || '').toLowerCase() === GALAXY_CONFIG.adminEmail.toLowerCase();
+    }
+    function syncAdminPanel() {
+      const unlocked = isStoreAdmin();
+      const recovery = Boolean(state.adminPasswordRecovery && unlocked);
+      $('#adminLoginForm').hidden = unlocked || recovery;
+      $('#adminPasswordUpdateForm').hidden = !recovery;
+      $('#adminProductForm').hidden = !unlocked || recovery;
+      $('#adminAccessNote').textContent = recovery
+        ? 'Create a new private password for the authorised store account.'
+        : unlocked
+          ? `Private studio unlocked for ${state.session.user.email}. Upload access is still enforced by Supabase policies.`
+          : `Sign in with ${GALAXY_CONFIG.adminEmail} to access private product tools.`;
+    }
+    function openAdminPanel() {
+      syncAdminPanel();
+      openOverlay('adminOverlay');
+    }
+    async function signInAdmin(event) {
+      event.preventDefault();
+      if (!state.supabase) { toast('Supabase is not connected'); return; }
+      const email = $('#adminLoginEmail').value.trim().toLowerCase();
+      const password = $('#adminLoginPassword').value;
+      if (email !== GALAXY_CONFIG.adminEmail.toLowerCase()) { toast('Use the authorised store admin email'); return; }
+      const button = event.currentTarget.querySelector('[type="submit"]');
+      button.disabled = true;
+      try {
+        const { data, error } = await state.supabase.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        state.session = data.session;
+        state.adminPasswordRecovery = false;
+        syncAdminPanel();
+        toast('Private studio unlocked');
+      } catch (error) { toast(error.message || 'Admin sign-in failed'); }
+      finally { button.disabled = false; }
+    }
+    async function requestAdminPasswordReset() {
+      if (!state.supabase) { toast('Supabase is not connected'); return; }
+      const email = $('#adminLoginEmail').value.trim().toLowerCase();
+      if (email !== GALAXY_CONFIG.adminEmail.toLowerCase()) { toast('Use the authorised store admin email'); return; }
+      const { error } = await state.supabase.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + window.location.pathname });
+      if (error) toast(error.message); else toast('Password setup link sent to your admin email');
+    }
+    async function updateAdminPassword(event) {
+      event.preventDefault();
+      if (!state.supabase || !isStoreAdmin() || !state.adminPasswordRecovery) { toast('Open the password link sent to the admin email first'); return; }
+      const password = $('#adminNewPassword').value;
+      const confirm = $('#adminConfirmPassword').value;
+      if (password.length < 8) { toast('Use at least 8 characters'); return; }
+      if (password !== confirm) { toast('Passwords do not match'); return; }
+      const button = event.currentTarget.querySelector('[type="submit"]');
+      button.disabled = true;
+      try {
+        const { error } = await state.supabase.auth.updateUser({ password });
+        if (error) throw error;
+        state.adminPasswordRecovery = false;
+        event.currentTarget.reset();
+        syncAdminPanel();
+        toast('Admin password saved');
+      } catch (error) { toast(error.message || 'Could not save the password'); }
+      finally { button.disabled = false; }
+    }
+    function openLegal(type) {
+      const title = type === 'privacy' ? 'Privacy policy' : 'Terms of service';
+      $('#legalTitle').textContent = title;
+      $('#legalBody').innerHTML = type === 'privacy'
+        ? '<div class="legal-copy"><p>GALAXY JEWELS uses the information you provide to support account sign-in, saved pieces, appointment requests and store enquiries.</p><p>Account and catalogue data are stored using Supabase. Your email is used for secure sign-in links. Do not submit payment-card details or sensitive personal information through this website.</p><p>For questions about your information, use the Contact link in the site footer.</p><p class="legal-updated">Last updated: 4 December 2026</p></div>'
+        : '<div class="legal-copy"><p>Product images and descriptions are illustrative until availability and final specifications are confirmed by GALAXY JEWELS.</p><p>Adding a piece to your selection or requesting an appointment is not a confirmed order, reservation or payment. The store will confirm pricing, availability and any applicable terms directly.</p><p>All brand names, marks and site content belong to their respective owners. GALAXY JEWELS and its logo are used as the store identity.</p><p>For help, use the Contact link in the site footer.</p></div>';
+      openOverlay('legalOverlay');
+    }
+
+    let audioContext;
+    function softTapSound() {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        audioContext ||= new AudioContextClass();
+        if (audioContext.state === 'suspended') audioContext.resume();
+        const now = audioContext.currentTime;
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        oscillator.type = 'sine';
+        oscillator.frequency.setValueAtTime(660, now);
+        oscillator.frequency.exponentialRampToValueAtTime(470, now + .095);
+        gain.gain.setValueAtTime(.0001, now);
+        gain.gain.exponentialRampToValueAtTime(.048, now + .009);
+        gain.gain.exponentialRampToValueAtTime(.0001, now + .115);
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
+        oscillator.start(now);
+        oscillator.stop(now + .12);
+      } catch (_) { /* Sound is optional on unsupported devices. */ }
+    }
+    let logoTapCount = 0, logoTapTimer;
+    $('.brand').addEventListener('click', () => {
+      logoTapCount += 1;
+      clearTimeout(logoTapTimer);
+      if (logoTapCount >= 3) { logoTapCount = 0; openAdminPanel(); }
+      else logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1400);
+    });
+    document.addEventListener('click', event => {
+      if (event.target.closest('button')) softTapSound();
+    });
+
+    async function sendSignIn(event) {
+      event.preventDefault();
+      if (!state.supabase) { toast('Connect Supabase first to enable account sign-in'); return; }
+      const email = $('#loginEmail').value.trim();
+      const { error } = await state.supabase.auth.signInWithOtp({ email, options: { emailRedirectTo: window.location.href.split('#')[0] } });
+      if (error) toast(error.message); else toast('Sign-in link sent. Check your email.');
+    }
+    async function signOut() { if (!state.supabase) return; const { error } = await state.supabase.auth.signOut(); if (error) toast(error.message); else { state.wishlist=[]; state.wishlistLoadedFor=null; writeStore('galaxy-wishlist',[]); refreshCounts(); toast('You have signed out'); } }
+    function sendEnquiry() {
+      const items = state.bag.map(id => findProduct(id)).filter(Boolean);
+      if (!items.length) { toast('Your selection is empty'); return; }
+      if (!/^\d{10,15}$/.test(GALAXY_CONFIG.whatsappNumber)) { toast('Add your store WhatsApp number in GALAXY_CONFIG first'); return; }
+      const lines = ['Hello GALAXY, I would like to enquire about:', ...items.map(p => `• ${p.name} (${p.sku || p.collection})`), 'Please share availability and final pricing.'];
+      const message = lines.join('\n');
+      window.open(`https://wa.me/${GALAXY_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
+    }
+    document.addEventListener('click', event => {
+      if (!event.target.closest('.price-menu-wrap')) $$('.price-menu-wrap').forEach(w => { w.querySelector('.price-menu')?.classList.remove('open'); w.querySelector('.price-trigger')?.setAttribute('aria-expanded','false'); });
+      const pageButton = event.target.closest('[data-page]');
+      if (pageButton) { setPage(pageButton.dataset.page); return; }
+      const close = event.target.closest('[data-close]'); if (close) { closeOverlay(close.dataset.close); return; }
+      if (event.target.closest('[data-gallery-close]') || event.target === $('#galleryLightbox')) { closeGalleryPhoto(); return; }
+      const galleryPhoto = event.target.closest('[data-gallery-index]'); if (galleryPhoto) { openGalleryPhoto(Number(galleryPhoto.dataset.galleryIndex)); return; }
+      const action = event.target.closest('[data-action]')?.dataset.action;
+      if (action === 'bag') { openOverlay('bagOverlay'); Promise.all([ensureProducts('gold'), ensureProducts('diamond')]).then(renderBag); return; }
+      if (action === 'wishlist') { setPage('me'); state.accountTab='wishlist'; Promise.all([ensureProducts('gold'), ensureProducts('diamond')]).then(renderAccountTab); return; }
+      if (action === 'filters') { openFilters(); return; }
+      const categoryExpand = event.target.closest('[data-category-expand]');
+      if (categoryExpand) {
+        const group = categoryExpand.closest('.category-shortcuts');
+        const expanded = group.classList.toggle('is-expanded');
+        categoryExpand.setAttribute('aria-expanded', String(expanded));
+        categoryExpand.innerHTML = expanded ? 'Less <span aria-hidden="true">−</span>' : 'More <span aria-hidden="true">＋</span>';
+        return;
+      }
+      const quickCategory = event.target.closest('[data-quick-filter][data-category]'); if (quickCategory) {
+        const collection = quickCategory.dataset.quickFilter;
+        const category = quickCategory.dataset.category;
+        if (category === 'All') delete state.filters[collection].product_type;
+        else state.filters[collection].product_type = [category];
+        renderFilterPanel(collection, $(`#${collection}Filters`));
+        if ($('#filterOverlay').classList.contains('open') && state.activeFilterCollection === collection) renderFilterPanel(collection, $('#mobileFilterContent'));
+        $$(`[data-quick-filter="${collection}"]`).forEach(button => button.classList.toggle('active', button.dataset.category === category));
+        renderGrid(collection);
+        return;
+      }
+      if (action === 'price-menu') { const wrap = event.target.closest('.price-menu-wrap'); const menu = wrap?.querySelector('.price-menu'); const open = menu?.classList.toggle('open'); wrap?.querySelector('.price-trigger')?.setAttribute('aria-expanded', String(Boolean(open))); $$('.price-menu-wrap').forEach(other => { if (other !== wrap) { other.querySelector('.price-menu')?.classList.remove('open'); other.querySelector('.price-trigger')?.setAttribute('aria-expanded','false'); } }); return; }
+      const sortOption = event.target.closest('[data-sort-collection][data-sort-value]'); if (sortOption) {
+        const collection = sortOption.dataset.sortCollection;
+        const requestedSort = sortOption.dataset.sortValue;
+        state.sort[collection] = state.sort[collection] === requestedSort ? 'featured' : requestedSort;
+        document.querySelectorAll(`.price-sort-option[data-sort-collection="${collection}"]`).forEach(option => {
+          const selected = option.dataset.sortValue === state.sort[collection];
+          option.classList.toggle('active', selected);
+          option.setAttribute('aria-pressed', String(selected));
+        });
+        renderGrid(collection);
+        toast(state.sort[collection] === 'featured' ? 'Default order restored' : sortOption.textContent.trim());
+        return;
+      }
+      if (action === 'send-enquiry') { sendEnquiry(); return; }
+      if (action === 'privacy') { openLegal('privacy'); return; }
+      if (action === 'terms') { openLegal('terms'); return; }
+      if (action === 'signout') { signOut(); return; }
+      if (action === 'support') { event.preventDefault(); toast('Store contact details will be added when configured'); return; }
+      const wish = event.target.closest('[data-wish]'); if (wish) { toggleWishlist(wish.dataset.wish); return; }
+      const add = event.target.closest('[data-add-bag]'); if (add) { addToBag(add.dataset.addBag, add.dataset.collection); return; }
+      const remove = event.target.closest('[data-remove-bag]'); if (remove) { state.bag = state.bag.filter(x => x !== remove.dataset.removeBag); writeStore('galaxy-bag',state.bag); refreshCounts(); renderBag(); return; }
+      const open = event.target.closest('[data-open-product]'); if (open) { openProduct(open.dataset.openProduct, open.dataset.collection); return; }
+      const reset = event.target.closest('[data-reset-filters]'); if (reset) { resetFilters(reset.dataset.resetFilters); return; }
+      const account = event.target.closest('[data-account]'); if (account) { state.accountTab = account.dataset.account; if (['wishlist','recently'].includes(state.accountTab)) Promise.all([ensureProducts('gold'), ensureProducts('diamond')]).then(renderAccountTab); else renderAccountTab(); return; }
+    });
+    document.addEventListener('change', event => {
+      if (event.target.matches('[data-filter-collection], [data-range-collection]')) collectFilterInputs(event.target.closest('.filter-panel, #mobileFilterContent'));
+    });
+    $('#applyMobileFilters').addEventListener('click', () => { collectFilterInputs($('#mobileFilterContent')); closeOverlay('filterOverlay'); });
+    $('#loginForm').addEventListener('submit', sendSignIn);
+    $('#adminProductForm').addEventListener('submit', publishAdminProduct);
+    $('#adminProductForm').elements.product_image.addEventListener('change', previewAdminImage);
+    $('#adminLoginForm').addEventListener('submit', signInAdmin);
+    $('#adminRequestReset').addEventListener('click', requestAdminPasswordReset);
+    $('#adminPasswordUpdateForm').addEventListener('submit', updateAdminPassword);
+    document.addEventListener('submit', event => { if (event.target.id === 'addressForm') saveAddress(event); if (event.target.id === 'appointmentForm') requestAppointment(event); });
+    $$('.overlay').forEach(overlay => {
+      overlay.addEventListener('click', event => { if (event.target === overlay) closeOverlay(overlay.id); });
+    });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') $$('.overlay.open').forEach(overlay => closeOverlay(overlay.id)); });
+
+    // Initial state: no demonstration products. The site is ready for your Supabase catalogue.
+    buildFilters(); refreshCounts();
+    const appointmentDate = $('#appointmentDate');
+    if (appointmentDate) { const localNow = new Date(Date.now() - new Date().getTimezoneOffset()*60000).toISOString().slice(0,16); appointmentDate.min = localNow; }
+    supabaseInit();
+    renderMeGallery();
+    if (state.supabase) Promise.all([ensureProducts('gold'), ensureProducts('diamond')]).then(() => { renderHomeFeatured(); renderMeGallery(); });
+    ['gold','diamond'].forEach(collection => {
+      if (!state.supabase) {
+        renderGrid(collection);
+        setResultCount(collection, '0 pieces');
+      }
+    });
+    renderBag();
+  </script>
+</body>
+</html>
