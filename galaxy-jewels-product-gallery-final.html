@@ -1,0 +1,2251 @@
+<!doctype html>
+<html lang="en" data-theme="home">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F5F5F7">
+  <meta name="description" content="GALAXY JEWELS — Gold and diamond jewellery.">
+  <title>GALAXY JEWELS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&family=Michroma&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style id="galaxy-design-system">
+/* ==========================================================================
+   GALAXY JEWELS — consolidated liquid-glass design system
+   1 Tokens · 2 Base · 3 Glass material · 4 Buttons · 5 Header · 6 Dock
+   7 Home · 8 Collections · 9 Dialogs & forms · 10 Me · 11 Footer
+   12 Responsive · 13 Motion
+   ========================================================================== */
+
+/* 1 · TOKENS ------------------------------------------------------------- */
+:root{
+  --font-display:"Cormorant Garamond",Georgia,serif;
+  --font-ui:"Outfit",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --font-wordmark:"Michroma","Arial Narrow",sans-serif;
+  --ease:cubic-bezier(.22,.8,.26,1);
+  --gutter:clamp(16px,3.2vw,46px);
+  --r-xl:30px;--r-lg:24px;--r-md:18px;--r-sm:13px;
+  --silver:#AAAAAA;
+  --danger:#A03D37;
+  --header-h:64px;
+  /* default (home / me) */
+  --page-bg:#F5F5F7;--surface:#FFFFFF;--surface-soft:#E9EBEF;
+  --accent:#11212D;--accent-rgb:17,33,45;--ink:#1D1D1F;--ink-rgb:29,29,31;
+  --muted:#6B7177;--halo-a:rgba(17,33,45,.10);--halo-b:rgba(170,170,170,.22);
+  --line:rgba(29,29,31,.10);--on-accent:#F5F5F7;
+}
+html[data-theme="gold"]{
+  --page-bg:#F2EBDD;--surface:#FBF8F1;--surface-soft:#E7DCC9;
+  --accent:#795B37;--accent-rgb:121,91,55;--ink:#3A2F21;--ink-rgb:58,47,33;
+  --muted:#7D6C57;--halo-a:rgba(121,91,55,.16);--halo-b:rgba(255,247,226,.7);
+  --line:rgba(121,91,55,.16);--on-accent:#FBF8F1;
+}
+html[data-theme="diamond"]{
+  --page-bg:#F3F6F8;--surface:#FFFFFF;--surface-soft:#E6ECEF;
+  --accent:#526773;--accent-rgb:82,103,115;--ink:#24323A;--ink-rgb:36,50,58;
+  --muted:#667882;--halo-a:rgba(82,103,115,.15);--halo-b:rgba(255,255,255,.9);
+  --line:rgba(82,103,115,.15);--on-accent:#FFFFFF;
+}
+/* Glass recipe: every layer composes these so hierarchy is one variable away. */
+:root{
+  --glass-fill:linear-gradient(158deg,rgba(255,255,255,.78),rgba(255,255,255,.38) 55%,rgba(255,255,255,.58));
+  --glass-blur:blur(14px) saturate(155%);
+  --glass-edge:rgba(255,255,255,.78);
+  --glass-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(var(--accent-rgb),.07),inset 0 0 22px rgba(255,255,255,.30),0 1px 2px rgba(var(--accent-rgb),.08),0 16px 34px -14px rgba(var(--accent-rgb),.26);
+  --glass-shadow-sm:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(var(--accent-rgb),.06),0 1px 2px rgba(var(--accent-rgb),.08),0 8px 18px -10px rgba(var(--accent-rgb),.30);
+  --specular:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,0) 46%);
+}
+
+/* 2 · BASE --------------------------------------------------------------- */
+*{box-sizing:border-box}
+html{min-height:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 20px);background:var(--page-bg);-webkit-text-size-adjust:100%}
+body{
+  position:relative;min-height:100vh;margin:0;padding:0 0 calc(104px + env(safe-area-inset-bottom));
+  color:var(--ink);background:var(--page-bg);font:400 15px/1.55 var(--font-ui);letter-spacing:-.005em;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background-color .5s ease,color .4s ease;
+}
+/* Ambient light that the glass has something to refract. */
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(60vmax 44vmax at 88% -8%,var(--halo-a),transparent 62%),radial-gradient(52vmax 42vmax at -6% 58%,var(--halo-b),transparent 64%),radial-gradient(40vmax 30vmax at 70% 108%,var(--halo-a),transparent 66%);
+  transition:opacity .5s ease;
+}
+button,input,select,textarea{font:inherit;color:inherit;accent-color:var(--accent)}
+input[type="hidden"]{display:none!important}
+button,a{-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+img,svg,video{display:block;max-width:100%}
+svg[data-icon]{flex:0 0 auto}
+[hidden]{display:none!important}
+::selection{background:rgba(var(--accent-rgb),.16)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.muted{color:var(--muted)}
+.eyebrow,.editorial-kicker,.creator-kicker{color:var(--muted);font:500 12px/1.3 var(--font-ui);letter-spacing:.08em}
+.page{display:none;min-height:calc(100svh - var(--header-h));padding:0 var(--gutter) 16px}
+.page.is-active{display:block;animation:pageIn .5s var(--ease) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* 3 · GLASS MATERIAL ----------------------------------------------------- */
+.glass-control,.btn,.close-button,.account-nav button,.filter-reset,.section-next,
+.dock-wrap,.category-tile,.category-shortcuts,.price-sort-segment,.filter-panel,.account-card,.account-main-card,
+.owner-profile-card,.appointment-feature,.dialog,.toast,.empty-state,.location-medallion,.creator-card,.site-header{
+  position:relative;isolation:isolate;
+  background:var(--glass-fill);border:1px solid var(--glass-edge);box-shadow:var(--glass-shadow);
+  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+}
+/* Specular sheen + refraction rim */
+.glass-control::before,.close-button::before,.filter-panel::before,.account-card::before,.account-main-card::before,
+.owner-profile-card::before,.appointment-feature::before,.dialog::before,.category-tile::before,.dock-wrap::before,.empty-state::before,
+.location-medallion::before,.creator-card::before,.category-shortcuts::before,.price-sort-segment::before,.toast::before,.section-next::before{
+  content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:var(--specular);
+  -webkit-mask:linear-gradient(#000,transparent 62%);mask:linear-gradient(#000,transparent 62%);opacity:.8;
+}
+/* Surfaces higher in the hierarchy are denser; floating chrome is clearer. */
+.filter-panel,.account-card,.account-main-card,.owner-profile-card,.creator-card,.empty-state{--glass-fill:linear-gradient(160deg,rgba(255,255,255,.86),rgba(255,255,255,.6))}
+.dialog{--glass-fill:linear-gradient(160deg,rgba(255,255,255,.9),rgba(255,255,255,.74));--glass-blur:blur(34px) saturate(190%)}
+.site-header{--glass-fill:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,.42))}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  :root{--glass-fill:linear-gradient(158deg,rgba(255,255,255,.97),rgba(246,247,249,.94))}
+  .filter-panel,.account-card,.account-main-card,.owner-profile-card,.creator-card,.empty-state,.dialog,.site-header,.dock-wrap{--glass-fill:linear-gradient(160deg,#fff,#F7F8F9)}
+  .overlay{background:rgba(17,33,45,.55)}
+}
+
+/* 4 · BUTTONS ------------------------------------------------------------ */
+.btn,.section-next,.creator-phone,.glass-control,.close-button,.account-nav button,.filter-reset,
+.price-sort-option,.category-shortcuts button,.text-link,.remove-item,.admin-reset-link{
+  cursor:pointer;transition:transform .3s var(--ease),box-shadow .3s ease,background-color .25s ease,color .25s ease,border-color .25s ease;
+}
+/* Primary & secondary: softened-square radius, deliberately not pills. */
+.btn{min-height:48px;padding:0 22px;display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:16px;font:600 14px/1 var(--font-ui);letter-spacing:.01em;overflow:hidden}
+.btn svg{width:17px;height:17px;stroke-width:1.8;transition:transform .3s var(--ease)}
+.btn::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s var(--ease)}
+.btn:hover::after{transform:translateX(120%)}
+.btn:hover{transform:translateY(-1px)}
+.btn:hover svg{transform:translate(2px,-2px)}
+.btn:active,.glass-control:active,.close-button:active,.section-next:active{transform:scale(.96);transition-duration:.08s}
+.btn-secondary{color:var(--ink)}
+.btn-primary,.creator-phone{
+  color:var(--on-accent);border-color:rgba(255,255,255,.18);
+  background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 50%),linear-gradient(145deg,rgba(var(--accent-rgb),1),rgba(var(--accent-rgb),.82));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 6px rgba(0,0,0,.18),0 12px 24px -10px rgba(var(--accent-rgb),.65);
+}
+.btn-primary:hover,.creator-phone:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -2px 6px rgba(0,0,0,.2),0 16px 28px -10px rgba(var(--accent-rgb),.75)}
+.btn-small{min-height:38px;padding:0 15px;border-radius:13px;font-size:13px}
+/* Circular icon buttons */
+.glass-control{width:44px;height:44px;padding:0;display:inline-grid;place-items:center;border-radius:50%}
+.glass-control svg,.close-button svg{width:19px;height:19px;stroke-width:1.7}
+.glass-control:hover,.close-button:hover{transform:translateY(-1px) scale(1.04);box-shadow:var(--glass-shadow),0 0 0 4px rgba(var(--accent-rgb),.06)}
+.count-dot{position:absolute;top:-3px;right:-3px;z-index:2;min-width:19px;height:19px;padding:0 5px;display:grid;place-items:center;border:1.5px solid #fff;border-radius:99px;background:var(--accent);color:var(--on-accent);font:600 11px/1 var(--font-ui)}
+/* Tertiary text buttons */
+.text-link,.admin-reset-link{padding:6px 2px;border:0;background:none;box-shadow:none;color:var(--accent);font:500 13px/1.2 var(--font-ui);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;-webkit-backdrop-filter:none;backdrop-filter:none}
+.text-link:hover,.admin-reset-link:hover{text-decoration-color:currentColor}
+.remove-item{padding:8px 12px;border:1px solid rgba(160,61,55,.22);border-radius:12px;color:var(--danger);background:rgba(160,61,55,.06);font:500 12px/1 var(--font-ui)}
+.remove-item:hover{background:rgba(160,61,55,.12)}
+.filter-reset{padding:8px 13px;border-radius:12px;color:var(--accent);font:600 12px/1 var(--font-ui)}
+/* Next-section capsule */
+.section-next-wrap{display:flex;justify-content:flex-end;width:min(1200px,100%);margin:36px auto 0}
+.section-next{min-height:60px;min-width:210px;padding:8px 8px 8px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px;border-radius:999px;color:var(--ink);font:600 13px var(--font-ui);letter-spacing:.06em}
+.section-next span{margin-left:auto;color:var(--muted);font:400 12px var(--font-ui);letter-spacing:.04em;white-space:nowrap}
+.section-next svg{width:42px;height:42px;padding:12px;border-radius:50%;color:var(--on-accent);background:linear-gradient(145deg,rgba(var(--accent-rgb),1),rgba(var(--accent-rgb),.8));box-shadow:inset 0 1px 0 rgba(255,255,255,.3);transition:transform .35s var(--ease)}
+.section-next:hover{transform:translateY(-2px)}
+.section-next:hover svg{transform:rotate(45deg)}
+
+/* 5 · HEADER ------------------------------------------------------------- */
+.site-header{position:sticky;top:max(10px,env(safe-area-inset-top));z-index:60;width:min(1280px,calc(100% - 2*var(--gutter) + 12px));margin:10px auto 0;border-radius:26px;transition:box-shadow .4s ease,transform .4s var(--ease)}
+.header-inner{min-height:var(--header-h);padding:0 12px 0 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:inline-flex;align-items:center;gap:8px;padding:0;border:0;background:none;cursor:pointer;color:var(--ink)}
+.brand-mark{width:44px;height:32px;object-fit:contain;filter:grayscale(.2) contrast(1.05)}
+.wordmark{width:clamp(128px,17vw,184px);height:auto;overflow:visible}
+.wordmark text{fill:var(--ink);font-family:var(--font-wordmark);font-size:40px;font-weight:700;letter-spacing:1.2px}
+.header-actions{display:flex;align-items:center;gap:10px}
+.header-actions .glass-control{width:44px;height:44px}
+.header-actions{gap:8px}
+
+/* 6 · DOCK --------------------------------------------------------------- */
+.dock-wrap{position:fixed;z-index:100;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(380px,calc(100% - 32px));padding:6px;border-radius:999px;--glass-fill:linear-gradient(160deg,rgba(255,255,255,.9),rgba(255,255,255,.72));--glass-blur:blur(30px) saturate(200%);box-shadow:var(--glass-shadow),0 24px 40px -18px rgba(var(--accent-rgb),.38)}
+.dock{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+.dock-item{position:relative;z-index:0;min-width:0;min-height:56px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;border-radius:999px;background:none;color:rgba(var(--ink-rgb),.62);cursor:pointer;transition:color .3s ease,transform .2s var(--ease)}
+.dock-item::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.5)),rgba(var(--accent-rgb),.06);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(var(--accent-rgb),.08),0 6px 14px -6px rgba(var(--accent-rgb),.4);opacity:0;transform:scale(.7);transition:opacity .35s ease,transform .45s var(--ease)}
+.dock-item.active{color:var(--accent)}
+.dock-item.active::after{opacity:1;transform:none}
+.dock-item:active{transform:scale(.94)}
+.dock-item svg{width:22px;height:22px;stroke-width:1.7}
+.dock-item span{font:500 11px/1 var(--font-ui);letter-spacing:.02em}
+
+/* 7 · HOME --------------------------------------------------------------- */
+.home-shell{width:min(1100px,100%);margin:0 auto;padding:22px 0 64px}
+.home-hero{position:relative;min-height:clamp(340px,56vw,560px);overflow:hidden;isolation:isolate;border-radius:var(--r-xl);background:#101820;box-shadow:0 30px 60px -28px rgba(17,33,45,.55),0 0 0 1px rgba(255,255,255,.5)}
+.home-hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.home-hero-video{z-index:-2;object-position:center 52%;filter:saturate(.95) contrast(1.03)}
+.home-hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(0deg,rgba(10,18,26,.62),transparent 55%),linear-gradient(100deg,rgba(10,18,26,.30),transparent 60%)}
+/* Collection tiles float over the hero edge as clear glass lenses. */
+.category-grid{width:min(720px,calc(100% - 32px));display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:-44px auto 0;position:relative;z-index:2}
+.category-tile{min-height:96px;padding:14px 18px;display:flex;align-items:center;gap:14px;border-radius:var(--r-lg);text-align:left;cursor:pointer;transition:transform .4s var(--ease),box-shadow .4s ease}
+.category-tile:hover{transform:translateY(-4px)}
+.category-tile:active{transform:scale(.97)}
+.gold-tile{--accent-rgb:121,91,55;--glass-fill:linear-gradient(158deg,rgba(255,250,236,.88),rgba(242,235,221,.55))}
+.diamond-tile{--accent-rgb:82,103,115;--glass-fill:linear-gradient(158deg,rgba(255,255,255,.92),rgba(230,236,239,.6))}
+.tile-icon{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border-radius:50%;color:rgb(var(--accent-rgb));background:linear-gradient(160deg,#fff,rgba(var(--accent-rgb),.1));box-shadow:inset 0 1px 0 #fff,0 4px 10px -4px rgba(var(--accent-rgb),.5)}
+.tile-icon svg{width:22px;height:22px;stroke-width:1.6}
+.tile-name{flex:1;color:var(--ink);font:500 clamp(26px,3.4vw,34px)/1 var(--font-display)}
+.gold-tile .tile-name{color:#4D3B27}.diamond-tile .tile-name{color:#263740}
+/* Floating gallery: deep-space panel, photographs remain the focus. */
+.me-gallery-panel{position:relative;isolation:isolate;overflow:hidden;margin:36px 0 28px;padding:30px 18px 18px;border:1px solid rgba(255,255,255,.2);border-radius:var(--r-xl);color:#F5F5F7;background:#030509 url('./galaxy-stars.jpg') center 46%/cover no-repeat;box-shadow:0 30px 60px -26px rgba(17,33,45,.6),inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 60px rgba(255,255,255,.04)}
+.me-gallery-panel::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(150deg,rgba(3,5,9,.12),rgba(3,5,9,.55));pointer-events:none}
+.me-gallery-panel::after{content:"";position:absolute;z-index:-1;width:360px;height:360px;right:-150px;top:-210px;border-radius:50%;background:radial-gradient(circle,rgba(245,245,247,.16),transparent 68%);pointer-events:none}
+.gallery-stage{position:relative;z-index:1;display:grid;place-items:center;padding-top:4px;perspective:1100px}
+.galaxy-float-stage{position:relative;width:min(100%,720px);height:clamp(320px,46vw,420px);margin:0 auto;transform-style:preserve-3d}
+.galaxy-float-layer{position:absolute;inset:0;transform-style:preserve-3d}
+.galaxy-float-card{position:absolute;left:var(--x);top:var(--y);z-index:var(--depth,1);width:var(--card-width,clamp(80px,10.5vw,116px));height:var(--card-height,clamp(108px,13.5vw,150px));display:block;padding:0;overflow:hidden;border:1.5px solid rgba(255,255,255,.7);border-radius:22px;background:#111820;box-shadow:0 20px 38px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.4);transform:translate(-50%,-50%) rotate(var(--tilt));transform-style:preserve-3d;cursor:grab;will-change:transform;backface-visibility:hidden}
+.galaxy-float-card img{width:100%;height:100%;object-fit:cover;filter:saturate(.95) contrast(1.02);transition:transform .7s var(--ease),filter .35s ease}
+.galaxy-float-card:hover img,.galaxy-float-card:focus-visible img{transform:scale(1.08);filter:saturate(1.08)}
+.galaxy-float-card:focus-visible{outline:2px solid #F5F5F7;outline-offset:5px}
+50%{transform:translate3d(-50%,calc(-50% - var(--lift,13px)),var(--depth-z,15px)) rotate(calc(var(--tilt) + 2deg)) scale(1.035)}}
+/* Appointment */
+.appointment-feature{display:grid;grid-template-columns:minmax(220px,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center;margin:40px 0 0;padding:clamp(24px,4vw,46px);border-radius:var(--r-xl);overflow:hidden}
+.appointment-copy h2{margin:10px 0;font:500 clamp(34px,4.4vw,52px)/1 var(--font-display);letter-spacing:-.015em}
+.appointment-copy p{max-width:36ch;margin:0;color:var(--muted);font-size:15px;line-height:1.7}
+.appointment-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.appointment-form .btn{grid-column:1/-1;justify-self:start}
+
+/* 8 · COLLECTIONS -------------------------------------------------------- */
+.collection-shell{width:min(1260px,100%);margin:0 auto;padding:36px 0 56px}
+.collection-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding-bottom:20px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.collection-title{margin:0;color:var(--ink);font:500 clamp(52px,7vw,92px)/.88 var(--font-display);letter-spacing:-.03em}
+.collection-tools{display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:10px}
+.catalog-actions{display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:10px}
+.result-count{color:var(--muted);font-size:13px}
+.collection-trigger{min-height:48px}
+.price-sort-segment{display:inline-flex;gap:3px;padding:4px;border-radius:18px}
+.price-sort-option{min-height:40px;padding:0 16px;border:0;border-radius:14px;background:none;color:var(--ink);font:500 13px/1 var(--font-ui);white-space:nowrap}
+.price-sort-option:hover{background:rgba(var(--accent-rgb),.08)}
+.price-sort-option:active{transform:scale(.96)}
+.price-sort-option.active,.price-sort-option[aria-pressed="true"]{color:var(--on-accent);background:linear-gradient(145deg,rgba(var(--accent-rgb),1),rgba(var(--accent-rgb),.82));box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 6px 12px -6px rgba(var(--accent-rgb),.7)}
+.category-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;width:100%;max-width:640px;margin:0 0 24px;padding:5px;border-radius:22px}
+.category-shortcuts button{min-width:0;min-height:44px;padding:0 8px;border:1px solid transparent;border-radius:17px;background:none;color:var(--ink);font:500 14px/1 var(--font-ui);white-space:nowrap}
+.category-shortcuts button:hover{background:rgba(var(--accent-rgb),.08)}
+.category-shortcuts button:active{transform:scale(.96)}
+.category-shortcuts button.active{color:var(--accent);background:var(--surface-soft);border-color:rgba(var(--accent-rgb),.28);box-shadow:inset 0 0 0 1px rgba(var(--accent-rgb),.05)}
+.category-shortcuts .category-more-toggle{color:var(--accent);border-color:rgba(var(--accent-rgb),.18)}
+.category-shortcuts .category-extra{display:none}
+.category-shortcuts.is-expanded .category-extra{display:block}
+.collection-layout{display:grid;grid-template-columns:240px minmax(0,1fr);align-items:start;gap:26px}
+.filter-panel{position:sticky;top:calc(var(--header-h) + 34px);padding:18px;border-radius:var(--r-lg)}
+.filter-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.filter-top strong{font:600 17px var(--font-display);letter-spacing:.01em}
+.filter-group{padding:14px 0;border-bottom:1px solid var(--line)}
+.filter-group:last-child{padding-bottom:2px;border-bottom:0}
+.filter-group summary{display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none;font:600 14px var(--font-ui);cursor:pointer}
+.filter-group summary::-webkit-details-marker{display:none}
+.filter-group summary::after{content:"+";display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(var(--accent-rgb),.08);color:var(--accent);font:400 17px/1 var(--font-ui);transition:transform .3s var(--ease)}
+.filter-group[open] summary::after{content:"−"}
+.filter-options{display:grid;gap:11px;padding-top:13px}
+.filter-options label{display:flex;align-items:center;gap:10px;font:400 14px var(--font-ui);cursor:pointer}
+.filter-options input[type="checkbox"]{width:19px;height:19px;margin:0;cursor:pointer}
+.filter-range{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:12px}
+.filter-note{margin:8px 0 0;color:var(--muted);font-size:12px;line-height:1.5}
+.product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 20px}
+.product-card{min-width:0;position:relative}
+.product-media{position:relative;overflow:hidden;aspect-ratio:4/5;border-radius:var(--r-lg);background:var(--surface-soft);border:1px solid rgba(255,255,255,.85);box-shadow:0 1px 2px rgba(var(--accent-rgb),.1),0 22px 36px -22px rgba(var(--accent-rgb),.5);transition:transform .5s var(--ease),box-shadow .5s ease}
+.product-media::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),inset 0 -60px 50px -40px rgba(0,0,0,.12)}
+.product-media img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.product-card:hover .product-media{transform:translateY(-3px)}
+.product-card:hover .product-media img{transform:scale(1.04)}
+.product-placeholder{width:100%;height:100%;display:grid;place-items:center;color:var(--accent);background:linear-gradient(145deg,var(--surface),var(--surface-soft))}
+.product-placeholder svg{width:38px;height:38px;stroke-width:1.3}
+.product-badge{position:absolute;z-index:2;top:12px;left:12px;padding:7px 12px;border:1px solid rgba(255,255,255,.7);border-radius:99px;color:var(--ink);background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%);font:500 12px/1 var(--font-ui);box-shadow:inset 0 1px 0 #fff}
+.product-wish{position:absolute;z-index:2;top:11px;right:11px;width:42px;height:42px}
+.product-wish svg{width:19px;height:19px}
+.product-wish.is-saved{color:#A83E54;background:linear-gradient(160deg,#fff,rgba(168,62,84,.14))}
+.product-wish.is-saved svg{fill:currentColor}
+.product-info{padding:14px 4px 0}
+.product-meta{color:var(--muted);font:500 12px/1.2 var(--font-ui);letter-spacing:.06em}
+.product-name{margin:5px 0 4px;color:var(--ink);font:500 clamp(21px,2.2vw,26px)/1.08 var(--font-display);letter-spacing:-.005em}
+.product-spec{color:var(--muted);font-size:13px;line-height:1.55}
+.product-spec:empty{display:none}
+.product-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.product-price{color:var(--ink);font:600 16px var(--font-ui);letter-spacing:.005em}
+.home-featured-grid{margin-top:34px}
+.empty-state{grid-column:1/-1;min-height:200px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:32px;border-radius:var(--r-lg);color:var(--ink);font:500 28px/1.1 var(--font-display);text-align:center}
+.empty-state svg{width:30px;height:30px;color:var(--accent);opacity:.8;stroke-width:1.4}
+.empty-state small{max-width:42ch;color:var(--muted);font:400 14px/1.65 var(--font-ui)}
+.load-error{color:var(--danger)}
+
+/* 9 · DIALOGS, FORMS, TOAST --------------------------------------------- */
+.overlay{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(17,33,45,.34);-webkit-backdrop-filter:blur(12px) saturate(120%);backdrop-filter:blur(12px) saturate(120%)}
+.overlay.open{display:flex;animation:fadeIn .25s ease both}
+.overlay.open .dialog{animation:dialogIn .5s var(--ease) both}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes dialogIn{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+.dialog{width:min(760px,100%);max-height:min(90vh,880px);max-height:min(90dvh,880px);overflow:auto;border-radius:28px;box-shadow:var(--glass-shadow),0 40px 90px -20px rgba(17,33,45,.5);overscroll-behavior:contain}
+.admin-dialog{width:min(680px,100%)}
+.dialog-header{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 20px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.dialog-header h3{margin:0;font:500 28px/1 var(--font-display)}
+.dialog-body{padding:20px}
+.close-button{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;flex:0 0 auto}
+.product-dialog-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.product-dialog-image{aspect-ratio:4/5;overflow:hidden;display:grid;place-items:center;border:1px solid rgba(255,255,255,.9);border-radius:var(--r-lg);background:var(--surface-soft);box-shadow:var(--glass-shadow-sm)}
+.product-dialog-image img{width:100%;height:100%;object-fit:cover}
+.product-dialog-image svg{width:44px;height:44px;color:var(--accent)}
+.product-dialog-copy h2{margin:8px 0 6px;font:500 clamp(32px,4vw,42px)/1 var(--font-display)}
+.product-dialog-copy>strong{font:600 20px var(--font-ui)}
+.product-dialog-copy p{color:var(--muted);font-size:14px;line-height:1.75}
+.spec-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+.spec-item{padding:12px;border:1px solid rgba(255,255,255,.85);border-radius:var(--r-sm);background:rgba(255,255,255,.55);box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(var(--accent-rgb),.05)}
+.spec-item span{display:block;color:var(--muted);font-size:12px}
+.spec-item strong{display:block;margin-top:3px;font:600 14px var(--font-ui)}
+.account-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.bag-row{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.bag-thumb,.bag-row img{width:64px;height:64px;object-fit:cover;border-radius:14px;background:var(--surface-soft)}
+.bag-row strong{display:block;font:600 15px var(--font-ui)}
+.bag-row span{display:block;margin-top:3px;color:var(--muted);font-size:13px}
+/* Form controls: recessed glass wells */
+input:not([type="checkbox"]):not([type="file"]):not([type="hidden"]),select,textarea{
+  width:100%;min-width:0;min-height:48px;padding:0 14px;border:1px solid rgba(var(--accent-rgb),.14);border-radius:14px;outline:none;
+  color:var(--ink);background:linear-gradient(180deg,rgba(var(--accent-rgb),.04),rgba(255,255,255,.7));
+  box-shadow:inset 0 2px 4px rgba(var(--accent-rgb),.07),inset 0 -1px 0 #fff;font:400 15px var(--font-ui);
+  transition:border-color .25s ease,box-shadow .25s ease,background .25s ease;
+}
+textarea{padding:12px 14px;resize:vertical;line-height:1.55}
+input::placeholder,textarea::placeholder{color:#8A9096}
+input:focus,select:focus,textarea:focus{border-color:rgba(var(--accent-rgb),.5);box-shadow:inset 0 2px 4px rgba(var(--accent-rgb),.05),0 0 0 4px rgba(var(--accent-rgb),.10)}
+.filter-range input,.filter-options select{min-height:42px;padding:0 10px;font-size:14px}
+.admin-form{display:grid;gap:14px}
+.admin-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.admin-form label{display:grid;gap:6px;color:var(--ink);font:500 13px var(--font-ui)}
+.admin-wide{grid-column:1/-1}
+.admin-access-note,.admin-upload-feedback{color:var(--muted);font-size:13px;line-height:1.6}
+.admin-upload{display:flex!important;align-items:center;gap:14px;padding:16px;border:1.5px dashed rgba(var(--accent-rgb),.3);border-radius:var(--r-md);background:rgba(255,255,255,.5);cursor:pointer;transition:background .25s ease,border-color .25s ease}
+.admin-upload:hover{background:rgba(255,255,255,.8);border-color:rgba(var(--accent-rgb),.55)}
+.admin-upload small{display:block;color:var(--muted);font-weight:400}
+.admin-upload input{max-width:100%;font-size:13px}
+.upload-symbol{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border-radius:50%;color:var(--accent);background:rgba(var(--accent-rgb),.08)}
+.upload-symbol svg{width:21px;height:21px}
+.admin-image-preview{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted)}
+.admin-image-preview img{width:64px;height:64px;object-fit:cover;border-radius:14px}
+.admin-check{display:flex!important;grid-template-columns:none;align-items:center;gap:10px}
+.admin-check input{width:19px;height:19px}
+.admin-submit{width:100%}
+.admin-reset-link{justify-self:center}
+.toast{position:fixed;z-index:300;left:50%;bottom:calc(112px + env(safe-area-inset-bottom));transform:translate(-50%,14px) scale(.96);opacity:0;pointer-events:none;max-width:calc(100% - 32px);padding:13px 20px;border-radius:18px;font:500 14px/1.4 var(--font-ui);text-align:center;transition:opacity .3s ease,transform .45s var(--ease)}
+.toast.show{opacity:1;transform:translate(-50%,0) scale(1)}
+
+/* 10 · ME ---------------------------------------------------------------- */
+.me-shell{width:min(1120px,100%);margin:0 auto;padding:36px 0 56px}
+.me-title{margin:0 0 24px;font:500 clamp(52px,7vw,92px)/.88 var(--font-display);letter-spacing:-.03em}
+.location-medallion{width:216px;height:216px;margin:0 0 32px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-radius:50%;text-align:center;overflow:hidden;transition:transform .5s var(--ease),box-shadow .4s ease}
+.location-medallion:hover{transform:translateY(-4px) rotate(-1.5deg)}
+.location-rings{position:absolute;inset:14px;z-index:-1;border:1px solid rgba(var(--accent-rgb),.16);border-radius:50%;box-shadow:inset 0 0 0 9px rgba(var(--accent-rgb),.035)}
+.location-pin{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;color:var(--accent);background:linear-gradient(160deg,#fff,var(--surface-soft));box-shadow:inset 0 1px 0 #fff,0 4px 10px -4px rgba(var(--accent-rgb),.5)}
+.location-pin svg{width:20px;height:20px}
+.location-medallion strong{margin-top:4px;font:500 32px/.95 var(--font-display)}
+.location-medallion>small{color:var(--muted);font:500 11px var(--font-ui);letter-spacing:.1em}
+.location-open{display:flex;align-items:center;gap:5px;margin-top:6px;color:var(--accent);font:600 11px var(--font-ui);letter-spacing:.08em}
+.location-open svg{width:12px;height:12px}
+.owner-profile-card{display:grid;grid-template-columns:1fr auto;gap:22px;align-items:center;padding:22px;margin-bottom:20px;border-radius:var(--r-xl)}
+.owner-identity{display:flex;align-items:center;gap:14px;min-width:0}
+.owner-monogram{width:58px;height:58px;flex:0 0 58px;display:grid;place-items:center;border-radius:50%;color:var(--accent);background:linear-gradient(160deg,#fff,var(--surface-soft));font:500 24px var(--font-display);box-shadow:inset 0 1px 0 #fff,0 6px 12px -6px rgba(var(--accent-rgb),.5)}
+.owner-identity-copy{display:grid;gap:4px;min-width:0}
+.owner-identity-copy strong{font:500 30px/1 var(--font-display)}
+.owner-identity-copy span{color:var(--muted);font-size:12px}
+.owner-contact-circles{display:grid;gap:10px}
+.owner-contact-item{min-width:220px;min-height:70px;display:flex;align-items:center;gap:12px;padding:11px 14px;border:1px solid rgba(255,255,255,.85);border-radius:var(--r-md);background:rgba(255,255,255,.55);box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(var(--accent-rgb),.05);transition:transform .3s var(--ease),background .3s ease}
+a.owner-contact-item:hover{transform:translateY(-2px);background:rgba(255,255,255,.85)}
+.owner-contact-icon{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;border-radius:50%;color:var(--accent);background:rgba(var(--accent-rgb),.08)}
+.owner-contact-icon svg{width:17px;height:17px}
+.owner-contact-item small{display:block;color:var(--muted);font-size:12px}
+.owner-contact-item strong{display:block;font:600 14px var(--font-ui);overflow-wrap:anywhere}
+.owner-help-card{display:grid;gap:5px;padding:16px;border:1px solid rgba(255,255,255,.85);border-radius:var(--r-md);background:rgba(255,255,255,.6)}
+.owner-help-card a{color:var(--accent);font:600 15px var(--font-ui)}
+.owner-help-card span{color:var(--muted);font-size:13px}
+.account-layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:20px;align-items:start;min-width:0}
+.account-card,.account-main-card{min-width:0;border-radius:var(--r-xl)}
+.account-card{padding:22px}
+.account-avatar{width:52px;height:52px;display:grid;place-items:center;margin-bottom:14px;border-radius:50%;color:var(--accent);background:linear-gradient(160deg,#fff,var(--surface-soft));box-shadow:inset 0 1px 0 #fff,0 6px 12px -6px rgba(var(--accent-rgb),.5)}
+.account-avatar svg{width:23px;height:23px}
+.account-card h3{margin:0;font:500 28px/1 var(--font-display)}
+.account-card p{margin:6px 0 0;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.account-card p:empty{display:none}
+.account-nav{display:grid;gap:6px;margin-top:18px}
+.account-nav button{min-height:46px;display:flex;align-items:center;gap:12px;padding:0 14px;border-radius:15px;text-align:left;font:500 14px var(--font-ui);--glass-fill:none;box-shadow:none;border-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;background:none}
+.account-nav button:hover{background:rgba(var(--accent-rgb),.07)}
+.account-nav button.active{color:var(--on-accent);background:linear-gradient(145deg,rgba(var(--accent-rgb),1),rgba(var(--accent-rgb),.82));box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 8px 16px -8px rgba(var(--accent-rgb),.7)}
+.account-nav svg{width:18px;height:18px;stroke-width:1.7}
+.account-main-card{min-height:280px;padding:clamp(20px,3vw,32px)}
+.account-main-card h2{margin:0;font:500 clamp(32px,4vw,44px)/1 var(--font-display)}
+.account-main-card>p{margin:8px 0 0;color:var(--muted);font-size:14px;line-height:1.7}
+.setup-note{margin-top:16px;padding:13px 15px;border:1px solid rgba(var(--accent-rgb),.12);border-radius:var(--r-sm);color:var(--muted);background:rgba(var(--accent-rgb),.05);font-size:13px;line-height:1.6}
+.login-form{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.login-form input,.search-input{flex:1 1 220px}
+.account-list{display:grid;gap:10px;margin-top:18px}
+.account-list form{width:100%;display:grid;gap:10px}
+.account-list-item{min-width:0;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:14px;border:1px solid rgba(255,255,255,.85);border-radius:var(--r-md);background:rgba(255,255,255,.55);box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(var(--accent-rgb),.05)}
+.account-list-item strong{display:block;font:600 15px var(--font-ui)}
+.account-list-item span{display:block;margin-top:3px;color:var(--muted);font-size:13px}
+.status-pill{flex:0 0 auto;padding:6px 11px;border:1px solid rgba(var(--accent-rgb),.2);border-radius:99px;color:var(--accent);background:rgba(var(--accent-rgb),.08);font:600 12px/1 var(--font-ui)}
+
+/* 11 · FOOTER & CREATOR -------------------------------------------------- */
+
+.creator-card{width:min(1000px,100%);margin:28px auto 0;padding:clamp(24px,4vw,44px);border-radius:var(--r-xl)}
+.creator-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:22px}
+.creator-name-block{display:grid;gap:6px}
+.creator-name-block strong{font:500 clamp(30px,4vw,44px)/1 var(--font-display)}
+.creator-demo-pill{min-height:34px;padding:0 14px;display:inline-flex;align-items:center;border:1px solid rgba(var(--accent-rgb),.2);border-radius:99px;color:var(--accent);background:rgba(var(--accent-rgb),.07);font:600 12px var(--font-ui);letter-spacing:.06em}
+.creator-phone{position:relative;min-height:52px;max-width:100%;padding:0 24px;display:inline-flex;align-items:center;justify-content:center;gap:14px;border-radius:16px;font:600 14px var(--font-ui)}
+.creator-phone:hover{transform:translateY(-2px)}
+
+/* 12 · RESPONSIVE -------------------------------------------------------- */
+@media (max-width:1000px){
+  .collection-layout{grid-template-columns:210px minmax(0,1fr);gap:18px}
+  .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .account-layout{grid-template-columns:230px minmax(0,1fr)}
+}
+@media (max-width:760px){
+  :root{--header-h:58px;--gutter:14px}
+  body{font-size:14.5px}
+  .site-header{width:calc(100% - 20px);margin-top:8px;border-radius:22px}
+  .header-inner{padding:0 8px 0 12px}
+  .brand-mark{width:38px;height:28px}
+  .wordmark{width:122px}
+  .header-actions{gap:8px}
+  .header-actions .glass-control{width:42px;height:42px}
+  .home-shell{padding-top:16px}
+  .home-hero{border-radius:26px;min-height:clamp(380px,112vw,520px)}
+  .category-grid{width:calc(100% - 20px);gap:10px;margin-top:-36px}
+  .category-tile{min-height:80px;padding:12px;gap:10px;border-radius:22px}
+  .tile-icon{width:40px;height:40px;flex-basis:40px}
+  .tile-name{font-size:27px}
+  .me-gallery-panel{border-radius:26px;padding:24px 10px 10px;margin:28px 0 22px}
+  .galaxy-float-stage{height:clamp(300px,86vw,380px)}
+  .galaxy-float-card{width:clamp(66px,19vw,88px);height:clamp(90px,26vw,118px);border-radius:16px}
+  .appointment-feature{grid-template-columns:1fr;gap:20px;border-radius:26px}
+  .appointment-form{grid-template-columns:1fr}
+  .appointment-form .btn{width:100%;justify-self:stretch}
+  .section-next-wrap{margin-top:26px}
+  .section-next{width:100%}
+  .collection-shell{padding:24px 0 40px}
+  .collection-heading{flex-direction:column;align-items:flex-start;gap:16px}
+  .collection-tools,.catalog-actions{width:100%;justify-content:space-between;flex-wrap:nowrap}
+  .collection-trigger{flex:0 0 auto}
+  .price-sort-segment{flex:1;min-width:0}
+  .price-sort-option{flex:1 1 50%;min-width:0;padding:0 6px;font-size:13px}
+  .category-shortcuts{max-width:none}
+  .collection-layout{display:block}
+  .collection-layout>.filter-panel{display:none}
+  .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}
+  .product-media{border-radius:20px}
+  .product-wish{top:8px;right:8px;width:38px;height:38px}
+  .product-badge{top:9px;left:9px;padding:6px 10px;font-size:11px}
+  .product-name{font-size:20px}
+  .product-spec{font-size:12.5px}
+  .product-price{font-size:15px}
+  .me-shell{padding-top:24px}
+  .location-medallion{width:188px;height:188px}
+  .owner-profile-card{grid-template-columns:1fr;gap:14px;padding:16px;border-radius:26px}
+  .owner-contact-item{min-width:0}
+  .account-layout{grid-template-columns:minmax(0,1fr);gap:14px}
+  .account-card,.account-main-card{border-radius:26px}
+  .account-card{padding:16px}
+  .account-avatar{display:none}
+  .account-nav{display:flex;overflow-x:auto;gap:6px;margin-top:14px;padding:2px 1px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .account-nav::-webkit-scrollbar{display:none}
+  .account-nav button{flex:0 0 auto;white-space:nowrap;min-height:44px}
+  .creator-card-top{flex-direction:column;gap:12px}
+  .creator-phone{width:100%}
+  .overlay{padding:8px;align-items:flex-end}
+  .dialog{max-height:92vh;max-height:92dvh;border-radius:28px 28px 22px 22px}
+  .overlay.open .dialog{animation-name:sheetIn}
+  .dialog-header{padding:14px 16px}
+  .dialog-body{padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+  .product-dialog-grid{grid-template-columns:1fr;gap:18px}
+  .product-dialog-image{aspect-ratio:1;max-height:340px}
+  .admin-form-grid{grid-template-columns:1fr}
+  .toast{bottom:calc(104px + env(safe-area-inset-bottom))}
+}
+@keyframes sheetIn{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
+@media (max-width:380px){
+  .wordmark{width:108px}
+  .tile-name{font-size:24px}
+  .category-tile{padding:10px}
+  .category-shortcuts button{font-size:13px;padding:0 4px}
+  .dock-wrap{width:calc(100% - 20px)}
+  .section-next{min-width:0;padding-left:18px}
+}
+@media (hover:none){
+  .btn:hover,.glass-control:hover,.category-tile:hover,.product-card:hover .product-media{transform:none}
+}
+
+/* 13 · MOTION ------------------------------------------------------------ */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms;animation-iteration-count:1;transition-duration:.01ms}
+  .galaxy-float-card{animation:none}
+}
+
+
+/* 14 · REFINED INTERACTIONS & PERFORMANCE -------------------------------- */
+html{scroll-behavior:auto}
+.site-header{overflow:hidden;border:1px solid rgba(255,255,255,.82);box-shadow:inset 0 1px 0 rgba(255,255,255,.78),0 12px 28px -18px rgba(var(--accent-rgb),.34)}
+.dock-wrap{--glass-blur:blur(16px) saturate(160%)}
+.header-inner{width:100%;border-radius:inherit}
+.home-hero{min-height:clamp(320px,48vw,520px);border-radius:30px;box-shadow:0 22px 48px -28px rgba(17,33,45,.48),0 0 0 1px rgba(255,255,255,.55)}
+.home-hero-video{filter:none;object-position:center}
+.category-grid{width:min(620px,calc(100% - 28px));gap:12px;margin:18px auto 0;z-index:2}
+.category-tile{min-height:72px;padding:11px 15px;gap:11px;border-radius:22px;border:1px solid rgba(255,255,255,.9);box-shadow:var(--glass-shadow-sm)}
+.tile-icon{width:38px;height:38px;flex-basis:38px}
+.tile-icon svg{width:19px;height:19px}
+.tile-name{font-size:clamp(22px,3vw,28px)}
+.me-gallery-panel{padding-top:18px}
+.gallery-stage{padding-top:0}
+.galaxy-float-card{animation-play-state:paused;will-change:auto}
+.me-gallery-panel.is-in-view .galaxy-float-card{animation-play-state:running}
+.appointment-feature{scroll-margin-top:24px}
+.appointment-form input:focus-visible,.appointment-form select:focus-visible,.appointment-form textarea:focus-visible,
+.dialog input:focus-visible,.dialog select:focus-visible,.dialog textarea:focus-visible{
+  outline:none;border-color:rgba(var(--accent-rgb),.56);box-shadow:0 0 0 4px rgba(var(--accent-rgb),.12),inset 0 1px 2px rgba(var(--accent-rgb),.04)
+}
+.filter-options input[type="checkbox"],.admin-check input[type="checkbox"]{
+  appearance:none;-webkit-appearance:none;width:19px;height:19px;flex:0 0 19px;margin:0;display:grid;place-items:center;
+  border:1px solid rgba(var(--accent-rgb),.35);border-radius:6px;background:var(--surface);cursor:pointer;
+  transition:background .18s ease,border-color .18s ease,box-shadow .18s ease
+}
+.filter-options input[type="checkbox"]:checked,.admin-check input[type="checkbox"]:checked{border-color:var(--accent);background:var(--surface);box-shadow:inset 0 0 0 4px var(--surface),inset 0 0 0 7px var(--accent)}
+.filter-options input[type="checkbox"]:checked::after,.admin-check input[type="checkbox"]:checked::after{display:none}
+.filter-options input[type="checkbox"]:focus-visible,.admin-check input[type="checkbox"]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.overlay{background:rgba(13,20,26,.48);-webkit-backdrop-filter:blur(16px) saturate(125%);backdrop-filter:blur(16px) saturate(125%)}
+.dialog{
+  color:var(--ink);background:var(--surface);border:1px solid var(--line);box-shadow:0 24px 58px -32px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.65);
+  --glass-fill:var(--surface);--glass-blur:blur(12px) saturate(130%)
+}
+.dialog-header{color:var(--ink);background:var(--surface);border-bottom:1px solid var(--line)}
+.dialog-body{color:var(--ink)}
+input:not([type="checkbox"]):not([type="file"]):not([type="hidden"]),select,textarea{
+  color:var(--ink);background:var(--surface-soft);border-color:var(--line);box-shadow:inset 0 1px 2px rgba(var(--accent-rgb),.045)
+}
+select option{color:var(--ink);background:var(--surface)}
+.product-card{padding:8px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);box-shadow:0 8px 22px -20px rgba(var(--accent-rgb),.46)}
+.product-media{border:1px solid var(--line);border-radius:calc(var(--r-lg) - 7px);cursor:pointer}
+.product-media img,.product-placeholder{cursor:pointer}
+.product-info{padding:12px 5px 6px}
+.product-name{cursor:pointer;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;transition:text-decoration-color .2s ease}
+.product-name:hover{text-decoration-color:var(--accent)}
+.product-bottom{justify-content:flex-start}
+.product-price{letter-spacing:0}
+.product-wish.heart-pop svg,.account-actions [data-wish].heart-pop svg{animation:heartPop .48s cubic-bezier(.18,.9,.32,1.4)}
+@keyframes heartPop{0%{transform:scale(1)}32%{transform:scale(1.42) rotate(-8deg)}62%{transform:scale(.88) rotate(5deg)}100%{transform:scale(1) rotate(0)}}
+.product-dialog-image{position:relative;cursor:zoom-in;isolation:isolate}
+.product-dialog-image img{transition:transform .55s cubic-bezier(.22,.8,.26,1);transform:scale(1)}
+.product-dialog-image:hover img{transform:scale(1.035)}
+.product-dialog-image:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.image-zoom-hint{position:absolute;right:12px;bottom:12px;padding:7px 10px;border:1px solid rgba(255,255,255,.7);border-radius:99px;color:#fff;background:rgba(12,18,24,.48);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font:500 11px/1 var(--font-ui);pointer-events:none}
+.product-dialog-placeholder{cursor:default}
+.spec-list{margin-top:18px}
+.creator-card{width:min(1000px,100%);margin:24px auto 0;padding:22px clamp(18px,3vw,30px);border-radius:var(--r-lg)}
+.creator-card-top{align-items:center}
+.creator-phone{min-height:46px;margin-top:18px;padding:0 18px;border-radius:13px;text-decoration:none;font:600 15px var(--font-ui)}
+.page-loader{
+  position:fixed;inset:0;z-index:1000;display:grid;place-items:center;visibility:hidden;opacity:0;pointer-events:none;
+  background:rgba(245,245,247,.9);-webkit-backdrop-filter:blur(12px) saturate(135%);backdrop-filter:blur(12px) saturate(135%);
+  transition:opacity .08s ease,visibility .08s ease
+}
+html[data-theme="gold"] .page-loader{background:rgba(242,235,221,.92)}
+html[data-theme="diamond"] .page-loader{background:rgba(243,246,248,.92)}
+.page-loader.is-visible{visibility:visible;opacity:1;pointer-events:auto}
+.page-loader-lockup{position:relative;display:grid;justify-items:center;gap:12px;transform:translateY(8px) scale(.97);opacity:0;transition:transform .26s cubic-bezier(.22,.8,.26,1),opacity .2s ease}
+.page-loader.is-visible .page-loader-lockup{transform:none;opacity:1}
+.page-loader-orbit{width:78px;height:78px;display:grid;place-items:center;position:relative;border:1px solid rgba(var(--accent-rgb),.18);border-radius:50%}
+.page-loader-orbit::before{content:"";position:absolute;inset:-4px;border:2px solid transparent;border-top-color:var(--accent);border-right-color:rgba(var(--accent-rgb),.25);border-radius:50%;animation:pageOrbit .78s linear infinite}
+.page-loader-orbit img{width:48px;height:32px;object-fit:contain}
+.page-loader-wordmark{color:var(--ink);font:500 19px/1 var(--font-wordmark);letter-spacing:.18em}
+@keyframes pageOrbit{to{transform:rotate(360deg)}}
+@media (max-width:760px){
+  :root{--glass-blur:blur(10px) saturate(140%)}
+  .home-hero{min-height:clamp(330px,100vw,470px);border-radius:25px}
+  .category-grid{width:calc(100% - 20px);margin-top:16px;gap:9px}
+  .category-tile{min-height:66px;padding:10px 11px;border-radius:19px}
+  .tile-icon{width:34px;height:34px;flex-basis:34px}
+  .tile-name{font-size:23px}
+  .me-gallery-panel{padding-top:14px}
+  .dialog{background:var(--surface)}
+  .product-dialog-image .image-zoom-hint{font-size:10px}
+  .creator-card{padding:18px;border-radius:22px}
+  .creator-phone{width:100%}
+  .product-card{padding:6px}
+}
+@media (prefers-reduced-motion:reduce){
+  .page-loader-orbit::before{animation:none}
+  .product-wish.heart-pop svg,.account-actions [data-wish].heart-pop svg{animation:none}
+}
+
+
+/* Product detail: dedicated editorial shopping page + gesture zoom */
+.product-view{position:fixed;inset:0;z-index:240;overflow-y:auto;overflow-x:hidden;background:var(--page-bg);color:var(--ink);visibility:hidden;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .2s ease,transform .26s var(--ease),visibility .26s;overscroll-behavior:contain}
+.product-view.is-open{visibility:visible;opacity:1;pointer-events:auto;transform:none}
+body.product-view-open{overflow:hidden}
+.product-view-shell{width:min(1320px,100%);min-height:100%;margin:0 auto;padding:0 var(--gutter) 60px}
+.product-view-header{position:sticky;top:0;z-index:8;min-height:68px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;margin:0 calc(-1 * var(--gutter));padding:0 var(--gutter);border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--page-bg) 88%,transparent);-webkit-backdrop-filter:blur(18px) saturate(145%);backdrop-filter:blur(18px) saturate(145%)}
+.product-back{justify-self:start;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 12px;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--ink);font:500 13px var(--font-ui);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.product-back svg{width:17px;height:17px;transform:rotate(180deg)}
+.product-view-brand{font:500 14px var(--font-wordmark);letter-spacing:.18em}
+.product-view-header-spacer{justify-self:end}
+.product-view-content{padding:clamp(24px,4vw,52px) 0 18px}
+.product-detail-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(320px,.92fr);align-items:start;gap:clamp(28px,5vw,76px)}
+.product-visual-column{min-width:0}
+.product-main-visual{position:relative;display:grid;place-items:center;aspect-ratio:4/5;max-height:760px;overflow:hidden;border:1px solid var(--line);border-radius:24px;background:var(--surface);box-shadow:0 22px 55px -40px rgba(var(--accent-rgb),.42)}
+.product-zoom-stage{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.product-zoom-stage:active{cursor:grabbing}
+.product-zoom-stage img{width:100%;height:100%;object-fit:contain;pointer-events:none;transform:translate3d(0,0,0) scale(1);transform-origin:center;will-change:transform;user-select:none;-webkit-user-drag:none}
+.product-zoom-stage.is-zoomed img{max-width:none}
+.product-zoom-stage.is-zoomed{cursor:grab}
+.product-thumbnails{display:flex;gap:10px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:thin;overscroll-behavior-x:contain}
+.product-thumb{width:74px;height:88px;flex:0 0 74px;padding:3px;overflow:hidden;border:1px solid var(--line);border-radius:13px;background:var(--surface);cursor:pointer;opacity:.72;transition:opacity .18s ease,border-color .18s ease}
+.product-thumb img{width:100%;height:100%;object-fit:cover;border-radius:9px}
+.product-thumb.is-active{opacity:1;border-color:var(--accent);box-shadow:0 0 0 2px rgba(var(--accent-rgb),.12)}
+.product-detail-copy{min-width:0;padding:clamp(2px,1vw,12px) 0}
+.product-detail-kicker{color:var(--muted);font:500 11px var(--font-ui);letter-spacing:.14em;text-transform:uppercase}
+.product-detail-copy h1{margin:12px 0 12px;font:500 clamp(36px,5vw,60px)/.98 var(--font-display);letter-spacing:-.025em}
+.product-detail-price{display:block;margin:0 0 20px;font:600 21px var(--font-ui);letter-spacing:-.02em}
+.product-detail-description{max-width:54ch;margin:0 0 20px;color:var(--muted);font:400 15px/1.8 var(--font-ui)}
+.product-detail-divider{height:1px;margin:22px 0;background:var(--line)}
+.product-detail-copy .spec-list{grid-template-columns:repeat(2,minmax(0,1fr));margin:0}
+.product-detail-copy .spec-item{border-color:var(--line);background:var(--surface);box-shadow:none}
+.product-detail-actions{display:grid;grid-template-columns:1.35fr 1fr;gap:10px;margin-top:24px}
+.product-detail-actions .btn{width:100%;min-width:0}
+.product-detail-note{margin:16px 0 0;color:var(--muted);font-size:12px;line-height:1.6}
+.product-detail-placeholder{color:var(--muted)}
+
+/* App-owned date and purpose pickers; no browser-native popup surfaces */
+.appointment-feature{overflow:visible;z-index:3}
+.appointment-form{align-items:start}
+.appointment-picker,.appointment-purpose-picker{position:relative;min-width:0}
+.appointment-field{width:100%;min-height:58px;padding:10px 13px;display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:15px;background:var(--surface);color:var(--ink);text-align:left;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.8);transition:border-color .18s ease,box-shadow .18s ease}
+.appointment-field span{display:grid;gap:4px;min-width:0}
+.appointment-field small{color:var(--muted);font:600 9px/1.2 var(--font-ui);letter-spacing:.12em}
+.appointment-field strong{overflow:hidden;color:var(--ink);font:500 13px/1.25 var(--font-ui);text-overflow:ellipsis;white-space:nowrap}
+.appointment-field>svg{width:18px;height:18px;flex:0 0 auto;color:var(--accent)}
+.appointment-field[aria-expanded="true"],.appointment-field:focus-visible{outline:none;border-color:rgba(var(--accent-rgb),.45);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.09)}
+.appointment-popover{position:absolute;top:calc(100% + 8px);left:0;z-index:40;width:min(490px,calc(100vw - 44px));padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink);box-shadow:0 22px 60px -28px rgba(0,0,0,.35);animation:pickerIn .18s var(--ease) both}
+@keyframes pickerIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+.appointment-calendar-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.appointment-calendar-top strong{font:500 16px var(--font-display)}
+.calendar-nav{width:34px;height:34px;border:1px solid var(--line);border-radius:10px;background:var(--surface-soft);color:var(--ink);font:500 20px/1 var(--font-ui);cursor:pointer}
+.appointment-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.calendar-weekday,.calendar-day,.calendar-empty{min-width:0;min-height:38px;display:grid;place-items:center}
+.calendar-weekday{color:var(--muted);font:600 10px var(--font-ui);letter-spacing:.04em}
+.calendar-day{border:1px solid transparent;border-radius:10px;background:transparent;color:var(--ink);font:500 12px var(--font-ui);cursor:pointer}
+.calendar-day:hover{background:var(--surface-soft)}
+.calendar-day.is-selected{border-color:var(--accent);background:rgba(var(--accent-rgb),.1);color:var(--accent);box-shadow:inset 0 0 0 1px rgba(var(--accent-rgb),.12)}
+.calendar-day:disabled{opacity:.3;cursor:not-allowed}
+.appointment-time-block{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.appointment-panel-label{display:block;margin-bottom:10px;color:var(--muted);font:600 10px var(--font-ui);letter-spacing:.12em}
+.appointment-time-slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.appointment-time-slots button{min-height:38px;border:1px solid var(--line);border-radius:10px;background:var(--surface-soft);color:var(--ink);font:500 12px var(--font-ui);cursor:pointer}
+.appointment-time-slots button.is-selected{border-color:var(--accent);background:rgba(var(--accent-rgb),.1);color:var(--accent)}
+.appointment-done{width:100%;margin-top:14px}
+.appointment-purpose-panel{display:grid;gap:4px;width:min(350px,calc(100vw - 44px))}
+.appointment-purpose-panel button{min-height:42px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:var(--ink);text-align:left;font:500 13px var(--font-ui);cursor:pointer}
+.appointment-purpose-panel button:hover,.appointment-purpose-panel button.is-selected{background:var(--surface-soft);color:var(--accent)}
+
+/* Remove mobile tap flash and system-blue focus/selection artefacts */
+button,[role="button"],input,select,textarea,.product-media,.galaxy-float-card{ -webkit-tap-highlight-color:transparent !important}
+button:focus:not(:focus-visible),[role="button"]:focus:not(:focus-visible){outline:none;box-shadow:none}
+.category-shortcuts button.active{color:var(--accent);border-color:rgba(var(--accent-rgb),.3);background:var(--surface-soft);box-shadow:inset 0 0 0 1px rgba(var(--accent-rgb),.05)}
+.filter-options input[type="checkbox"]:checked,.admin-check input[type="checkbox"]:checked{border-color:var(--accent);background:var(--surface);box-shadow:inset 0 0 0 4px var(--surface),inset 0 0 0 7px var(--accent)}
+.filter-options input[type="checkbox"]:checked::after,.admin-check input[type="checkbox"]:checked::after{display:none}
+.price-sort-option.active,.price-sort-option[aria-pressed="true"]{color:var(--accent);background:var(--surface-soft);box-shadow:inset 0 0 0 1px rgba(var(--accent-rgb),.16)}
+
+/* Admin panel stays inside the viewport and avoids sideways scrolling */
+.admin-dialog{width:min(560px,calc(100vw - 24px));max-height:min(88dvh,760px);overflow:hidden;display:flex;flex-direction:column;overscroll-behavior:contain}
+.admin-dialog .dialog-header{flex:0 0 auto}
+.admin-dialog>.dialog-body{min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;flex:1 1 auto}
+.admin-dialog *{min-width:0}
+.admin-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.admin-form-grid label{min-width:0}
+.admin-form-grid input,.admin-form-grid select,.admin-form textarea{width:100%;max-width:100%;min-width:0}
+.admin-upload{min-width:0;overflow:hidden}
+.admin-upload input[type="file"]{width:100%;min-width:0;max-width:100%;overflow:hidden}
+.admin-dialog .dialog-body{padding-bottom:max(20px,env(safe-area-inset-bottom))}
+
+/* Dedicated shop gallery photos are independent of product uploads */
+.galaxy-float-card{outline:none;-webkit-tap-highlight-color:transparent}
+@media(max-width:760px){
+ .product-view-shell{padding-left:14px;padding-right:14px}
+ .product-view-header{margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px;min-height:60px}
+ .product-detail-grid{grid-template-columns:minmax(0,1fr);gap:22px}
+ .product-main-visual{aspect-ratio:1/1;max-height:520px;border-radius:19px}
+ .product-detail-copy h1{font-size:42px}
+ .product-detail-actions{grid-template-columns:1fr}
+ .appointment-form{grid-template-columns:1fr}
+ .appointment-picker,.appointment-purpose-picker{grid-column:1/-1}
+ .appointment-popover{position:relative;top:auto;left:auto;width:100%;margin-top:8px}
+ .appointment-time-slots{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .admin-dialog{width:calc(100vw - 16px);max-height:90dvh}
+ .admin-form-grid{grid-template-columns:minmax(0,1fr)}
+ .product-view-brand{font-size:12px}
+ .product-back span{font-size:12px}
+}
+
+
+
+/* Final gallery + image handling refinements */
+.home-featured-section{margin:38px 0 10px}
+.home-featured-heading{display:flex;align-items:center;justify-content:space-between;margin:0 0 16px}
+.home-featured-heading h2{margin:0;color:var(--ink);font:500 clamp(32px,4.6vw,48px)/1 var(--font-display);letter-spacing:-.015em}
+.home-featured-grid{margin-top:0}
+.me-gallery-panel{margin-top:34px}
+.galaxy-float-card.is-missing{background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.72),transparent 34%),linear-gradient(145deg,#e9e2d6,#9e8f7b 52%,#e8e1d7)}
+.galaxy-float-card.is-missing img{opacity:0}
+.galaxy-float-card.is-missing::before{content:"";position:absolute;inset:17%;border:1px solid rgba(255,255,255,.82);border-radius:50%;box-shadow:0 0 0 9px rgba(255,255,255,.08),inset 0 0 22px rgba(255,255,255,.16)}
+.galaxy-float-card.is-missing::after{content:"";position:absolute;inset:29%;border:1px solid rgba(255,255,255,.72);transform:rotate(45deg);border-radius:8px}
+
+/* Product tiles: use contain so portrait, square and landscape uploads all remain whole. */
+.product-media{display:grid;place-items:center;padding:9px;background:linear-gradient(150deg,var(--surface),var(--surface-soft));}
+.product-media img{width:100%;height:100%;object-fit:contain;object-position:center;border-radius:calc(var(--r-lg) - 12px);transform:none!important;}
+.product-card:hover .product-media img{transform:none!important}
+.product-main-visual{height:clamp(260px,48svh,460px);max-height:68svh;aspect-ratio:auto;background:var(--surface);}
+.product-zoom-stage{touch-action:pan-y;cursor:zoom-in;}
+.product-zoom-stage.is-zoomed{touch-action:none;cursor:grab;}
+.product-zoom-stage.is-zoomed:active{cursor:grabbing;}
+.product-zoom-stage img{width:100%;height:100%;object-fit:contain;object-position:center;transition:none;}
+.product-thumbnails{align-items:center;}
+.product-thumb{display:grid;place-items:center;background:var(--surface);}
+.product-thumb img{width:100%;height:100%;object-fit:contain;object-position:center;padding:3px;border-radius:9px;}
+.bag-thumb,.bag-row img{object-fit:contain;background:var(--surface-soft);padding:3px;}
+.admin-image-preview img{object-fit:contain;background:var(--surface-soft);padding:3px;}
+
+/* Gallery lightbox reuses the same natural pinch / drag interaction. */
+
+/* Real checkmark state (not an inset square); neutral brand tones replace browser blue. */
+.filter-options input[type="checkbox"],.admin-check input[type="checkbox"]{
+  appearance:none;-webkit-appearance:none;width:20px;height:20px;flex:0 0 20px;margin:0;display:inline-grid;place-items:center;
+  border:1.5px solid rgba(var(--accent-rgb),.36);border-radius:6px;background:var(--surface);box-shadow:none;
+  cursor:pointer;transition:background-color .16s ease,border-color .16s ease,box-shadow .16s ease;
+}
+.filter-options input[type="checkbox"]:checked,.admin-check input[type="checkbox"]:checked{
+  border-color:var(--accent);background-color:var(--accent);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.07);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 8.5 3.1 3.1L13 4.7' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-position:center;background-repeat:no-repeat;background-size:13px 13px;
+}
+.filter-options input[type="checkbox"]:focus-visible,.admin-check input[type="checkbox"]:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+.filter-options input[type="checkbox"]:active,.admin-check input[type="checkbox"]:active{transform:scale(.96);}
+button,[role="button"],input,select,textarea,.product-media,.galaxy-float-card{-webkit-tap-highlight-color:transparent!important;}
+::selection{background:rgba(var(--accent-rgb),.16);color:var(--ink);}
+
+
+/* Commerce-style product image gallery and touch-first interactions */
+.product-view-shell{padding-bottom:calc(98px + env(safe-area-inset-bottom));}
+.product-view-content{padding-top:clamp(14px,3vw,34px);}
+.product-detail-grid{grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);gap:clamp(26px,4vw,64px);}
+.product-main-visual{position:relative;display:block;aspect-ratio:4/5;height:auto;min-height:340px;max-height:min(72svh,720px);padding:12px;overflow:hidden;border:1px solid var(--line);border-radius:24px;background:var(--surface-soft);box-shadow:0 12px 30px -24px rgba(var(--accent-rgb),.35);}
+.product-zoom-stage{position:relative;inset:auto;width:100%;height:100%;min-height:310px;overflow:hidden;border:1px solid var(--line);border-radius:17px;background:var(--surface);touch-action:none;cursor:zoom-in;user-select:none;-webkit-user-select:none;}
+.product-zoom-stage.is-zoomed{cursor:grab;}
+.product-zoom-stage.is-zoomed:active{cursor:grabbing;}
+.product-zoom-stage img{position:absolute;inset:0;width:100%;height:100%;padding:10px;border:1px solid rgba(var(--accent-rgb),.12);border-radius:15px;background:var(--surface);object-fit:contain;object-position:center;transform:translate3d(0,0,0) scale(1);transform-origin:center;transition:none;pointer-events:none;user-select:none;-webkit-user-drag:none;}
+.product-gallery-tools{position:absolute;z-index:4;top:22px;right:22px;display:grid;gap:9px;}
+.product-gallery-action{width:42px;height:42px;display:grid;place-items:center;border:1px solid rgba(var(--accent-rgb),.13);border-radius:13px;background:rgba(255,255,255,.88);color:#26313A;box-shadow:0 5px 16px rgba(0,0,0,.09);backdrop-filter:blur(10px);cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.product-gallery-action svg{width:21px;height:21px;stroke-width:1.8;}
+.product-gallery-wish.is-saved{color:#9C4352;}
+.product-gallery-wish.is-saved svg{fill:currentColor;}
+.product-gallery-pagination{min-height:25px;display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 0 2px;}
+.product-gallery-dot{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:rgba(var(--accent-rgb),.2);cursor:pointer;transition:width .18s ease,background .18s ease;}
+.product-gallery-dot.is-active{width:19px;border-radius:99px;background:var(--accent);}
+.product-thumbnails{display:flex;gap:10px;overflow-x:auto;padding:10px 2px 4px;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;}
+.product-thumbnails::-webkit-scrollbar{display:none;}
+.product-thumb{width:76px;height:82px;flex:0 0 76px;display:grid;place-items:center;padding:5px;border:1px solid var(--line);border-radius:14px;background:var(--surface);opacity:.7;}
+.product-thumb img{width:100%;height:100%;padding:2px;border:1px solid var(--line);border-radius:9px;object-fit:contain;object-position:center;background:var(--surface);}
+.product-thumb.is-active{opacity:1;border:2px solid var(--accent);padding:4px;box-shadow:none;}
+.product-detail-copy{position:sticky;top:90px;}
+.product-detail-copy h1{margin-top:10px;}
+.product-detail-actions-desktop{grid-template-columns:1fr;}
+.product-buy-bar{display:none;}
+.product-media{padding:10px;border:1px solid var(--line);border-radius:calc(var(--r-lg) - 7px);box-shadow:none;}
+.product-media img{border:1px solid var(--line);border-radius:calc(var(--r-lg) - 14px);object-fit:contain;object-position:center;background:var(--surface);}
+.product-wish.heart-pop svg,.account-actions [data-wish].heart-pop svg,.product-gallery-wish.heart-pop svg{animation:heartPop .28s cubic-bezier(.18,.9,.32,1.25);}
+@keyframes heartPop{0%{transform:scale(1)}42%{transform:scale(1.2)}75%{transform:scale(.94)}100%{transform:scale(1)}}
+.galaxy-float-stage{height:clamp(320px,48vw,440px);overflow:hidden;touch-action:pan-y;}
+.galaxy-float-layer{position:absolute;inset:0;overflow:hidden;}
+.galaxy-float-card{position:absolute;left:0!important;top:0!important;display:block;width:clamp(66px,13vw,112px);height:clamp(90px,17vw,146px);padding:5px;border:1.5px solid rgba(255,255,255,.78);border-radius:18px;background:rgba(255,255,255,.12);box-shadow:0 14px 28px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.45);transform:translate3d(0,0,0);animation:none!important;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;will-change:transform;}
+.galaxy-float-card:active{cursor:grabbing;}
+.galaxy-float-card img{width:100%;height:100%;padding:3px;border:1px solid rgba(255,255,255,.7);border-radius:13px;background:rgba(12,18,24,.42);object-fit:contain;object-position:center;pointer-events:none;user-select:none;-webkit-user-drag:none;}
+.galaxy-float-card:hover img,.galaxy-float-card:focus-visible img{transform:none!important;filter:none!important;}
+.galaxy-float-card.is-dragging{z-index:30!important;box-shadow:0 24px 42px rgba(0,0,0,.42),0 0 0 2px rgba(255,255,255,.18);}
+.galaxy-float-card.is-missing{background:linear-gradient(145deg,rgba(255,255,255,.28),rgba(255,255,255,.06));}
+@media(max-width:760px){
+  .product-view-shell{padding-left:14px;padding-right:14px;padding-bottom:calc(104px + env(safe-area-inset-bottom));}
+  .product-view-header{margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px;}
+  .product-detail-grid{grid-template-columns:minmax(0,1fr);gap:18px;}
+  .product-main-visual{width:100%;aspect-ratio:4/5;min-height:0;max-height:58svh;padding:10px;border-radius:22px;}
+  .product-zoom-stage{min-height:0;border-radius:15px;}
+  .product-zoom-stage img{padding:8px;border-radius:13px;}
+  .product-gallery-tools{top:18px;right:18px;gap:8px;}
+  .product-gallery-action{width:40px;height:40px;border-radius:12px;}
+  .product-detail-copy{position:static;padding-top:8px;}
+  .product-detail-copy h1{font-size:clamp(36px,10vw,46px);}
+  .product-detail-actions-desktop{display:none;}
+  .product-buy-bar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:center;gap:14px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(18px) saturate(150%);box-shadow:0 -10px 30px rgba(0,0,0,.08);}
+  .product-buy-price{min-width:0;display:grid;gap:4px;flex:1;}
+  .product-buy-price small{color:var(--muted);font:600 9px var(--font-ui);letter-spacing:.12em;}
+  .product-buy-price strong{overflow:hidden;color:var(--ink);font:600 15px var(--font-ui);text-overflow:ellipsis;white-space:nowrap;}
+  .product-buy-bar .btn{min-height:48px;padding:0 16px;border-radius:13px;white-space:nowrap;}
+  .product-thumbnails{margin:0 -2px;}
+  .product-thumb{width:70px;height:76px;flex-basis:70px;}
+  .galaxy-float-stage{height:clamp(290px,78vw,360px);}
+  .galaxy-float-card{width:clamp(62px,17vw,82px);height:clamp(84px,23vw,110px);border-radius:15px;padding:4px;}
+  .galaxy-float-card img{border-radius:11px;padding:2px;}
+}
+@media(prefers-reduced-motion:reduce){
+  .product-gallery-dot,.product-wish.heart-pop svg,.product-gallery-wish.heart-pop svg{transition:none;animation:none;}
+}
+
+
+/* Final appointment refinement: restore the original rounded glass card and editorial copy. */
+.appointment-feature{
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(220px,.9fr) minmax(0,1.1fr);
+  align-items:center;
+  gap:clamp(20px,4vw,48px);
+  margin:40px 0 0;
+  padding:clamp(24px,4vw,46px);
+  border:1px solid var(--glass-edge);
+  border-radius:30px;
+  background:var(--glass-fill);
+  box-shadow:var(--glass-shadow);
+  overflow:visible;
+  isolation:isolate;
+}
+.appointment-copy{min-width:0;max-width:100%;}
+.appointment-copy h2{
+  margin:0 0 10px;
+  color:var(--ink);
+  font:500 clamp(34px,4.4vw,52px)/1 var(--font-display);
+  letter-spacing:-.015em;
+}
+.appointment-copy p{
+  max-width:36ch;
+  margin:0;
+  color:var(--muted);
+  font:400 15px/1.7 var(--font-ui);
+}
+.appointment-form{min-width:0;align-items:start;gap:12px;}
+.appointment-field{min-height:60px;border-radius:16px;}
+.appointment-popover{border-radius:18px;}
+@media(max-width:760px){
+  .appointment-feature{
+    grid-template-columns:minmax(0,1fr);
+    gap:18px;
+    margin-top:32px;
+    padding:24px 20px;
+    border-radius:26px;
+  }
+  .appointment-copy h2{font-size:clamp(34px,9vw,42px);line-height:1.02;}
+  .appointment-copy p{font-size:14px;line-height:1.65;}
+  .appointment-form{grid-template-columns:minmax(0,1fr);}
+}
+
+  </style>
+</head>
+
+<body>
+  <div class="page-loader" id="pageLoader" aria-hidden="true">
+    <div class="page-loader-lockup">
+      <span class="page-loader-orbit"><img src="./galaxy-orbit-mark.png" alt="" width="863" height="421"></span>
+      <span class="page-loader-wordmark">GALAXY</span>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="brand" type="button" data-page="home" aria-label="GALAXY home">
+        <img class="brand-mark" src="./galaxy-orbit-mark.png" alt="" width="863" height="421">
+        <span class="wordmark-wrap">
+          <svg class="wordmark" viewBox="0 0 230 54" role="img" aria-label="GALAXY">
+            <text x="1" y="39">GALAXY</text>
+          </svg>
+        </span>
+      </button>
+      <div class="header-actions">
+        <button class="glass-control icon-wrap" type="button" aria-label="Open wishlist" data-action="wishlist">
+          <svg data-icon="heart"></svg><span class="count-dot" id="wishlistCount" hidden>0</span>
+        </button>
+        <button class="glass-control icon-wrap" type="button" aria-label="Open selection" data-action="bag">
+          <svg data-icon="jewel-case"></svg><span class="count-dot" id="bagCount" hidden>0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page is-active" id="page-home" aria-label="Home">
+      <div class="home-shell">
+        <div class="home-hero">
+          <video class="home-hero-video" autoplay muted loop playsinline preload="metadata" aria-label="GALAXY JEWELS collection film">
+            <source src="./galaxy-hero.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="category-grid" aria-label="Shop collections">
+          <button class="category-tile gold-tile" type="button" data-page="gold" aria-label="Explore the Gold collection">
+            <span class="tile-icon"><svg data-icon="gold-bar"></svg></span>
+            <span class="tile-copy"><span class="tile-name">Gold</span></span>
+          </button>
+          <button class="category-tile diamond-tile" type="button" data-page="diamond" aria-label="Explore the Diamond collection">
+            <span class="tile-icon"><svg data-icon="gem"></svg></span>
+            <span class="tile-copy"><span class="tile-name">Diamond</span></span>
+          </button>
+        </div>
+        <section class="home-featured-section" id="homeFeaturedSection" hidden aria-labelledby="homeFeaturedTitle">
+          <div class="home-featured-heading"><h2 id="homeFeaturedTitle">Featured Pieces</h2></div>
+          <div class="product-grid home-featured-grid" id="homeFeaturedGrid"></div>
+        </section>
+        <section class="me-gallery-panel" aria-label="Floating GALAXY shop gallery">
+          <div class="gallery-stage">
+            <div class="galaxy-float-stage" id="mePhotoOrbit" aria-label="Floating jewellery photo gallery">
+              <div class="galaxy-float-layer" id="meOrbitTrack"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="appointment-feature" aria-labelledby="homeAppointmentTitle">
+          <div class="appointment-copy">
+            <h2 id="homeAppointmentTitle">Book an appointment</h2>
+            <p>Visit us for a personal jewellery viewing or a bridal consultation.</p>
+          </div>
+          <form id="appointmentForm" class="appointment-form">
+            <input id="appointmentDate" name="requested_at" type="hidden">
+            <div class="appointment-picker">
+              <button class="appointment-field" id="appointmentDateTrigger" type="button" aria-expanded="false" aria-controls="appointmentDatePanel">
+                <span><small>DATE &amp; TIME</small><strong id="appointmentDateLabel">Choose a date and time</strong></span>
+                <svg data-icon="calendar-check"></svg>
+              </button>
+              <div class="appointment-popover appointment-calendar-panel" id="appointmentDatePanel" hidden>
+                <div class="appointment-calendar-top"><button class="calendar-nav" type="button" data-calendar-shift="-1" aria-label="Previous month">‹</button><strong id="appointmentMonthLabel"></strong><button class="calendar-nav" type="button" data-calendar-shift="1" aria-label="Next month">›</button></div>
+                <div class="appointment-calendar" id="appointmentCalendar"></div>
+                <div class="appointment-time-block"><span class="appointment-panel-label">AVAILABLE TIMES</span><div class="appointment-time-slots" id="appointmentTimeSlots"></div></div>
+                <button class="btn btn-primary appointment-done" id="appointmentDateDone" type="button" disabled>Done</button>
+              </div>
+            </div>
+            <input id="appointmentPurpose" name="purpose" type="hidden" value="Explore Gold jewellery">
+            <div class="appointment-purpose-picker">
+              <button class="appointment-field" id="appointmentPurposeTrigger" type="button" aria-expanded="false" aria-controls="appointmentPurposePanel">
+                <span><small>WHAT WOULD YOU LIKE TO EXPLORE?</small><strong id="appointmentPurposeLabel">Explore Gold jewellery</strong></span>
+                <svg data-icon="chevron-right"></svg>
+              </button>
+              <div class="appointment-popover appointment-purpose-panel" id="appointmentPurposePanel" hidden>
+                <button type="button" data-purpose-option="Explore Gold jewellery">Explore Gold jewellery</button>
+                <button type="button" data-purpose-option="Explore Diamond jewellery">Explore Diamond jewellery</button>
+                <button type="button" data-purpose-option="Wedding / bridal consultation">Wedding / bridal consultation</button>
+                <button type="button" data-purpose-option="Product care / service">Product care / service</button>
+              </div>
+            </div>
+            <button class="btn btn-primary" type="submit">Request a visit <svg data-icon="arrow-up-right"></svg></button>
+          </form>
+        </section>
+        <div class="section-next-wrap"><button class="section-next" type="button" data-page="gold">NEXT <span>01 / 04</span><svg data-icon="arrow-up-right"></svg></button></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-gold" aria-label="Gold jewellery">
+      <div class="collection-shell">
+        <div class="collection-heading">
+          <div class="collection-intro"><h1 class="collection-title">Gold</h1></div>
+          <div class="collection-tools">
+            <span class="result-count" id="goldResultCount" hidden aria-hidden="true">0 pieces</span>
+            <div class="catalog-actions">
+              <button class="btn btn-secondary collection-trigger" type="button" data-action="filters"><svg data-icon="sliders"></svg> Collection</button>
+              <div class="price-sort-segment" role="group" aria-label="Sort Gold jewellery by price">
+                <button class="price-sort-option" type="button" data-sort-collection="gold" data-sort-value="price-asc" aria-label="Price low to high" aria-pressed="false">Low → High</button>
+                <button class="price-sort-option" type="button" data-sort-collection="gold" data-sort-value="price-desc" aria-label="Price high to low" aria-pressed="false">High → Low</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="category-shortcuts" aria-label="Gold jewellery categories">
+          <button type="button" class="category-main" data-quick-filter="gold" data-category="Rings">Rings</button>
+          <button type="button" class="category-main" data-quick-filter="gold" data-category="Earrings">Earrings</button>
+          <button type="button" class="category-main" data-quick-filter="gold" data-category="Pendants">Pendants</button>
+          <button type="button" class="category-more-toggle" data-category-expand aria-expanded="false">More <span aria-hidden="true">＋</span></button>
+          <button type="button" class="category-extra" data-quick-filter="gold" data-category="Necklaces">Necklaces</button>
+          <button type="button" class="category-extra" data-quick-filter="gold" data-category="Bangles">Bangles</button>
+          <button type="button" class="category-extra" data-quick-filter="gold" data-category="Chains">Chains</button>
+          <button type="button" class="category-extra" data-quick-filter="gold" data-category="Bracelets">Bracelets</button>
+          <button type="button" class="category-extra" data-quick-filter="gold" data-category="All">All</button>
+        </div>
+        <div class="collection-layout">
+          <aside class="filter-panel" id="goldFilters"></aside>
+          <div class="product-grid" id="goldGrid">
+            <div class="empty-state"><svg data-icon="gold-bar"></svg><span>No jewellery added yet</span></div>
+          </div>
+        </div>
+        <div class="section-next-wrap"><button class="section-next" type="button" data-page="diamond">NEXT <span>02 / 04</span><svg data-icon="arrow-up-right"></svg></button></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-diamond" aria-label="Diamond jewellery">
+      <div class="collection-shell">
+        <div class="collection-heading">
+          <div class="collection-intro"><h1 class="collection-title">Diamond</h1></div>
+          <div class="collection-tools">
+            <span class="result-count" id="diamondResultCount" hidden aria-hidden="true">0 pieces</span>
+            <div class="catalog-actions">
+              <button class="btn btn-secondary collection-trigger" type="button" data-action="filters"><svg data-icon="sliders"></svg> Collection</button>
+              <div class="price-sort-segment" role="group" aria-label="Sort Diamond jewellery by price">
+                <button class="price-sort-option" type="button" data-sort-collection="diamond" data-sort-value="price-asc" aria-label="Price low to high" aria-pressed="false">Low → High</button>
+                <button class="price-sort-option" type="button" data-sort-collection="diamond" data-sort-value="price-desc" aria-label="Price high to low" aria-pressed="false">High → Low</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="category-shortcuts" aria-label="Diamond jewellery categories">
+          <button type="button" class="category-main" data-quick-filter="diamond" data-category="Rings">Rings</button>
+          <button type="button" class="category-main" data-quick-filter="diamond" data-category="Earrings">Earrings</button>
+          <button type="button" class="category-main" data-quick-filter="diamond" data-category="Pendants">Pendants</button>
+          <button type="button" class="category-more-toggle" data-category-expand aria-expanded="false">More <span aria-hidden="true">＋</span></button>
+          <button type="button" class="category-extra" data-quick-filter="diamond" data-category="Necklaces">Necklaces</button>
+          <button type="button" class="category-extra" data-quick-filter="diamond" data-category="Bangles">Bangles</button>
+          <button type="button" class="category-extra" data-quick-filter="diamond" data-category="Chains">Chains</button>
+          <button type="button" class="category-extra" data-quick-filter="diamond" data-category="Bracelets">Bracelets</button>
+          <button type="button" class="category-extra" data-quick-filter="diamond" data-category="All">All</button>
+        </div>
+        <div class="collection-layout">
+          <aside class="filter-panel" id="diamondFilters"></aside>
+          <div class="product-grid" id="diamondGrid">
+            <div class="empty-state"><svg data-icon="gem"></svg><span>No jewellery added yet</span></div>
+          </div>
+        </div>
+        <div class="section-next-wrap"><button class="section-next" type="button" data-page="me">NEXT <span>03 / 04</span><svg data-icon="arrow-up-right"></svg></button></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-me" aria-label="My account">
+      <div class="me-shell">
+        <h1 class="me-title">Me</h1>
+
+        <a class="location-medallion" href="https://www.google.com/maps/search/?api=1&query=Rewa%2C%20Madhya%20Pradesh%2C%20India" target="_blank" rel="noopener" aria-label="View Rewa, Madhya Pradesh on map">
+          <span class="location-rings" aria-hidden="true"></span>
+          <span class="location-pin"><svg data-icon="map-pin"></svg></span>
+          <strong>Rewa</strong><small>MADHYA PRADESH · INDIA</small>
+          <span class="location-open">VIEW LOCATION <svg data-icon="arrow-up-right"></svg></span>
+        </a>
+        <div class="account-layout">
+          <aside class="account-card">
+            <div class="account-avatar"><svg data-icon="user-round"></svg></div>
+            <h3 id="accountName">Account</h3>
+            <p id="accountEmail"></p>
+            <div class="account-nav">
+              <button class="active" type="button" data-account="orders"><svg data-icon="package"></svg> Orders</button>
+              <button type="button" data-account="addresses"><svg data-icon="map-pin"></svg> Addresses</button>
+              <button type="button" data-account="recently"><svg data-icon="clock"></svg> Recently viewed</button>
+              <button type="button" data-account="profile"><svg data-icon="user-round"></svg> Profile</button>
+              <button type="button" data-account="help"><svg data-icon="message-circle"></svg> Help</button>
+            </div>
+          </aside>
+          <section class="account-main-card">
+            <h2 id="accountPanelTitle">Orders</h2>
+            <p id="accountPanelCopy"></p>
+            <div class="setup-note" id="supabaseAccountNotice">Supabase not connected.</div>
+            <form class="login-form" id="loginForm">
+              <label class="sr-only" for="loginEmail">Email address</label>
+              <input id="loginEmail" type="email" autocomplete="email" placeholder="Email address" required>
+              <button class="btn btn-primary" type="submit">Continue</button>
+            </form>
+            <div class="account-list" id="accountList"></div>
+          </section>
+        </div>
+        <section class="creator-card" aria-label="Website creator contact">
+          <div class="creator-card-top">
+            <div class="creator-name-block"><span class="creator-kicker">CREATOR</span><strong>Ashish Soni</strong></div>
+            <span class="creator-demo-pill">DEMO WEBSITE</span>
+          </div>
+          <a class="creator-phone" href="tel:+916266312233" aria-label="Call Ashish Soni at plus 91 62663 12233">+91 62663 12233</a>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div class="dock-wrap">
+    <nav class="dock" aria-label="Main sections">
+      <button class="dock-item active" type="button" data-page="home" aria-current="page"><svg data-icon="house"></svg><span>Home</span></button>
+      <button class="dock-item" type="button" data-page="gold" aria-label="Gold"><svg data-icon="gold-bar"></svg><span>Gold</span></button>
+      <button class="dock-item" type="button" data-page="diamond"><svg data-icon="gem"></svg><span>Diamond</span></button>
+      <button class="dock-item" type="button" data-page="me"><svg data-icon="user-round"></svg><span>Me</span></button>
+    </nav>
+  </div>
+
+  <div class="overlay" id="filterOverlay" role="dialog" aria-modal="true" aria-labelledby="filterDialogTitle">
+    <div class="dialog">
+      <div class="dialog-header"><h3 id="filterDialogTitle">Filters</h3><button class="close-button" type="button" data-close="filterOverlay" aria-label="Close filters"><svg data-icon="x"></svg></button></div>
+      <div class="dialog-body" id="mobileFilterContent"></div>
+      <div class="dialog-body" style="padding-top:0"><button class="btn btn-primary" type="button" id="applyMobileFilters" style="width:100%">Apply filters</button></div>
+    </div>
+  </div>
+
+  <section class="product-view" id="productView" aria-hidden="true" aria-label="Product details">
+    <div class="product-view-shell">
+      <header class="product-view-header">
+        <button class="product-back" type="button" data-product-back><svg data-icon="chevron-right"></svg><span>Back to collection</span></button>
+        <span class="product-view-brand">GALAXY</span>
+        <span class="product-view-header-spacer" aria-hidden="true"></span>
+      </header>
+      <div class="product-view-content" id="productPageBody"></div>
+    </div>
+  </section>
+
+  <div class="overlay" id="wishlistOverlay" role="dialog" aria-modal="true" aria-labelledby="wishlistTitle">
+    <div class="dialog wishlist-dialog">
+      <div class="dialog-header"><h3 id="wishlistTitle">Wishlist</h3><button class="close-button" type="button" data-close="wishlistOverlay" aria-label="Close wishlist"><svg data-icon="x"></svg></button></div>
+      <div class="dialog-body" id="wishlistBody"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="bagOverlay" role="dialog" aria-modal="true" aria-labelledby="bagTitle">
+    <div class="dialog">
+      <div class="dialog-header"><h3 id="bagTitle">Selected pieces</h3><button class="close-button" type="button" data-close="bagOverlay" aria-label="Close selection"><svg data-icon="x"></svg></button></div>
+      <div class="dialog-body" id="bagBody"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="adminOverlay" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="dialog admin-dialog">
+      <div class="dialog-header"><div><span class="eyebrow">PRIVATE STORE TOOLS</span><h3 id="adminTitle">Add a jewellery piece</h3></div><button class="close-button" type="button" data-close="adminOverlay" aria-label="Close admin panel"><svg data-icon="x"></svg></button></div>
+      <div class="dialog-body">
+        <p class="admin-access-note" id="adminAccessNote">Private store tools. Sign in with the authorised store email.</p>
+        <form id="adminLoginForm" class="admin-form admin-auth-form">
+          <label class="admin-wide">Admin email<input id="adminLoginEmail" name="email" type="email" value="zenithweb.exe@gmail.com" autocomplete="username" required></label>
+          <label class="admin-wide">Password<input id="adminLoginPassword" name="password" type="password" autocomplete="current-password" placeholder="Enter your private password" required></label>
+          <button class="btn btn-primary admin-submit" type="submit">Unlock private studio <svg data-icon="arrow-up-right"></svg></button>
+          <button class="admin-reset-link" id="adminRequestReset" type="button">Set or reset password by email</button>
+        </form>
+        <form id="adminPasswordUpdateForm" class="admin-form admin-auth-form" hidden>
+          <label class="admin-wide">New password<input id="adminNewPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="Create a private password"></label>
+          <label class="admin-wide">Confirm password<input id="adminConfirmPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="Enter it again"></label>
+          <button class="btn btn-primary admin-submit" type="submit">Save password</button>
+        </form>
+        <form id="adminProductForm" class="admin-form" hidden>
+          <div class="admin-form-grid">
+            <label>Product name<input name="name" required maxlength="120" placeholder="e.g. Aurora Diamond Ring"></label>
+            <label>Collection<select name="collection" required><option value="gold">Gold</option><option value="diamond">Diamond</option></select></label>
+            <label>Jewellery type<select name="product_type"><option>Rings</option><option>Earrings</option><option>Pendants</option><option>Necklaces</option><option>Bangles</option><option>Chains</option><option>Bracelets</option></select></label>
+            <label>SKU / product code<input name="sku" maxlength="60" placeholder="Optional code"></label>
+            <label>Price (₹)<input name="price" type="number" min="0" step="1" placeholder="Enter price"></label>
+            <label>Purity<input name="purity" placeholder="e.g. 22K / 18K"></label>
+            <label>Net gold weight (g)<input name="net_gold_weight_g" type="number" min="0" step="0.001" placeholder="0.000"></label>
+            <label>Diamond weight (ct)<input name="diamond_carat" type="number" min="0" step="0.01" placeholder="0.00"></label>
+          </div>
+          <label class="admin-wide">Product description<textarea name="description" rows="3" maxlength="1200" placeholder="Material, finish and design details"></textarea></label>
+          <label class="admin-upload"><span class="upload-symbol"><svg data-icon="package"></svg></span><span><strong>Product photos</strong><small>Choose up to 8 JPG, PNG or WebP photos (max 8 MB each)</small></span><input name="product_images" type="file" accept="image/jpeg,image/png,image/webp" multiple required></label>
+          <div class="admin-image-preview" id="adminImagePreview" hidden><div class="admin-image-preview-images" id="adminImagePreviewImages"></div><span id="adminImagePreviewName"></span></div>
+          <p class="admin-upload-feedback" id="adminUploadFeedback" role="status" aria-live="polite">Images are uploaded to Supabase Storage, then linked to the product record.</p>
+          <label class="admin-check"><input name="is_featured" type="checkbox"> Feature this piece on Home</label>
+          <button class="btn btn-primary admin-submit" type="submit">Upload & publish <svg data-icon="arrow-up-right"></svg></button>
+        </form>
+      </div>
+    </div>
+  </div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    'use strict';
+
+    /* Add your Supabase project URL and publishable key here after creating the project.
+       Never put a service_role / secret key in this file. */
+    const GALAXY_CONFIG = {
+      supabaseUrl: 'https://ggzmsivylnlabrjcwncq.supabase.co',
+      supabasePublishableKey: 'sb_publishable_-EFwYXHCI7eYQRHMm5BGCg_yvAJqhQ2',
+      productsTable: 'products',
+      storageBucket: 'galaxy-jewellery',
+      ordersTable: 'orders',
+      whatsappNumber: '916266312233',
+      adminEmail: 'zenithweb.exe@gmail.com'
+    };
+
+    const ICONS = {
+      search: '<circle cx="11" cy="11" r="7.1"/><path d="m16.2 16.2 4.3 4.3"/>',
+      heart: '<path d="M20.8 8.8c0 5.1-8.8 10.3-8.8 10.3S3.2 13.9 3.2 8.8a4.8 4.8 0 0 1 8.8-2.6 4.8 4.8 0 0 1 8.8 2.6Z"/>',
+      saved: '<path d="M7 4.5h10A1.5 1.5 0 0 1 18.5 6v14L12 16.2 5.5 20V6A1.5 1.5 0 0 1 7 4.5Z"/><path d="M9 8.5h6"/>',
+      bag: '<path d="M4 10h16l-1.2 10H5.2L4 10Z"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="m12 12-2 2 2 2 2-2-2-2Z"/>',
+      'jewel-case': '<path d="M4 10h16l-1.2 10H5.2L4 10Z"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="m12 12-2 2 2 2 2-2-2-2Z"/>',
+      'arrow-up-right': '<path d="M7 17 17 7M7 7h10v10"/>',
+      sparkles: '<path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3Z"/><path d="m19 14 .9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9L19 14Z"/>',
+      'badge-check': '<path d="M12 3 14.3 4l2.5-.1 1.1 2.2 2 1.5-.6 2.4.6 2.4-2 1.5-1.1 2.2-2.5-.1L12 17l-2.3-1-2.5.1-1.1-2.2-2-1.5.6-2.4-.6-2.4 2-1.5 1.1-2.2 2.5.1L12 3Z"/><path d="m8.5 10.5 2.2 2.2 4.8-4.8"/>',
+      'message-circle': '<path d="M20 11.5a7.7 7.7 0 0 1-8 7.5 8.7 8.7 0 0 1-3.7-.8L4 20l1.2-3.8A7.2 7.2 0 0 1 4 11.5 7.7 7.7 0 0 1 12 4a7.7 7.7 0 0 1 8 7.5Z"/>',
+      house: '<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V10Z"/>',
+      gem: '<path d="M6.5 3.5h11l4 5.3L12 21 2.5 8.8l4-5.3Z"/><path d="m2.5 8.8 19 0M6.5 3.5l5.5 17.5 5.5-17.5M6.5 3.5l5.5 5.3 5.5-5.3"/>',
+      'share-2': '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2m-6.8 7 6.8 4.1"',
+      'gold-bar': '<path d="M4.5 8.5 8 4h8l3.5 4.5-2.1 11H6.6L4.5 8.5Z"/><path d="M4.5 8.5h15M8 4l2 4.5M16 4l-2 4.5"/>',
+      'user-round': '<circle cx="12" cy="8" r="3.4"/><path d="M5 20a7 7 0 0 1 14 0"/>',
+      sliders: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+      'arrow-down-up': '<path d="m7 3-3 3 3 3M4 6h11M17 21l3-3-3-3m3 3H9"/>' ,
+      package: '<path d="m12 3 9 4.5v9L12 21l-9-4.5v-9L12 3Z"/><path d="m3.5 7.8 8.5 4.4 8.5-4.4M12 12.2V21M7.5 5.2l9 4.5"/>',
+      x: '<path d="m6 6 12 12M18 6 6 18"/>',
+      'loader-circle': '<path d="M20 12a8 8 0 1 1-2.35-5.65"/><path d="M20 4v5h-5"/>',
+      'chevron-right': '<path d="m9 18 6-6-6-6"/>',
+      'arrow-left': '<path d="M19 12H5m7 7-7-7 7-7"/>' ,
+      clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.2 2"/>',
+      'calendar-check': '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-13 5 2 2 4-4"/>',
+      'map-pin': '<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>' ,
+      phone: '<path d="M7 3.8h2.2l1.4 4-1.8 1.8a14.5 14.5 0 0 0 5.6 5.6l1.8-1.8 4 1.4V17a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 5 6a2 2 0 0 1 2-2.2Z"/>',
+      'shield-check': '<path d="M12 3 19 6v5c0 4.7-3 8-7 10-4-2-7-5.3-7-10V6l7-3Z"/><path d="m8.5 11.5 2.2 2.2 4.8-4.8"/>',
+      moon: '<path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/>',
+      sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>'
+    };
+    function iconMarkup(name, extra='') {
+      const paths = ICONS[name] || ICONS.gem;
+      return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra}>${paths}</svg>`;
+    }
+    document.querySelectorAll('svg[data-icon]').forEach(node => {
+      node.outerHTML = iconMarkup(node.dataset.icon);
+    });
+
+    const state = {
+      page: 'home',
+      products: { gold: [], diamond: [] },
+      filters: { gold: {}, diamond: {} },
+      sort: { gold: 'featured', diamond: 'featured' },
+      wishlist: readStore('galaxy-wishlist', []),
+      bag: readStore('galaxy-bag', []),
+      activeProduct: null,
+      supabase: null,
+      session: null,
+      adminPasswordRecovery: false,
+      accountTab: 'orders',
+      activeFilterCollection: 'gold',
+      wishlistLoadedFor: null,
+      recentlyViewed: readStore('galaxy-recent', []),
+      galleryItems: [],
+      productReturnPage: 'home',
+      productGallery: null
+    };
+    const $ = (selector, root=document) => root.querySelector(selector);
+    const $$ = (selector, root=document) => [...root.querySelectorAll(selector)];
+    function readStore(key, fallback) { try { const v = JSON.parse(localStorage.getItem(key)); return v ?? fallback; } catch { return fallback; } }
+    function writeStore(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* Storage may be unavailable. */ } }
+    function escapeHTML(value='') { return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+    function money(value) { const amount = Number(value); return Number.isFinite(amount) ? new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(amount) : 'Price on request'; }
+    function toast(message) { const node = $('#toast'); node.textContent = message; node.classList.add('show'); clearTimeout(toast.timer); toast.timer = setTimeout(() => node.classList.remove('show'), 2600); }
+    const appointmentState = {month:new Date(new Date().getFullYear(),new Date().getMonth(),1),date:'',time:'11:00'};
+    const appointmentTimes = ['10:00','11:30','13:00','14:30','16:00','17:30'];
+    const dateKey = date => `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
+    function renderAppointmentCalendar() {
+      const monthLabel=$('#appointmentMonthLabel'), calendar=$('#appointmentCalendar'), times=$('#appointmentTimeSlots');
+      if(!monthLabel||!calendar||!times) return;
+      monthLabel.textContent=appointmentState.month.toLocaleDateString('en-IN',{month:'long',year:'numeric'});
+      const year=appointmentState.month.getFullYear(),month=appointmentState.month.getMonth();
+      const firstDay=new Date(year,month,1),daysInMonth=new Date(year,month+1,0).getDate();
+      const offset=(firstDay.getDay()+6)%7;
+      const today=new Date();today.setHours(0,0,0,0);
+      const cells=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<span class="calendar-weekday">${d}</span>`);
+      for(let i=0;i<offset;i++) cells.push('<span class="calendar-empty" aria-hidden="true"></span>');
+      for(let day=1;day<=daysInMonth;day++){
+        const date=new Date(year,month,day),key=dateKey(date),disabled=date<today;
+        cells.push(`<button class="calendar-day ${appointmentState.date===key?'is-selected':''}" type="button" data-calendar-date="${key}" ${disabled?'disabled':''}>${day}</button>`);
+      }
+      calendar.innerHTML=cells.join('');
+      times.innerHTML=appointmentTimes.map(t=>`<button type="button" data-appointment-time="${t}" class="${appointmentState.time===t?'is-selected':''}">${new Date(`2000-01-01T${t}`).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})}</button>`).join('');
+      $('#appointmentDateDone').disabled=!appointmentState.date;
+    }
+    function updateAppointmentValue() {
+      const hidden=$('#appointmentDate'),label=$('#appointmentDateLabel');
+      if(!hidden||!label) return;
+      if(!appointmentState.date){hidden.value='';label.textContent='Choose a date and time';return;}
+      hidden.value=`${appointmentState.date}T${appointmentState.time}`;
+      const local=new Date(hidden.value);
+      label.textContent=local.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})+' · '+local.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});
+    }
+    function closeAppointmentPopovers(except='') {
+      [['appointmentDatePanel','appointmentDateTrigger'],['appointmentPurposePanel','appointmentPurposeTrigger']].forEach(([panel,trigger])=>{
+        if(panel!==except){const el=$(`#${panel}`),btn=$(`#${trigger}`);if(el)el.hidden=true;if(btn)btn.setAttribute('aria-expanded','false');}
+      });
+    }
+    function configured() { return GALAXY_CONFIG.supabaseUrl.startsWith('https://') && !GALAXY_CONFIG.supabaseUrl.includes('YOUR_PROJECT_ID') && GALAXY_CONFIG.supabasePublishableKey && !GALAXY_CONFIG.supabasePublishableKey.includes('YOUR_SUPABASE'); }
+    let pageTransitionTimer = null;
+    let pageTransitionToken = 0;
+    function setPage(page) {
+      if (!['home','gold','diamond','me'].includes(page) || page === state.page) return;
+      const loader = $('#pageLoader');
+      const transitionToken = ++pageTransitionToken;
+      const heroVideo = $('.home-hero-video');
+      if (heroVideo) {
+        if (page === 'home') { const play = heroVideo.play(); if (play?.catch) play.catch(() => {}); }
+        else heroVideo.pause();
+      }
+      if (pageTransitionTimer) clearTimeout(pageTransitionTimer);
+      if (loader) {
+        loader.classList.add('is-visible');
+        loader.setAttribute('aria-hidden', 'false');
+      }
+      state.page = page;
+      document.documentElement.dataset.theme = page;
+      document.querySelector('meta[name="theme-color"]').content = ({home:'#F5F5F7',gold:'#F2EBDD',diamond:'#F3F6F8',me:'#F5F5F7'})[page] || '#F5F5F7';
+      $$('.page').forEach(p => p.classList.toggle('is-active', p.id === `page-${page}`));
+      $$('[data-page]').forEach(button => {
+        const active = button.dataset.page === page;
+        button.classList.toggle('active', active);
+        if (button.classList.contains('dock-item')) active ? button.setAttribute('aria-current','page') : button.removeAttribute('aria-current');
+        if (button.closest('.desktop-nav')) button.classList.toggle('is-active', active);
+      });
+      window.scrollTo(0, 0);
+      if (page === 'gold' || page === 'diamond') ensureProducts(page);
+      if (page === 'home') {
+        renderMeGallery();
+        Promise.all([ensureProducts('gold'), ensureProducts('diamond')]).then(renderMeGallery);
+      }
+      if (page === 'me') refreshAccount();
+      if (loader) {
+        pageTransitionTimer = window.setTimeout(() => {
+          if (transitionToken !== pageTransitionToken) return;
+          loader.classList.remove('is-visible');
+          loader.setAttribute('aria-hidden', 'true');
+        }, 500);
+      }
+    }
+    function supabaseInit() {
+      if (!configured() || !window.supabase?.createClient) return;
+      state.supabase = window.supabase.createClient(GALAXY_CONFIG.supabaseUrl, GALAXY_CONFIG.supabasePublishableKey, {
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+      });
+      state.supabase.auth.getSession().then(({ data }) => { state.session = data.session; refreshAccount(); });
+      state.supabase.auth.onAuthStateChange((event, session) => { state.session = session; if (event === 'PASSWORD_RECOVERY') { state.adminPasswordRecovery = true; setTimeout(() => { syncAdminPanel(); openOverlay('adminOverlay'); }, 0); } setTimeout(() => { refreshAccount(); syncAdminPanel(); }, 0); });
+    }
+    const loaded = { gold: false, diamond: false };
+    async function ensureProducts(collection, force=false) {
+      if (!state.supabase) {
+        renderGrid(collection);
+        setResultCount(collection, '0 pieces');
+        return;
+      }
+      if (loaded[collection] && !force) { renderGrid(collection); return; }
+      setResultCount(collection, 'Loading your collection…');
+      try {
+        const { data, error } = await state.supabase.from(GALAXY_CONFIG.productsTable)
+          .select('*').eq('collection', collection).eq('is_active', true).order('created_at', { ascending: false }).limit(500);
+        if (error) throw error;
+        state.products[collection] = data || [];
+        loaded[collection] = true;
+        renderGrid(collection);
+        renderHomeFeatured();
+        renderMeGallery();
+      } catch (error) {
+        console.error('GALAXY catalogue:', error);
+        renderGrid(collection, `Could not load the ${collection} catalogue. Check the Supabase table, connection and read policy.`);
+        setResultCount(collection, 'Catalogue connection needs attention');
+      }
+    }
+    function setResultCount(collection, message) { const node = $(`#${collection}ResultCount`); if (node) { node.textContent = message; node.hidden = true; } }
+
+    const JEWELLERY_TYPES = ['Rings','Earrings','Pendants','Necklaces','Bangles','Chains','Bracelets'];
+    const FILTERS = {
+      gold: [{ key:'product_type', title:'Jewellery type', type:'checks', options:JEWELLERY_TYPES }],
+      diamond: [{ key:'product_type', title:'Jewellery type', type:'checks', options:JEWELLERY_TYPES }]
+    };
+    function renderFilterPanel(collection, target) {
+      const defs = FILTERS[collection];
+      const filters = state.filters[collection];
+      target.innerHTML = `<div class="filter-top"><strong>Refine by</strong><button class="filter-reset" type="button" data-reset-filters="${collection}">Reset all</button></div>` + defs.map((def, index) => {
+        if (def.type === 'checks') {
+          const selected = filters[def.key] || [];
+          return `<details class="filter-group" ${index < 2 ? 'open' : ''}><summary>${escapeHTML(def.title)}</summary><div class="filter-options">${def.options.map(option => `<label><input type="checkbox" data-filter-collection="${collection}" data-filter-key="${def.key}" value="${escapeHTML(option)}" ${selected.includes(option) ? 'checked' : ''}>${escapeHTML(option)}</label>`).join('')}</div></details>`;
+        }
+        const key = def.key;
+        const range = filters[key] || {};
+        const prefix = def.suffix === '₹' ? '₹' : '';
+        return `<details class="filter-group" ${index < 2 ? 'open' : ''}><summary>${escapeHTML(def.title)}</summary><div class="filter-range"><input aria-label="Minimum ${escapeHTML(def.title)}" type="number" min="${def.min}" max="${def.max}" step="${def.step}" placeholder="${prefix}${def.min}" data-range-collection="${collection}" data-range-key="${key}" data-range-side="min" value="${range.min ?? ''}"><input aria-label="Maximum ${escapeHTML(def.title)}" type="number" min="${def.min}" max="${def.max}" step="${def.step}" placeholder="${prefix}${def.max}${def.suffix === 'g' ? 'g' : def.suffix === 'ct' ? 'ct' : ''}" data-range-collection="${collection}" data-range-key="${key}" data-range-side="max" value="${range.max ?? ''}"></div></details>`;
+      }).join('');
+    }
+    function buildFilters() {
+      renderFilterPanel('gold', $('#goldFilters'));
+      renderFilterPanel('diamond', $('#diamondFilters'));
+    }
+    function productValue(product, key) {
+      const aliases = { product_type: ['product_type','category'], purity: ['purity','gold_purity'], metal_colour: ['metal_colour','metal_color'], carat: ['diamond_carat','total_diamond_carat'], weight: ['net_gold_weight_g','gross_weight_g','gold_weight_g'] };
+      const keys = aliases[key] || [key];
+      for (const k of keys) if (product[k] !== undefined && product[k] !== null && product[k] !== '') return product[k];
+      return '';
+    }
+    function normalized(value) { return String(value ?? '').trim().toLowerCase().replace(/[-_]/g,' ').replace(/\s+/g,' '); }
+    function matchesFilters(product, collection) {
+      const filters = state.filters[collection];
+      for (const [key, chosen] of Object.entries(filters)) {
+        if (Array.isArray(chosen)) {
+          if (chosen.length) {
+            const raw = productValue(product, key);
+            const values = (Array.isArray(raw) ? raw : String(raw ?? '').split(/[,;|]/)).map(normalized).filter(Boolean);
+            if (!chosen.some(choice => values.includes(normalized(choice)))) return false;
+          }
+        } else if (chosen && typeof chosen === 'object') {
+          const value = Number(productValue(product, key));
+          if (!Number.isFinite(value)) return false;
+          if (chosen.min !== undefined && chosen.min !== '' && value < Number(chosen.min)) return false;
+          if (chosen.max !== undefined && chosen.max !== '' && value > Number(chosen.max)) return false;
+        }
+      }
+      return true;
+    }
+    function filteredProducts(collection) {
+      let list = state.products[collection].filter(product => matchesFilters(product, collection));
+      const sort = state.sort[collection];
+      if (sort === 'price-asc') list.sort((a,b) => Number(a.price||0)-Number(b.price||0));
+      if (sort === 'price-desc') list.sort((a,b) => Number(b.price||0)-Number(a.price||0));
+      if (sort === 'newest') list.sort((a,b) => new Date(b.created_at||0)-new Date(a.created_at||0));
+      if (sort === 'featured') list.sort((a,b) => Number(Boolean(b.is_featured))-Number(Boolean(a.is_featured)));
+      return list;
+    }
+    function imageFor(product) { return Array.isArray(product.images) ? product.images[0] : (product.image_url || ''); }
+    function productSpecs(product) {
+      const details = [];
+      const purity = product.purity || product.gold_purity;
+      const carat = product.diamond_carat ?? product.total_diamond_carat;
+      const weight = product.net_gold_weight_g ?? product.gross_weight_g ?? product.gold_weight_g;
+      if (purity) details.push(String(purity));
+      if (carat !== undefined && carat !== null && carat !== '') details.push(`${carat} ct`);
+      if (weight !== undefined && weight !== null && weight !== '') details.push(`${weight} g`);
+      return details.join(' · ');
+    }
+    function productCard(product, collection) {
+      const id = product.id || product.sku || product.slug || product.name;
+      const saved = state.wishlist.includes(String(id));
+      const image = imageFor(product);
+      const featured = product.is_featured ? '<span class="product-badge">Featured</span>' : '';
+      return `<article class="product-card" data-product-id="${escapeHTML(id)}"><div class="product-media">${image ? `<img src="${escapeHTML(image)}" alt="${escapeHTML(product.name || 'Jewellery design')}" loading="lazy" decoding="async" data-open-product="${escapeHTML(id)}" data-collection="${collection}" tabindex="0" role="button" aria-label="View ${escapeHTML(product.name || 'jewellery')} details">` : `<div class="product-placeholder" data-open-product="${escapeHTML(id)}" data-collection="${collection}" tabindex="0" role="button" aria-label="View ${escapeHTML(product.name || 'jewellery')} details">${iconMarkup(collection === 'gold' ? 'gold-bar' : 'gem')}</div>`}${featured}<button class="glass-control product-wish ${saved ? 'is-saved' : ''}" type="button" data-wish="${escapeHTML(id)}" aria-label="${saved ? 'Remove from' : 'Add to'} wishlist">${iconMarkup('heart')}</button></div><div class="product-info"><div class="product-meta">${escapeHTML(product.product_type || product.category || 'Jewellery')}</div><h3 class="product-name" data-open-product="${escapeHTML(id)}" data-collection="${collection}" tabindex="0" role="button">${escapeHTML(product.name || 'Untitled design')}</h3><div class="product-spec">${escapeHTML(productSpecs(product, collection))}</div><div class="product-bottom"><span class="product-price">${product.is_price_on_request ? 'Price on request' : money(product.price)}</span></div></div></article>`;
+    }
+    function renderGrid(collection, errorMessage='') {
+      const grid = $(`#${collection}Grid`);
+      const list = filteredProducts(collection);
+      setResultCount(collection, `${list.length} ${list.length === 1 ? 'piece' : 'pieces'}`);
+      if (!list.length) {
+        const title = errorMessage ? 'Catalogue unavailable' : state.products[collection].length ? 'No matching pieces' : (collection === 'gold' ? 'The Gold Edit' : 'The Diamond Edit');
+        const helper = errorMessage ? escapeHTML(errorMessage) : state.products[collection].length ? 'Adjust your collection selections to explore more pieces.' : 'New designs will appear here as they are added.';
+        grid.innerHTML = `<div class="empty-state ${errorMessage ? 'load-error' : ''}">${iconMarkup(errorMessage ? 'loader-circle' : collection === 'gold' ? 'gold-bar' : 'gem')}<span>${title}</span><small>${helper}</small>${!errorMessage && state.products[collection].length ? `<button class="btn btn-secondary btn-small" type="button" data-reset-filters="${collection}">Clear filters</button>` : ''}</div>`;
+      } else grid.innerHTML = list.map(p => productCard(p, collection)).join('');
+    }
+    function renderHomeFeatured() {
+      const section = $('#homeFeaturedSection');
+      const grid = $('#homeFeaturedGrid');
+      const all = [...state.products.gold.map(p => ({...p,__collection:'gold'})), ...state.products.diamond.map(p => ({...p,__collection:'diamond'}))].filter(p => p.is_featured).slice(0,4);
+      if (!all.length) { section.hidden = true; grid.innerHTML = ''; return; }
+      section.hidden = false;
+      grid.innerHTML = all.map(p => productCard(p,p.__collection)).join('');
+    }
+    function refreshCounts() {
+      const wish = $('#wishlistCount'), bag = $('#bagCount');
+      if (wish) { wish.textContent = state.wishlist.length; wish.hidden = state.wishlist.length === 0; }
+      if (bag) { bag.textContent = state.bag.length; bag.hidden = state.bag.length === 0; }
+    }
+    async function toggleWishlist(id) {
+      id = String(id);
+      const alreadySaved = state.wishlist.includes(id);
+      if (state.supabase && state.session && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)) {
+        const request = alreadySaved
+          ? state.supabase.from('customer_wishlist').delete().eq('user_id', state.session.user.id).eq('product_id', id)
+          : state.supabase.from('customer_wishlist').insert({ user_id: state.session.user.id, product_id: id });
+        const { error } = await request;
+        if (error) { toast(`Wishlist sync failed: ${error.message}`); return; }
+      }
+      state.wishlist = alreadySaved ? state.wishlist.filter(x => x !== id) : [...state.wishlist,id];
+      writeStore('galaxy-wishlist', state.wishlist); refreshCounts();
+      ['gold','diamond'].forEach(collection => renderGrid(collection));
+      renderHomeFeatured();
+      if ($('#wishlistOverlay')?.classList.contains('open')) renderWishlist();
+      $$('[data-wish]').filter(button => button.dataset.wish === id).forEach(button => {
+        button.classList.remove('heart-pop');
+        void button.offsetWidth;
+        button.classList.add('heart-pop');
+        window.setTimeout(() => button.classList.remove('heart-pop'), 330);
+        button.setAttribute('aria-label', alreadySaved ? 'Add to wishlist' : 'Remove from wishlist');
+      });
+      if (state.activeProduct && String(state.activeProduct.id || state.activeProduct.sku || state.activeProduct.slug || state.activeProduct.name) === id) {
+        const saveButton=$('#productPageBody [data-wish]');if(saveButton){saveButton.classList.toggle('is-saved',!alreadySaved);saveButton.setAttribute('aria-pressed',String(!alreadySaved));saveButton.setAttribute('aria-label',alreadySaved?'Add to wishlist':'Remove from wishlist');saveButton.innerHTML=iconMarkup('heart');}
+      }
+      toast(alreadySaved ? 'Removed from wishlist' : 'Added to wishlist');
+    }
+    function findProduct(id, collection) { return (collection ? state.products[collection] : [...state.products.gold,...state.products.diamond]).find(p => String(p.id || p.sku || p.slug || p.name) === String(id)); }
+    function productSpecRows(product) {
+      const rows = [];
+      const add = (label, value, suffix='') => {
+        if (value === undefined || value === null || String(value).trim() === '') return;
+        rows.push([label, `${value}${suffix}`]);
+      };
+      add('Jewellery type', product.product_type || product.category);
+      add('Purity', product.purity || product.gold_purity);
+      add('Net gold weight', product.net_gold_weight_g ?? product.gold_weight_g, ' g');
+      add('Diamond weight', product.diamond_carat ?? product.total_diamond_carat, ' ct');
+      add('SKU', product.sku);
+      return rows;
+    }
+    function openProduct(id, collection) {
+      const p = findProduct(id, collection); if (!p) return;
+      state.activeProduct = {...p, __collection: collection || p.collection || 'gold'};
+      state.productReturnPage = state.page;
+      const recentId = String(p.id || p.sku || p.slug || p.name);
+      state.recentlyViewed = [recentId, ...state.recentlyViewed.filter(x => x !== recentId)].slice(0,20);
+      writeStore('galaxy-recent', state.recentlyViewed);
+      const col = state.activeProduct.__collection;
+      const images = [...new Set((Array.isArray(p.images) ? p.images : [p.image_url]).filter(Boolean))];
+      const primaryImage = images[0] || '';
+      const specs = productSpecRows(p);
+      const description = p.description ? `<p class="product-detail-description">${escapeHTML(p.description)}</p>` : '';
+      const specMarkup = specs.length ? `<div class="spec-list">${specs.map(([k,v]) => `<div class="spec-item"><span>${escapeHTML(k)}</span><strong>${escapeHTML(v)}</strong></div>`).join('')}</div>` : '';
+      const productId = escapeHTML(p.id || p.sku || p.slug || p.name);
+      const saved = state.wishlist.includes(String(p.id || p.sku || p.slug || p.name));
+      const imageMarkup = primaryImage
+        ? `<div class="product-visual-column">
+             <div class="product-main-visual">
+               <div class="product-gallery-tools">
+                 <button class="product-gallery-action product-gallery-wish ${saved ? 'is-saved' : ''}" type="button" data-wish="${productId}" aria-label="${saved ? 'Remove from wishlist' : 'Add to wishlist'}" aria-pressed="${saved}">${iconMarkup('heart')}</button>
+                 <button class="product-gallery-action" type="button" data-product-share aria-label="Share this piece">${iconMarkup('share-2')}</button>
+               </div>
+               <div class="product-zoom-stage" id="productZoomStage" aria-label="Product photo. Tap to zoom, pinch with two fingers, drag to inspect, or swipe to see other photos">
+                 <img id="productMainImage" src="${escapeHTML(primaryImage)}" alt="${escapeHTML(p.name || 'Jewellery')}" loading="eager" decoding="async" draggable="false">
+               </div>
+             </div>
+             <div class="product-gallery-pagination" id="productGalleryDots" aria-label="Product image pages">${images.map((_,index) => `<button class="product-gallery-dot ${index===0?'is-active':''}" type="button" data-product-dot="${index}" aria-label="Show image ${index+1}"></button>`).join('')}</div>
+             ${images.length > 1 ? `<div class="product-thumbnails" aria-label="More product photos">${images.map((url,index) => `<button class="product-thumb ${index===0?'is-active':''}" type="button" data-product-thumb="${index}" aria-label="View product image ${index+1}"><img src="${escapeHTML(url)}" alt="" loading="lazy" decoding="async"></button>`).join('')}</div>` : ''}
+           </div>`
+        : `<div class="product-visual-column"><div class="product-main-visual product-detail-placeholder">${iconMarkup(col === 'gold' ? 'gold-bar' : 'gem')}</div></div>`;
+      $('#productPageBody').innerHTML = `<div class="product-detail-grid">${imageMarkup}<div class="product-detail-copy"><span class="product-detail-kicker">${escapeHTML(col)} collection${p.sku ? ` · ${escapeHTML(p.sku)}` : ''}</span><h1>${escapeHTML(p.name || 'Jewellery design')}</h1><strong class="product-detail-price">${p.is_price_on_request ? 'Price on request' : money(p.price)}</strong>${description}<div class="product-detail-divider"></div>${specMarkup}<div class="product-detail-actions product-detail-actions-desktop"><button class="btn btn-primary" type="button" data-add-bag="${productId}" data-collection="${col}">Add to selection ${iconMarkup('jewel-case')}</button></div><p class="product-detail-note">For availability and final pricing, contact GALAXY JEWELS with your selected piece.</p></div></div>
+        <div class="product-buy-bar"><div class="product-buy-price"><small>PRICE</small><strong>${p.is_price_on_request ? 'Price on request' : money(p.price)}</strong></div><button class="btn btn-primary" type="button" data-add-bag="${productId}" data-collection="${col}">Add to selection ${iconMarkup('jewel-case')}</button></div>`;
+      const view = $('#productView');
+      view.classList.add('is-open');
+      view.setAttribute('aria-hidden','false');
+      view.scrollTop = 0;
+      document.body.classList.add('product-view-open');
+      const stage = $('#productZoomStage');
+      const mainImage = $('#productMainImage');
+      state.productGallery = stage && mainImage ? attachProductGallery(stage, mainImage, images, view) : null;
+    }
+    function closeProductPage() {
+      const view = $('#productView');
+      if (!view?.classList.contains('is-open')) return;
+      view.classList.remove('is-open');
+      view.setAttribute('aria-hidden','true');
+      document.body.classList.remove('product-view-open');
+      state.activeProduct = null;
+      state.productGallery = null;
+    }
+    function attachProductGallery(stage, image, images, scrollHost) {
+      if (!stage || !image || !images?.length) return null;
+      let index = 0, scale = 1, x = 0, y = 0;
+      const active = new Map(), starts = new Map();
+      let pinchStart = 0, pinchScale = 1, pinchBaseX = 0, pinchBaseY = 0, pinchAnchor = null;
+      let pinchSession = false;
+      const clamp = (v,min,max) => Math.max(min,Math.min(max,v));
+      const midpoint = values => ({x:(values[0].x+values[1].x)/2,y:(values[0].y+values[1].y)/2});
+      const distance = values => Math.hypot(values[0].x-values[1].x,values[0].y-values[1].y);
+      const baseSize = () => {
+        const rect = stage.getBoundingClientRect();
+        const ratio = (image.naturalWidth || rect.width) / Math.max(1,image.naturalHeight || rect.height);
+        const width = Math.min(rect.width,rect.height*ratio);
+        const height = width/Math.max(.0001,ratio);
+        return {rect,width,height};
+      };
+      const clampPan = () => {
+        const fit=baseSize();
+        x=clamp(x,-Math.max(0,(fit.width*scale-fit.rect.width)/2),Math.max(0,(fit.width*scale-fit.rect.width)/2));
+        y=clamp(y,-Math.max(0,(fit.height*scale-fit.rect.height)/2),Math.max(0,(fit.height*scale-fit.rect.height)/2));
+      };
+      const render = () => {
+        if(scale<=1.01){scale=1;x=0;y=0;}
+        clampPan();
+        image.style.transform=`translate3d(${x}px,${y}px,0) scale(${scale})`;
+        stage.classList.toggle('is-zoomed',scale>1.02);
+      };
+      const reset = () => {scale=1;x=0;y=0;render();};
+      const zoomAt = (nextScale,clientX,clientY) => {
+        const rect=stage.getBoundingClientRect();
+        const localX=clientX-rect.left-rect.width/2,localY=clientY-rect.top-rect.height/2;
+        const next=clamp(nextScale,1,4);
+        const imageX=(localX-x)/scale,imageY=(localY-y)/scale;
+        x=localX-imageX*next;y=localY-imageY*next;scale=next;render();
+      };
+      const updateIndex = next => {
+        reset();
+        index=(next+images.length)%images.length;
+        image.src=images[index];
+        image.alt=`${state.activeProduct?.name || 'Jewellery'} · image ${index+1}`;
+        $$('.product-gallery-dot').forEach((dot,i)=>dot.classList.toggle('is-active',i===index));
+        $$('.product-thumb').forEach((thumb,i)=>thumb.classList.toggle('is-active',i===index));
+        const activeThumb=$(`.product-thumb[data-product-thumb="${index}"]`);
+        activeThumb?.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});
+      };
+      const setCapture = id => {try{stage.setPointerCapture(id);}catch(_){}};
+      stage.addEventListener('pointerdown',event=>{
+        if(event.pointerType==='mouse'&&event.button!==0)return;
+        active.set(event.pointerId,{x:event.clientX,y:event.clientY});
+        starts.set(event.pointerId,{x:event.clientX,y:event.clientY,time:performance.now()});
+        setCapture(event.pointerId);
+        if(active.size===2){
+          pinchSession=true;
+          const points=[...active.values()],mid=midpoint(points),rect=stage.getBoundingClientRect();
+          pinchStart=Math.max(1,distance(points));pinchScale=scale;pinchBaseX=x;pinchBaseY=y;
+          pinchAnchor={x:mid.x-rect.left-rect.width/2,y:mid.y-rect.top-rect.height/2};
+        }
+        event.preventDefault();
+      });
+      stage.addEventListener('pointermove',event=>{
+        if(!active.has(event.pointerId))return;
+        const previous=active.get(event.pointerId);
+        active.set(event.pointerId,{x:event.clientX,y:event.clientY});
+        if(active.size>=2&&pinchStart>0){
+          const points=[...active.values()],mid=midpoint(points),rect=stage.getBoundingClientRect();
+          const next=clamp(pinchScale*(distance(points)/pinchStart),1,4);
+          const nowX=mid.x-rect.left-rect.width/2,nowY=mid.y-rect.top-rect.height/2;
+          const anchor=pinchAnchor||{x:nowX,y:nowY};
+          const imageX=(anchor.x-pinchBaseX)/pinchScale,imageY=(anchor.y-pinchBaseY)/pinchScale;
+          scale=next;x=nowX-imageX*next;y=nowY-imageY*next;render();
+        }else if(active.size===1){
+          const start=starts.get(event.pointerId),dx=event.clientX-start.x,dy=event.clientY-start.y;
+          if(scale>1.02){x+=event.clientX-previous.x;y+=event.clientY-previous.y;render();}
+          else if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>8){
+            stage.dataset.gesture='swipe';
+            image.style.transform=`translate3d(${clamp(dx*.18,-32,32)}px,0,0) scale(1)`;
+          }else if(Math.abs(dy)>8){
+            stage.dataset.gesture='scroll';
+            scrollHost.scrollTop-=event.clientY-previous.y;
+          }
+        }
+        event.preventDefault();
+      });
+      const release=(event,cancelled=false)=>{
+        if(!active.has(event.pointerId))return;
+        const start=starts.get(event.pointerId),finish=active.get(event.pointerId);
+        if(!cancelled&&!pinchSession&&active.size===1&&start&&finish){
+          const dx=finish.x-start.x,dy=finish.y-start.y,moved=Math.hypot(dx,dy);
+          if(scale<=1.02&&Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.15&&images.length>1){updateIndex(index+(dx<0?1:-1));}
+          else if(moved<11){
+            if(scale>1.02)reset();
+            else zoomAt(2.2,finish.x,finish.y);
+          }else if(scale<=1.02){reset();}
+        }
+        active.delete(event.pointerId);starts.delete(event.pointerId);
+        if(active.size===0){pinchStart=0;pinchAnchor=null;pinchSession=false;delete stage.dataset.gesture;}
+        else if(active.size===1){pinchStart=0;pinchAnchor=null;}
+      };
+      stage.addEventListener('pointerup',event=>release(event,false));
+      stage.addEventListener('pointercancel',event=>release(event,true));
+      stage.addEventListener('lostpointercapture',event=>release(event,true));
+      stage.addEventListener('wheel',event=>{
+        if(!event.ctrlKey)return;
+        event.preventDefault();zoomAt(scale*(event.deltaY<0?1.12:.89),event.clientX,event.clientY);
+      },{passive:false});
+      image.addEventListener('load',render);
+      const api={show:updateIndex,reset:reset,get index(){return index;}};
+      render();
+      return api;
+    }
+    async function shareActiveProduct() {
+      const product=state.activeProduct;
+      if(!product)return;
+      const title=product.name || 'GALAXY JEWELS';
+      const text=`${title} · ${product.__collection || product.collection || 'Jewellery'} collection`;
+      try {
+        if(navigator.share) await navigator.share({title,text,url:location.href});
+        else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(`${text} — ${location.href}`);toast('Product link copied');}
+        else toast('Sharing is not available on this browser');
+      } catch(error) { if(error?.name!=='AbortError') toast('Could not share this piece'); }
+    }
+    function addToBag(id, collection) {
+      const p = findProduct(id, collection); if (!p) return;
+      const key = String(p.id || p.sku || p.slug || p.name);
+      if (!state.bag.includes(key)) state.bag.push(key);
+      writeStore('galaxy-bag', state.bag); refreshCounts(); renderBag(); toast('Added to your selection');
+    }
+    function renderBag() {
+      const items = state.bag.map(id => findProduct(id)).filter(Boolean);
+      if (!items.length) { $('#bagBody').innerHTML = `<div class="empty-state">${iconMarkup('jewel-case')}<span>No pieces selected</span></div>`; $('#bagBody').querySelectorAll('svg[data-icon]').forEach(n => n.outerHTML = iconMarkup(n.dataset.icon)); return; }
+      $('#bagBody').innerHTML = items.map(p => `<div class="bag-row"><div class="bag-thumb">${imageFor(p) ? `<img src="${escapeHTML(imageFor(p))}" alt="">` : ''}</div><div><strong>${escapeHTML(p.name)}</strong><span>${money(p.price)} · ${escapeHTML(p.sku || p.collection || '')}</span></div><button class="remove-item" type="button" data-remove-bag="${escapeHTML(p.id || p.sku || p.slug || p.name)}">Remove</button></div>`).join('') + `<div class="account-actions"><button class="btn btn-primary" type="button" data-action="send-enquiry">Enquire about selection <svg data-icon="arrow-up-right"></svg></button></div><p class="muted" style="font-size:9px;line-height:1.7">This is an enquiry selection, not a confirmed order or payment. The store will confirm availability and final pricing.</p>`;
+      $('#bagBody').querySelectorAll('svg[data-icon]').forEach(n => n.outerHTML = iconMarkup(n.dataset.icon));
+    }
+    function renderWishlist() {
+      const items = state.wishlist.map(id => findProduct(id)).filter(Boolean);
+      const body = $('#wishlistBody'); if (!body) return;
+      if (!items.length) { body.innerHTML = `<div class="empty-state">${iconMarkup('heart')}<span>Your wishlist is empty</span><small>Tap the heart on a jewellery piece to save it here.</small></div>`; return; }
+      body.innerHTML = `<div class="product-grid wishlist-grid">${items.map(p => productCard(p,p.collection || 'gold')).join('')}</div>`;
+    }
+    async function openWishlist() {
+      openOverlay('wishlistOverlay');
+      await Promise.all([ensureProducts('gold'),ensureProducts('diamond')]);
+      renderWishlist();
+    }
+    function openOverlay(id) { const el = $(`#${id}`); if (!el) return; el.classList.add('open'); document.body.style.overflow = 'hidden'; const focusable = el.querySelector('button, input, select'); focusable?.focus({preventScroll:true}); }
+    function closeOverlay(id) { const el = $(`#${id}`); if (!el) return; el.classList.remove('open'); if (!$('.overlay.open')) document.body.style.overflow = ''; }
+
+    function collectFilterInputs(root) {
+      const controls = $$('[data-filter-collection], [data-range-collection]', root);
+      for (const input of controls) {
+        const collection = input.dataset.filterCollection || input.dataset.rangeCollection;
+        const key = input.dataset.filterKey || input.dataset.rangeKey;
+        if (!collection || !key) continue;
+        if (input.type === 'checkbox') {
+          const checked = $$(`[data-filter-collection="${collection}"][data-filter-key="${key}"]:checked`, root).map(n => n.value);
+          state.filters[collection][key] = checked;
+        } else {
+          state.filters[collection][key] ||= {};
+          const val = input.value.trim();
+          if (val === '') delete state.filters[collection][key][input.dataset.rangeSide];
+          else state.filters[collection][key][input.dataset.rangeSide] = Number(val);
+          if (!Object.keys(state.filters[collection][key]).length) delete state.filters[collection][key];
+        }
+      }
+      ['gold','diamond'].forEach(collection => renderGrid(collection));
+    }
+    function resetFilters(collection) {
+      state.filters[collection] = {};
+      $$(`[data-quick-filter="${collection}"]`).forEach(button => button.classList.remove('active'));
+      renderFilterPanel(collection, $(`#${collection}Filters`));
+      if ($('#filterOverlay').classList.contains('open')) renderFilterPanel(collection, $('#mobileFilterContent'));
+      renderGrid(collection);
+    }
+    function openFilters() {
+      const collection = state.page === 'diamond' ? 'diamond' : 'gold';
+      state.activeFilterCollection = collection;
+      $('#filterDialogTitle').textContent = `${collection === 'gold' ? 'Gold' : 'Diamond'} collection`;
+      $('#mobileFilterContent').innerHTML = '';
+      renderFilterPanel(collection, $('#mobileFilterContent'));
+      openOverlay('filterOverlay');
+    }
+
+    async function refreshAccount() {
+      const email = state.session?.user?.email;
+      if ($('#adminAccessNote')) $('#adminAccessNote').textContent = email ? `Signed in as ${email}. Supabase permissions decide whether this account can upload and publish.` : 'Sign in from ME first. Product and image writes are protected by Supabase Row Level Security.';
+      if (state.session && state.supabase && state.wishlistLoadedFor !== state.session.user.id) {
+        const { data, error } = await state.supabase.from('customer_wishlist').select('product_id').eq('user_id', state.session.user.id);
+        if (!error) {
+          state.wishlist = (data || []).map(row => String(row.product_id));
+          writeStore('galaxy-wishlist', state.wishlist);
+          refreshCounts();
+        }
+        state.wishlistLoadedFor = state.session.user.id;
+      }
+      $('#accountName').textContent = email ? (email.split('@')[0] || 'Welcome back') : 'Your account';
+      $('#accountEmail').textContent = email || '';
+      $('#supabaseAccountNotice').style.display = state.supabase ? 'none' : 'block';
+      $('#loginForm').style.display = (!state.supabase || state.session) ? 'none' : 'flex';
+      if (!state.supabase) { $('#accountPanelCopy').textContent = ''; renderAccountTab(); return; }
+      if (state.session) { $('#accountPanelCopy').textContent = ''; await renderAccountTab(); }
+      else { $('#accountPanelCopy').textContent = 'Enter your email for a secure sign-in link.'; renderAccountTab(); }
+    }
+    async function renderAccountTab() {
+      const titleMap = { orders:'Orders', appointments:'Appointments', addresses:'Addresses', recently:'Recently viewed', profile:'Profile', help:'Help' };
+      $('#accountPanelTitle').textContent = titleMap[state.accountTab];
+      $$('.account-nav button').forEach(b => b.classList.toggle('active', b.dataset.account === state.accountTab));
+      const list = $('#accountList');
+      if (state.accountTab === 'recently') {
+        const recent = state.recentlyViewed.map(id => findProduct(id)).filter(Boolean);
+        list.innerHTML = recent.length ? recent.map(p => `<div class="account-list-item"><div><strong>${escapeHTML(p.name)}</strong><span>${escapeHTML(p.collection || 'Jewellery')} · ${money(p.price)}</span></div><button class="text-link" type="button" data-open-product="${escapeHTML(p.id || p.sku || p.slug || p.name)}" data-collection="${escapeHTML(p.collection || '')}">View ${iconMarkup('arrow-up-right')}</button></div>`).join('') : '<p class="muted" style="font-size:10px">No recently viewed pieces.</p>';
+        list.querySelectorAll('svg[data-icon]').forEach(n => n.outerHTML = iconMarkup(n.dataset.icon)); return;
+      }
+      if (state.accountTab === 'addresses') {
+        if (!state.session) { list.innerHTML = '<p class="muted" style="font-size:10px">Sign in to save and view your delivery addresses.</p>'; return; }
+        const { data, error } = await state.supabase.from('customer_addresses').select('id,full_name,phone,line1,line2,city,state,postal_code,is_default').eq('user_id', state.session.user.id).order('created_at',{ascending:false});
+        const rows = error ? `<div class="setup-note">Address book setup needs attention: ${escapeHTML(error.message)}</div>` : (data || []).map(a => `<div class="account-list-item"><div><strong>${escapeHTML(a.full_name)} ${a.is_default ? '· Default' : ''}</strong><span>${escapeHTML([a.line1,a.line2,a.city,a.state,a.postal_code].filter(Boolean).join(', '))} · ${escapeHTML(a.phone)}</span></div></div>`).join('');
+        list.innerHTML = `${rows || '<p class="muted" style="font-size:10px">No saved addresses yet.</p>'}<form id="addressForm" class="account-list"><strong style="font-size:10px">Add an address</strong><div class="filter-range"><input name="full_name" required placeholder="Full name"><input name="phone" required placeholder="Phone number"></div><input class="search-input" name="line1" required placeholder="Address line 1"><input class="search-input" name="line2" placeholder="Address line 2 (optional)"><div class="filter-range"><input name="city" required placeholder="City"><input name="state" required placeholder="State"></div><div class="filter-range"><input name="postal_code" required placeholder="PIN code"><label style="display:flex;align-items:center;gap:7px;font-size:9px"><input type="checkbox" name="is_default"> Set as default</label></div><button class="btn btn-primary btn-small" type="submit">Save address</button></form>`; return;
+      }
+      if (state.accountTab === 'appointments') {
+        if (!state.session) { list.innerHTML = '<p class="muted" style="font-size:10px">Sign in to request and follow store appointments.</p>'; return; }
+        const { data, error } = await state.supabase.from('store_appointments').select('id,requested_at,purpose,status,created_at').eq('user_id', state.session.user.id).order('requested_at',{ascending:false}).limit(30);
+        const rows = error ? `<div class="setup-note">Appointments setup needs attention: ${escapeHTML(error.message)}</div>` : (data || []).map(a => `<div class="account-list-item"><div><strong>${escapeHTML(a.purpose || 'Store visit')}</strong><span>${new Date(a.requested_at).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})}</span></div><span class="status-pill">${escapeHTML(a.status || 'Requested')}</span></div>`).join('');
+        list.innerHTML = `${rows || '<p class="muted" style="font-size:10px">No appointments yet. Request a store visit below.</p>'}<form id="appointmentForm" class="account-list"><strong style="font-size:10px">Request an appointment</strong><input class="search-input" name="requested_at" type="datetime-local" required><select class="search-input" name="purpose"><option>Explore Gold jewellery</option><option>Explore Diamond jewellery</option><option>Wedding / bridal consultation</option><option>Product care / service</option></select><button class="btn btn-primary btn-small" type="submit">Request visit</button></form>`; return;
+      }
+      if (state.accountTab === 'profile') {
+        list.innerHTML = state.session ? `<div class="account-list-item"><div><strong>Email address</strong><span>${escapeHTML(state.session.user.email || '')}</span></div><span class="status-pill">Verified session</span></div><div class="account-actions"><button class="btn btn-secondary btn-small" type="button" data-action="signout">Sign out</button></div>` : '<p class="muted" style="font-size:10px">Sign in to view your account details.</p>'; return;
+      }
+      if (state.accountTab === 'help') {
+        list.innerHTML = '<div class="owner-help-card"><strong>How can we help?</strong><span>Choose a piece and send an enquiry, or request a store appointment.</span></div>'; return;
+      }
+      if (!state.supabase) { list.innerHTML = ''; return; }
+      if (!state.session) { list.innerHTML = '<p class="muted" style="font-size:10px">Sign in to view your orders.</p>'; return; }
+      list.innerHTML = '<p class="muted" style="font-size:10px">Loading your orders…</p>';
+      const { data, error } = await state.supabase.from(GALAXY_CONFIG.ordersTable).select('id, order_number, status, total_amount, created_at').eq('user_id', state.session.user.id).order('created_at', { ascending:false }).limit(50);
+      if (error) { list.innerHTML = `<div class="setup-note">Order history is not configured yet. Run the supplied Supabase setup SQL and create the orders table. (${escapeHTML(error.message)})</div>`; return; }
+      list.innerHTML = (data || []).length ? data.map(order => `<div class="account-list-item"><div><strong>${escapeHTML(order.order_number || `Order ${String(order.id).slice(0,8)}`)}</strong><span>${new Date(order.created_at).toLocaleDateString('en-IN')} · ${money(order.total_amount)}</span></div><span class="status-pill">${escapeHTML(order.status || 'Received')}</span></div>`).join('') : '<p class="muted" style="font-size:10px">No orders yet.</p>';
+    }
+
+    async function saveAddress(event) {
+      event.preventDefault();
+      if (!state.supabase || !state.session) { toast('Sign in before saving an address'); return; }
+      const form = event.target; const values = Object.fromEntries(new FormData(form).entries());
+      values.is_default = form.elements.is_default.checked;
+      values.user_id = state.session.user.id;
+      const { error } = await state.supabase.from('customer_addresses').insert(values);
+      if (error) toast(error.message); else { toast('Address saved'); await renderAccountTab(); }
+    }
+    async function requestAppointment(event) {
+      event.preventDefault();
+      if (!state.supabase || !state.session) { state.accountTab = 'profile'; setPage('me'); toast('Sign in to request your private appointment'); return; }
+      const form = event.target; const values = Object.fromEntries(new FormData(form).entries());
+      if (!values.requested_at) { toast('Please choose an appointment date and time'); $('#appointmentDatePanel').hidden=false; $('#appointmentDateTrigger').setAttribute('aria-expanded','true'); renderAppointmentCalendar(); return; }
+      values.requested_at = new Date(values.requested_at).toISOString();
+      values.user_id = state.session.user.id; values.status = 'requested';
+      const { error } = await state.supabase.from('store_appointments').insert(values);
+      if (error) toast(error.message); else { toast('Appointment request sent'); await renderAccountTab(); }
+    }
+
+    let galleryObserver = null;
+    let galleryResizeObserver = null;
+    let galleryFrame = 0;
+    let galleryLastFrame = 0;
+    let galleryIsVisible = false;
+    let galleryMotions = [];
+    const SHOP_GALLERY_IMAGES = [
+      {url:'./shop-gallery-01.webp',name:'Store photograph 01'},
+      {url:'./shop-gallery-02.webp',name:'Store photograph 02'},
+      {url:'./shop-gallery-03.webp',name:'Store photograph 03'},
+      {url:'./shop-gallery-04.webp',name:'Store photograph 04'},
+      {url:'./shop-gallery-05.webp',name:'Store photograph 05'}
+    ];
+    function stopGalleryMotion() {
+      if(galleryFrame) cancelAnimationFrame(galleryFrame);
+      galleryFrame=0;galleryLastFrame=0;
+    }
+    function startGalleryMotion() {
+      if(!galleryIsVisible||document.hidden||galleryFrame||!galleryMotions.length)return;
+      galleryFrame=requestAnimationFrame(tickGalleryMotion);
+    }
+    function tickGalleryMotion(now) {
+      galleryFrame=0;
+      if(!galleryIsVisible||document.hidden)return;
+      const dt=galleryLastFrame?Math.min((now-galleryLastFrame)/1000,.04):0;
+      galleryLastFrame=now;
+      const stage=$('#mePhotoOrbit');
+      if(!stage)return;
+      const width=stage.clientWidth,height=stage.clientHeight;
+      for(const motion of galleryMotions){
+        const card=motion.card;
+        if(!card.isConnected)continue;
+        const maxX=Math.max(0,width-card.offsetWidth),maxY=Math.max(0,height-card.offsetHeight);
+        if(!motion.dragging){
+          motion.x+=motion.vx*dt;motion.y+=motion.vy*dt;motion.rotation+=motion.spin*dt;
+          if(motion.x<=0||motion.x>=maxX){motion.x=Math.max(0,Math.min(maxX,motion.x));motion.vx*=-1;}
+          if(motion.y<=0||motion.y>=maxY){motion.y=Math.max(0,Math.min(maxY,motion.y));motion.vy*=-1;}
+        }
+        card.style.transform=`translate3d(${motion.x.toFixed(1)}px,${motion.y.toFixed(1)}px,0) rotate(${motion.rotation.toFixed(2)}deg)`;
+      }
+      galleryFrame=requestAnimationFrame(tickGalleryMotion);
+    }
+    function observeGalleryPanel(panel) {
+      if(!panel)return;
+      if(!('IntersectionObserver' in window)){galleryIsVisible=true;startGalleryMotion();return;}
+      if(!galleryObserver){
+        galleryObserver=new IntersectionObserver(entries=>{
+          for(const entry of entries){
+            galleryIsVisible=entry.isIntersecting;
+            entry.target.classList.toggle('is-in-view',galleryIsVisible);
+            if(galleryIsVisible)startGalleryMotion();else stopGalleryMotion();
+          }
+        },{rootMargin:'90px 0px'});
+      }
+      galleryObserver.observe(panel);
+    }
+    function enableFloatingDrag(card,motion,stage) {
+      let offsetX=0,offsetY=0,lastX=0,lastY=0,lastTime=0;
+      card.addEventListener('pointerdown',event=>{
+        if(event.pointerType==='mouse'&&event.button!==0)return;
+        const rect=stage.getBoundingClientRect();
+        motion.dragging=true;card.classList.add('is-dragging');
+        offsetX=event.clientX-rect.left-motion.x;offsetY=event.clientY-rect.top-motion.y;
+        lastX=event.clientX;lastY=event.clientY;lastTime=performance.now();
+        try{card.setPointerCapture(event.pointerId);}catch(_){}
+        event.preventDefault();
+      });
+      card.addEventListener('pointermove',event=>{
+        if(!motion.dragging)return;
+        const rect=stage.getBoundingClientRect();
+        motion.x=Math.max(0,Math.min(stage.clientWidth-card.offsetWidth,event.clientX-rect.left-offsetX));
+        motion.y=Math.max(0,Math.min(stage.clientHeight-card.offsetHeight,event.clientY-rect.top-offsetY));
+        const now=performance.now(),elapsed=Math.max(.016,(now-lastTime)/1000);
+        motion.throwX=(event.clientX-lastX)/elapsed;motion.throwY=(event.clientY-lastY)/elapsed;
+        lastX=event.clientX;lastY=event.clientY;lastTime=now;
+        card.style.transform=`translate3d(${motion.x}px,${motion.y}px,0) rotate(${motion.rotation.toFixed(2)}deg)`;
+        event.preventDefault();
+      });
+      const finish=()=>{
+        if(!motion.dragging)return;
+        motion.dragging=false;card.classList.remove('is-dragging');
+        const maxX=Math.max(0,stage.clientWidth-card.offsetWidth),maxY=Math.max(0,stage.clientHeight-card.offsetHeight);
+        motion.x=Math.max(0,Math.min(maxX,motion.x));motion.y=Math.max(0,Math.min(maxY,motion.y));
+        motion.vx=Math.max(-30,Math.min(30,(motion.throwX||motion.vx)*.27));
+        motion.vy=Math.max(-32,Math.min(32,(motion.throwY||motion.vy)*.27));
+        if(Math.abs(motion.vx)<6)motion.vx=motion.vx<0?-8:8;
+        if(Math.abs(motion.vy)<6)motion.vy=motion.vy<0?-8:8;
+      };
+      card.addEventListener('pointerup',finish);
+      card.addEventListener('pointercancel',finish);
+      card.addEventListener('lostpointercapture',finish);
+      card.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();});
+    }
+    function renderMeGallery() {
+      const track=$('#meOrbitTrack'),panel=track?.closest('.me-gallery-panel'),stage=$('#mePhotoOrbit');
+      if(!track||!panel||!stage)return;
+      stopGalleryMotion();galleryMotions=[];state.galleryItems=SHOP_GALLERY_IMAGES.slice();
+      const xSlots=[.02,.22,.43,.64,.82],ySlots=[.10,.57,.30,.72,.18];
+      const velocities=[[19,-18],[-16,21],[14,-23],[-21,16],[18,19]];
+      track.innerHTML=state.galleryItems.map((item,index)=>`<div class="galaxy-float-card" data-float-index="${index}" aria-hidden="true"><img src="${item.url}" alt="" loading="lazy" decoding="async" draggable="false"></div>`).join('');
+      const cards=$$('.galaxy-float-card',track);
+      cards.forEach((card,index)=>{
+        const maxX=Math.max(0,stage.clientWidth-card.offsetWidth),maxY=Math.max(0,stage.clientHeight-card.offsetHeight);
+        const [vx,vy]=velocities[index%velocities.length];
+        const motion={card,x:maxX*xSlots[index],y:maxY*ySlots[index],vx,vy,rotation:(index-2)*3,spin:(index%2?1:-1)*.75,dragging:false,throwX:0,throwY:0};
+        galleryMotions.push(motion);enableFloatingDrag(card,motion,stage);
+        card.style.transform=`translate3d(${motion.x}px,${motion.y}px,0) rotate(${motion.rotation}deg)`;
+        const img=$('img',card);
+        img.addEventListener('error',()=>{card.classList.add('is-missing');img.removeAttribute('src');},{once:true});
+      });
+      panel.hidden=false;observeGalleryPanel(panel);
+      if(galleryIsVisible)startGalleryMotion();
+      if('ResizeObserver' in window){
+        if(!galleryResizeObserver)galleryResizeObserver=new ResizeObserver(()=>{
+          for(const motion of galleryMotions){motion.x=Math.max(0,Math.min(stage.clientWidth-motion.card.offsetWidth,motion.x));motion.y=Math.max(0,Math.min(stage.clientHeight-motion.card.offsetHeight,motion.y));}
+        });
+        galleryResizeObserver.disconnect();galleryResizeObserver.observe(stage);
+      }
+    }
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)stopGalleryMotion();else startGalleryMotion();});
+    let adminPreviewUrls = [];
+    function clearAdminImagePreview() {
+      adminPreviewUrls.forEach(url=>URL.revokeObjectURL(url));
+      adminPreviewUrls=[];
+      const strip=$('#adminImagePreviewImages');
+      if(strip)strip.replaceChildren();
+      const panel=$('#adminImagePreview');
+      if(panel)panel.hidden=true;
+      const name=$('#adminImagePreviewName');
+      if(name)name.textContent='';
+    }
+    function previewAdminImage(event) {
+      const files=[...(event.target.files||[])];
+      const panel=$('#adminImagePreview');
+      const strip=$('#adminImagePreviewImages');
+      const name=$('#adminImagePreviewName');
+      clearAdminImagePreview();
+      if(!files.length)return;
+      if(files.length>8){event.target.value='';toast('Choose up to 8 photos for one jewellery piece');return;}
+      const invalid=files.find(file=>!['image/jpeg','image/png','image/webp'].includes(file.type));
+      if(invalid){event.target.value='';toast('Only JPG, PNG and WebP images are supported');return;}
+      const oversized=files.find(file=>file.size>8*1024*1024);
+      if(oversized){event.target.value='';toast(`${oversized.name} is larger than 8 MB`);return;}
+      files.forEach(file=>{
+        const url=URL.createObjectURL(file);adminPreviewUrls.push(url);
+        const img=document.createElement('img');img.src=url;img.alt=file.name;img.loading='lazy';
+        strip.append(img);
+      });
+      name.textContent=`${files.length} ${files.length===1?'photo':'photos'} selected`;
+      panel.hidden=false;
+      $('#adminUploadFeedback').textContent='Preview ready. Photos will be saved as a swipeable product gallery.';
+    }
+
+    async function publishAdminProduct(event) {
+      event.preventDefault();
+      if (!state.supabase || !isStoreAdmin()) {
+        toast('Sign in with the authorised store admin account first');
+        openAdminPanel();
+        return;
+      }
+      const form=event.currentTarget;
+      const values=Object.fromEntries(new FormData(form).entries());
+      const files=[...(form.elements.product_images.files||[])];
+      if(!files.length){toast('Choose at least one product photo');return;}
+      if(files.length>8){toast('Choose up to 8 photos for one jewellery piece');return;}
+      for(const file of files){
+        if(!['image/jpeg','image/png','image/webp'].includes(file.type)){toast('Only JPG, PNG and WebP images are supported');return;}
+        if(file.size>8*1024*1024){toast(`${file.name} is larger than 8 MB`);return;}
+      }
+      const button=form.querySelector('.admin-submit');
+      const feedback=$('#adminUploadFeedback');
+      button.disabled=true;button.textContent='Uploading photos…';
+      const uploadedPaths=[],publicUrls=[];
+      try{
+        for(let index=0;index<files.length;index++){
+          const file=files[index];
+          feedback.textContent=`Uploading photo ${index+1} of ${files.length}…`;
+          const cleanName=file.name.toLowerCase().normalize('NFKD').replace(/[^a-z0-9.-]+/g,'-').replace(/^-+|-+$/g,'')||'product-image';
+          const uniqueId=window.crypto?.randomUUID?window.crypto.randomUUID():`${Date.now()}-${Math.random().toString(36).slice(2,9)}`;
+          const storagePath=`${values.collection}/${uniqueId}-${cleanName}`;
+          const {error:uploadError}=await state.supabase.storage.from(GALAXY_CONFIG.storageBucket).upload(storagePath,file,{cacheControl:'3600',upsert:false,contentType:file.type});
+          if(uploadError){
+            const detail=uploadError.message||'Unknown Storage error';
+            if(/bucket/i.test(detail)&&/(not found|does not exist)/i.test(detail))throw new Error(`Supabase bucket “${GALAXY_CONFIG.storageBucket}” nahi mila. Setup SQL run karke bucket banao.`);
+            if(/row level security|permission|not allowed|unauthori[sz]ed|403/i.test(detail))throw new Error(`Storage permission blocked the upload. Supabase Storage policies check karo. Details: ${detail}`);
+            throw new Error(`Supabase Storage upload failed: ${detail}`);
+          }
+          uploadedPaths.push(storagePath);
+          const {data:publicData}=state.supabase.storage.from(GALAXY_CONFIG.storageBucket).getPublicUrl(storagePath);
+          if(!publicData?.publicUrl)throw new Error('Supabase ne public image URL return nahi kiya. Bucket ko public set karo.');
+          publicUrls.push(publicData.publicUrl);
+        }
+        feedback.textContent='Saving product details and photo gallery…';
+        button.textContent='Publishing product…';
+        const asNumber=value=>value===''||value==null?null:Number(value);
+        const product={
+          name:values.name.trim(),collection:values.collection,product_type:values.product_type,
+          sku:values.sku.trim()||null,price:asNumber(values.price)??0,purity:values.purity.trim()||null,
+          net_gold_weight_g:asNumber(values.net_gold_weight_g),diamond_carat:asNumber(values.diamond_carat),
+          description:values.description.trim()||null,image_url:publicUrls[0],images:publicUrls,
+          is_featured:form.elements.is_featured.checked,is_active:true,is_price_on_request:values.price===''
+        };
+        const {data,error:insertError}=await state.supabase.from(GALAXY_CONFIG.productsTable).insert(product).select('*').single();
+        if(insertError){
+          if(/row level security|permission|violates row-level security/i.test(insertError.message||''))throw new Error(`Product table permission blocked publishing. Supabase products RLS policy check karo. Details: ${insertError.message}`);
+          throw new Error(`Photos upload ho gayi, lekin product database mein save nahi hua: ${insertError.message}`);
+        }
+        uploadedPaths.length=0;
+        state.products[values.collection].unshift(data);
+        loaded[values.collection]=true;
+        renderGrid(values.collection);renderHomeFeatured();renderMeGallery();
+        form.reset();clearAdminImagePreview();
+        feedback.textContent=`Published successfully with ${publicUrls.length} product ${publicUrls.length===1?'photo':'photos'}.`;
+        closeOverlay('adminOverlay');toast('Your jewellery piece is live');
+      }catch(error){
+        if(uploadedPaths.length){
+          const {error:cleanupError}=await state.supabase.storage.from(GALAXY_CONFIG.storageBucket).remove(uploadedPaths);
+          if(cleanupError)console.warn('GALAXY image cleanup:',cleanupError);
+        }
+        console.error('GALAXY product upload:',error);
+        feedback.textContent=error.message||'Could not publish this product.';
+        toast(error.message||'Could not publish this product');
+      }finally{
+        button.disabled=false;button.innerHTML=`Upload & publish ${iconMarkup('arrow-up-right')}`;
+      }
+    }
+
+    function isStoreAdmin() {
+      return String(state.session?.user?.email || '').toLowerCase() === GALAXY_CONFIG.adminEmail.toLowerCase();
+    }
+    function syncAdminPanel() {
+      const unlocked = isStoreAdmin();
+      const recovery = Boolean(state.adminPasswordRecovery && unlocked);
+      $('#adminLoginForm').hidden = unlocked || recovery;
+      $('#adminPasswordUpdateForm').hidden = !recovery;
+      $('#adminProductForm').hidden = !unlocked || recovery;
+      $('#adminAccessNote').textContent = recovery
+        ? 'Create a new private password for the authorised store account.'
+        : unlocked
+          ? `Private studio unlocked for ${state.session.user.email}. Upload access is still enforced by Supabase policies.`
+          : `Sign in with ${GALAXY_CONFIG.adminEmail} to access private product tools.`;
+    }
+    function openAdminPanel() {
+      syncAdminPanel();
+      openOverlay('adminOverlay');
+    }
+    async function signInAdmin(event) {
+      event.preventDefault();
+      if (!state.supabase) { toast('Supabase is not connected'); return; }
+      const email = $('#adminLoginEmail').value.trim().toLowerCase();
+      const password = $('#adminLoginPassword').value;
+      if (email !== GALAXY_CONFIG.adminEmail.toLowerCase()) { toast('Use the authorised store admin email'); return; }
+      const button = event.currentTarget.querySelector('[type="submit"]');
+      button.disabled = true;
+      try {
+        const { data, error } = await state.supabase.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        state.session = data.session;
+        state.adminPasswordRecovery = false;
+        syncAdminPanel();
+        toast('Private studio unlocked');
+      } catch (error) { toast(error.message || 'Admin sign-in failed'); }
+      finally { button.disabled = false; }
+    }
+    async function requestAdminPasswordReset() {
+      if (!state.supabase) { toast('Supabase is not connected'); return; }
+      const email = $('#adminLoginEmail').value.trim().toLowerCase();
+      if (email !== GALAXY_CONFIG.adminEmail.toLowerCase()) { toast('Use the authorised store admin email'); return; }
+      const { error } = await state.supabase.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + window.location.pathname });
+      if (error) toast(error.message); else toast('Password setup link sent to your admin email');
+    }
+    async function updateAdminPassword(event) {
+      event.preventDefault();
+      if (!state.supabase || !isStoreAdmin() || !state.adminPasswordRecovery) { toast('Open the password link sent to the admin email first'); return; }
+      const password = $('#adminNewPassword').value;
+      const confirm = $('#adminConfirmPassword').value;
+      if (password.length < 8) { toast('Use at least 8 characters'); return; }
+      if (password !== confirm) { toast('Passwords do not match'); return; }
+      const button = event.currentTarget.querySelector('[type="submit"]');
+      button.disabled = true;
+      try {
+        const { error } = await state.supabase.auth.updateUser({ password });
+        if (error) throw error;
+        state.adminPasswordRecovery = false;
+        event.currentTarget.reset();
+        syncAdminPanel();
+        toast('Admin password saved');
+      } catch (error) { toast(error.message || 'Could not save the password'); }
+      finally { button.disabled = false; }
+    }
+
+    let audioContext;
+    function softTapSound() {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        audioContext ||= new AudioContextClass();
+        if (audioContext.state === 'suspended') audioContext.resume();
+        const now = audioContext.currentTime;
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        oscillator.type = 'sine';
+        oscillator.frequency.setValueAtTime(660, now);
+        oscillator.frequency.exponentialRampToValueAtTime(470, now + .095);
+        gain.gain.setValueAtTime(.0001, now);
+        gain.gain.exponentialRampToValueAtTime(.048, now + .009);
+        gain.gain.exponentialRampToValueAtTime(.0001, now + .115);
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
+        oscillator.start(now);
+        oscillator.stop(now + .12);
+      } catch (_) { /* Sound is optional on unsupported devices. */ }
+    }
+    let logoTapCount = 0, logoTapTimer;
+    $('.brand').addEventListener('click', () => {
+      logoTapCount += 1;
+      clearTimeout(logoTapTimer);
+      if (logoTapCount >= 3) { logoTapCount = 0; openAdminPanel(); }
+      else logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1400);
+    });
+    document.addEventListener('click', event => {
+      if (event.target.closest('button')) softTapSound();
+    });
+
+    async function sendSignIn(event) {
+      event.preventDefault();
+      if (!state.supabase) { toast('Connect Supabase first to enable account sign-in'); return; }
+      const email = $('#loginEmail').value.trim();
+      const { error } = await state.supabase.auth.signInWithOtp({ email, options: { emailRedirectTo: window.location.href.split('#')[0] } });
+      if (error) toast(error.message); else toast('Sign-in link sent. Check your email.');
+    }
+    async function signOut() { if (!state.supabase) return; const { error } = await state.supabase.auth.signOut(); if (error) toast(error.message); else { state.wishlist=[]; state.wishlistLoadedFor=null; writeStore('galaxy-wishlist',[]); refreshCounts(); toast('You have signed out'); } }
+    function sendEnquiry() {
+      const items = state.bag.map(id => findProduct(id)).filter(Boolean);
+      if (!items.length) { toast('Your selection is empty'); return; }
+      if (!/^\d{10,15}$/.test(GALAXY_CONFIG.whatsappNumber)) { toast('Add your store WhatsApp number in GALAXY_CONFIG first'); return; }
+      const lines = ['Hello GALAXY, I would like to enquire about:', ...items.map(p => `• ${p.name} (${p.sku || p.collection})`), 'Please share availability and final pricing.'];
+      const message = lines.join('\n');
+      window.open(`https://wa.me/${GALAXY_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
+    }
+    document.addEventListener('click', event => {
+      if (!event.target.closest('.price-menu-wrap')) $$('.price-menu-wrap').forEach(w => { w.querySelector('.price-menu')?.classList.remove('open'); w.querySelector('.price-trigger')?.setAttribute('aria-expanded','false'); });
+      const pageButton = event.target.closest('[data-page]');
+      if (pageButton) { setPage(pageButton.dataset.page); return; }
+      const close = event.target.closest('[data-close]'); if (close) { closeOverlay(close.dataset.close); return; }
+      if (event.target.closest('[data-product-back]')) { closeProductPage(); return; }
+      const thumb=event.target.closest('[data-product-thumb]');if(thumb){state.productGallery?.show(Number(thumb.dataset.productThumb));return;}
+      const dot=event.target.closest('[data-product-dot]');if(dot){state.productGallery?.show(Number(dot.dataset.productDot));return;}
+      if(event.target.closest('[data-product-share]')){shareActiveProduct();return;}
+      const action = event.target.closest('[data-action]')?.dataset.action;
+      if (action === 'bag') { openOverlay('bagOverlay'); Promise.all([ensureProducts('gold'), ensureProducts('diamond')]).then(renderBag); return; }
+      if (action === 'wishlist') { openWishlist(); return; }
+      if (action === 'filters') { openFilters(); return; }
+      const categoryExpand = event.target.closest('[data-category-expand]');
+      if (categoryExpand) {
+        const group = categoryExpand.closest('.category-shortcuts');
+        const expanded = group.classList.toggle('is-expanded');
+        categoryExpand.setAttribute('aria-expanded', String(expanded));
+        categoryExpand.innerHTML = expanded ? 'Less <span aria-hidden="true">−</span>' : 'More <span aria-hidden="true">＋</span>';
+        return;
+      }
+      const quickCategory = event.target.closest('[data-quick-filter][data-category]'); if (quickCategory) {
+        const collection = quickCategory.dataset.quickFilter;
+        const category = quickCategory.dataset.category;
+        if (category === 'All') delete state.filters[collection].product_type;
+        else state.filters[collection].product_type = [category];
+        renderFilterPanel(collection, $(`#${collection}Filters`));
+        if ($('#filterOverlay').classList.contains('open') && state.activeFilterCollection === collection) renderFilterPanel(collection, $('#mobileFilterContent'));
+        $$(`[data-quick-filter="${collection}"]`).forEach(button => button.classList.toggle('active', button.dataset.category === category));
+        renderGrid(collection);
+        return;
+      }
+      if (action === 'price-menu') { const wrap = event.target.closest('.price-menu-wrap'); const menu = wrap?.querySelector('.price-menu'); const open = menu?.classList.toggle('open'); wrap?.querySelector('.price-trigger')?.setAttribute('aria-expanded', String(Boolean(open))); $$('.price-menu-wrap').forEach(other => { if (other !== wrap) { other.querySelector('.price-menu')?.classList.remove('open'); other.querySelector('.price-trigger')?.setAttribute('aria-expanded','false'); } }); return; }
+      const sortOption = event.target.closest('[data-sort-collection][data-sort-value]'); if (sortOption) {
+        const collection = sortOption.dataset.sortCollection;
+        const requestedSort = sortOption.dataset.sortValue;
+        state.sort[collection] = state.sort[collection] === requestedSort ? 'featured' : requestedSort;
+        document.querySelectorAll(`.price-sort-option[data-sort-collection="${collection}"]`).forEach(option => {
+          const selected = option.dataset.sortValue === state.sort[collection];
+          option.classList.toggle('active', selected);
+          option.setAttribute('aria-pressed', String(selected));
+        });
+        renderGrid(collection);
+        toast(state.sort[collection] === 'featured' ? 'Default order restored' : sortOption.textContent.trim());
+        return;
+      }
+      if (action === 'send-enquiry') { sendEnquiry(); return; }
+      if (action === 'signout') { signOut(); return; }
+      if (action === 'support') { event.preventDefault(); toast('Store contact details will be added when configured'); return; }
+      const wish = event.target.closest('[data-wish]'); if (wish) { toggleWishlist(wish.dataset.wish); return; }
+      const add = event.target.closest('[data-add-bag]'); if (add) { addToBag(add.dataset.addBag, add.dataset.collection); return; }
+      const remove = event.target.closest('[data-remove-bag]'); if (remove) { state.bag = state.bag.filter(x => x !== remove.dataset.removeBag); writeStore('galaxy-bag',state.bag); refreshCounts(); renderBag(); return; }
+      const open = event.target.closest('[data-open-product]'); if (open) { openProduct(open.dataset.openProduct, open.dataset.collection); return; }
+      const reset = event.target.closest('[data-reset-filters]'); if (reset) { resetFilters(reset.dataset.resetFilters); return; }
+      const account = event.target.closest('[data-account]'); if (account) { state.accountTab = account.dataset.account; if (state.accountTab === 'recently') Promise.all([ensureProducts('gold'), ensureProducts('diamond')]).then(renderAccountTab); else renderAccountTab(); return; }
+    });
+    document.addEventListener('change', event => {
+      if (event.target.matches('[data-filter-collection], [data-range-collection]')) collectFilterInputs(event.target.closest('.filter-panel, #mobileFilterContent'));
+    });
+    $('#applyMobileFilters').addEventListener('click', () => { collectFilterInputs($('#mobileFilterContent')); closeOverlay('filterOverlay'); });
+    $('#loginForm').addEventListener('submit', sendSignIn);
+    $('#adminProductForm').addEventListener('submit', publishAdminProduct);
+    $('#adminProductForm').elements.product_images.addEventListener('change', previewAdminImage);
+    $('#adminLoginForm').addEventListener('submit', signInAdmin);
+    $('#adminRequestReset').addEventListener('click', requestAdminPasswordReset);
+    $('#adminPasswordUpdateForm').addEventListener('submit', updateAdminPassword);
+    document.addEventListener('submit', event => { if (event.target.id === 'addressForm') saveAddress(event); if (event.target.id === 'appointmentForm') requestAppointment(event); });
+    $$('.overlay').forEach(overlay => {
+      overlay.addEventListener('click', event => { if (event.target === overlay) closeOverlay(overlay.id); });
+    });
+    document.addEventListener('keydown', event => {
+      if(state.activeProduct && state.productGallery && !event.target.matches('input,textarea,select')){
+        if(event.key==='ArrowRight'){state.productGallery.show(state.productGallery.index+1);event.preventDefault();}
+        if(event.key==='ArrowLeft'){state.productGallery.show(state.productGallery.index-1);event.preventDefault();}
+      }
+      if (event.key === 'Escape') {
+        $$('.overlay.open').forEach(overlay => closeOverlay(overlay.id));
+        closeProductPage();
+      }
+      if ((event.key === 'Enter' || event.key === ' ') && event.target.matches('[data-open-product]')) {
+        event.preventDefault();
+        const target = event.target;
+        openProduct(target.dataset.openProduct, target.dataset.collection);
+      }
+    });
+
+    // Initial state: no demonstration products. The site is ready for your Supabase catalogue.
+    buildFilters(); refreshCounts();
+    const appointmentDateTrigger=$('#appointmentDateTrigger');
+    appointmentDateTrigger?.addEventListener('click',()=>{
+      const panel=$('#appointmentDatePanel'),opening=panel.hidden;closeAppointmentPopovers('appointmentDatePanel');panel.hidden=!opening;appointmentDateTrigger.setAttribute('aria-expanded',String(opening));if(opening)renderAppointmentCalendar();
+    });
+    $('#appointmentCalendar')?.addEventListener('click',event=>{
+      const day=event.target.closest('[data-calendar-date]');if(!day)return;appointmentState.date=day.dataset.calendarDate;renderAppointmentCalendar();updateAppointmentValue();
+    });
+    $('#appointmentTimeSlots')?.addEventListener('click',event=>{
+      const slot=event.target.closest('[data-appointment-time]');if(!slot)return;appointmentState.time=slot.dataset.appointmentTime;renderAppointmentCalendar();updateAppointmentValue();
+    });
+    document.querySelectorAll('[data-calendar-shift]').forEach(button=>button.addEventListener('click',()=>{
+      const next=new Date(appointmentState.month);next.setMonth(next.getMonth()+Number(button.dataset.calendarShift));
+      const now=new Date();now.setDate(1);now.setHours(0,0,0,0);if(next>=now){appointmentState.month=next;renderAppointmentCalendar();}
+    }));
+    $('#appointmentDateDone')?.addEventListener('click',()=>{closeAppointmentPopovers();$('#appointmentDateTrigger').setAttribute('aria-expanded','false');});
+    $('#appointmentPurposeTrigger')?.addEventListener('click',()=>{
+      const panel=$('#appointmentPurposePanel'),opening=panel.hidden;closeAppointmentPopovers('appointmentPurposePanel');panel.hidden=!opening;$('#appointmentPurposeTrigger').setAttribute('aria-expanded',String(opening));
+    });
+    $('#appointmentPurposePanel')?.addEventListener('click',event=>{
+      const option=event.target.closest('[data-purpose-option]');if(!option)return;
+      $('#appointmentPurpose').value=option.dataset.purposeOption;$('#appointmentPurposeLabel').textContent=option.dataset.purposeOption;
+      $$('#appointmentPurposePanel button').forEach(b=>b.classList.toggle('is-selected',b===option));closeAppointmentPopovers();$('#appointmentPurposeTrigger').setAttribute('aria-expanded','false');
+    });
+    document.addEventListener('pointerdown',event=>{
+      if(!event.target.closest('.appointment-picker,.appointment-purpose-picker'))closeAppointmentPopovers();
+    });
+    renderAppointmentCalendar();
+    supabaseInit();
+    renderMeGallery();
+    if (state.supabase) Promise.all([ensureProducts('gold'), ensureProducts('diamond')]).then(() => { renderHomeFeatured(); renderMeGallery(); });
+    ['gold','diamond'].forEach(collection => {
+      if (!state.supabase) {
+        renderGrid(collection);
+        setResultCount(collection, '0 pieces');
+      }
+    });
+    renderBag();
+  </script>
+</body>
+</html>
